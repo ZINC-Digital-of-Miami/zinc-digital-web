@@ -36,6 +36,10 @@ body{margin:0;background:var(--bg)}
 .nav-logo{display:flex;align-items:center;height:100%;padding:0;margin:0}
 .nav-logo img{height:36px;display:block}
 .nlinks{margin-left:auto;display:flex;align-items:center;gap:clamp(16px,2.1vw,28px);font-family:var(--fm);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+/* Reserve room for the link text and four gaps while IBM Plex loads. */
+.nav-in .nlinks{min-inline-size:calc(22.5em + clamp(64px,8.4vw,112px));justify-content:space-around}
+.nav-in .menu-toggle{min-inline-size:9em;justify-content:space-between}
+@media(min-width:901px){.nav-in>.btn{min-inline-size:13em;justify-content:center}}
 .nlink{position:relative}
 .nlink:hover:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--line)}
 .nlink.on:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--line)}

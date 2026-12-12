@@ -37,10 +37,10 @@
 /* Keep the inquiry and service controls clear of the artwork, including on short phones. */
 .zn-hero{min-height:630px;max-height:1060px}
 .zn-home-copy{top:45%}
-.zn-home-copy :is(.zn-mast,.zn-copy) p{width:auto;max-width:36ch;font:400 clamp(18px,1.5vw,26px)/1.4 var(--fb);margin:16px 0 0}
+.zn-home-copy :is(.zn-mast,.zn-copy) p{width:auto;max-width:24.5em;font:400 clamp(18px,1.5vw,26px)/1.4 var(--fb);margin:16px 0 0}
 .zn-copy{margin-top:clamp(18px,2vw,32px)}
 .zn-copy h2{font-size:clamp(58px,6.2vw,96px)}
-.zn-inquiry{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:0 20px;min-height:48px;background:var(--color-snow);color:var(--color-near-black);text-transform:uppercase;font:14px/1.25 var(--fm);letter-spacing:.03em;margin-top:24px}
+.zn-inquiry{display:inline-flex;min-inline-size:min(16.5em,100%);align-items:center;justify-content:space-between;gap:24px;padding:0 20px;min-height:48px;background:var(--color-snow);color:var(--color-near-black);text-transform:uppercase;font:14px/1.25 var(--fm);letter-spacing:.03em;margin-top:24px}
 .zn-stage[data-lane=demand] .zn-inquiry{background:#111112;color:#fff}
 .zn-inquiry span{font:22px/1 var(--fb)}
 .zn-inquiry:is(:hover,:focus-visible),.zn-stage[data-lane=demand] .zn-inquiry:is(:hover,:focus-visible){background:#00b7ba;color:#111112}
@@ -52,7 +52,7 @@
  .zn-stage{position:relative;display:flex;flex-direction:column;min-height:clamp(620px,calc(100svh - 126px),900px)}
  .zn-home-copy{position:relative;inset:auto;width:auto;padding:24px 24px 0;order:-1}
  .zn-mast h1{max-width:410px}
- .zn-home-copy :is(.zn-mast,.zn-copy) p{font-size:clamp(17px,4.5vw,20px);max-width:42ch;margin-top:12px;text-wrap:pretty}
+ .zn-home-copy :is(.zn-mast,.zn-copy) p{font-size:clamp(17px,4.5vw,20px);max-width:28.7em;margin-top:12px;text-wrap:pretty}
  .zn-copy{margin-top:18px}
  .zn-hero .zn-stage .zn-copy h2{font-size:clamp(36px,10vw,50px)}
  .zn-hero .zn-stage[data-lane=intelligence] .zn-copy h2{font-size:clamp(27px,8vw,44px)}

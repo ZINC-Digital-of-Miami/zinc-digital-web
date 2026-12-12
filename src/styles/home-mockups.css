@@ -45,7 +45,7 @@
 .home-clients a:is(:hover,:focus-visible) img{filter:none}
 .home-clients a:hover span{color:var(--color-teal-text)}
 .home-introduction .home-text-link{color:var(--ink)}
-.zn-editorial #work.light{padding-block:clamp(46px,6vw,85px);background:#fff}
+.zn-editorial section.light{padding-block:clamp(46px,6vw,85px);background:#fff}
 .zn-editorial .project .art.brand-art{aspect-ratio:2.5;padding:10%}
 .zn-editorial .project .brand-art picture{width:min(100%,360px);height:100%}
 .zn-editorial .project .case-scene{width:100%;margin:0}

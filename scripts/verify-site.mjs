@@ -213,17 +213,26 @@ try {
   await driver.executeScript('document.getElementById("themeToggle").focus()'); await driver.actions().sendKeys(Key.ENTER).perform(); check((await observe()).theme === 'dark', 'Enter toggles theme'); await driver.actions().sendKeys(Key.ENTER).perform();
   await driver.executeScript('document.querySelector(".p-faq summary").focus()'); await driver.actions().sendKeys(Key.SPACE).perform(); check(await driver.executeScript('return document.querySelector(".p-faq details").open'), 'Space opens FAQ');
   const openMenu = async () => { await driver.findElement(By.id('mobileMenuToggle')).click(); await driver.wait(() => driver.executeScript('return document.getElementById("mobileMenu").dataset.visible === "true"'), 1500); await settle(); };
-  for(const width of [375,1440]) {
-    await load('/',width);
-    const mobile=width<900;
+  for (const [route,width] of [['/',375],['/',1440],['/work/',1440],['/work/build/',1440],['/work/demand/',1440],['/work/intelligence/',1440]]) {
+    await load(route,width);
+    const mobile=width<=900;
     if(mobile) await openMenu();
     const id=mobile?'mobileServiceLinks':'serviceLinks';
     const button=await driver.findElement(By.css('[aria-controls="'+id+'"]'));
     await button.click();
     const list=await driver.findElement(By.id(id));
     check(await list.isDisplayed() && (await list.findElements(By.css('a'))).length===slugs.length, 'menu shows each service @'+width);
+    const readable=()=>driver.executeScript(`
+      const menu=document.getElementById(arguments[0]);
+      const bg=getComputedStyle(menu).backgroundColor;
+      return [...menu.querySelectorAll('a')].every(a=>{
+        const css=getComputedStyle(a);
+        return css.color!==(css.backgroundColor==='rgba(0, 0, 0, 0)'?bg:css.backgroundColor);
+      });`,id);
+    if(!mobile) check(await readable(),route+' service links visible before focus');
     await driver.actions().sendKeys(Key.TAB).perform();
     check(await driver.executeScript('return document.activeElement===document.getElementById(arguments[0]).querySelector("a")', id), 'first service is keyboard accessible @'+width);
+    if(!mobile) check(await readable(),route+' service links visible on keyboard focus');
     await driver.actions().sendKeys(Key.ESCAPE).perform();
     check(!await list.isDisplayed() && await driver.executeScript('return document.activeElement===arguments[0]',button), 'closing services restores button focus @'+width);
     if(mobile) check(await driver.executeScript('return document.querySelector("#mobileMenu").open'), 'closing services preserves the parent menu');
@@ -351,6 +360,22 @@ try {
     for (const [kind, sel, value] of steps) { const el = await driver.findElement(By.css(sel)); await driver.executeScript('arguments[0].scrollIntoView({block:"center"})', el); if (kind === 'click') await el.click(); else if (kind === 'select') await el.sendKeys(value, Key.ENTER); else await el.sendKeys('Ana'); await new Promise((r) => setTimeout(r, 120)); }
     const m = await driver.executeScript(INP); result.inp.push({ route, ...m });
     check(m.count >= steps.length && m.worst < 100, route + ' INP ' + Math.round(m.worst) + ' ms over ' + m.count + ' interactions (needs < 100 ms)');
+  }
+  // Only the isolated loopback browser uses stand-ins. No request is submitted.
+  if (mode==='full' && new URL(base).hostname==='127.0.0.1') {
+    await driver.executeScript('localStorage.removeItem("zinc-privacy")');
+    await load('/contact/?service=seo',375);
+    await driver.executeScript(`
+      window.proposalEvents=[];
+      window.addEventListener('zinc:consent',()=>{
+        window.gtag=(cmd,event,params)=>{if(cmd==='event')window.proposalEvents.push([event,params.service_slug])};
+        window.clarity=(cmd,event)=>{if(cmd==='event')window.proposalEvents.push([event])};
+      },{once:true,capture:true});
+    `);
+    await driver.findElement(By.css('[data-privacy-accept]')).click();
+    await driver.findElement(By.id('inquiry-name')).sendKeys('Test');
+    const events=await driver.executeScript('return window.proposalEvents');
+    check(JSON.stringify(events)===JSON.stringify([['rfp_form_view','seo'],['rfp_form_view'],['rfp_form_start','seo'],['rfp_form_start']]), 'first consent counts the open proposal before the first input, once per provider');
   }
 } catch (e) { result.failures.push(e.stack); throw e; }
 finally {
