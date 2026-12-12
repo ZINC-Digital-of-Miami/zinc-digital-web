@@ -16,6 +16,7 @@ import "../styles/site-direction.css";
 import Img from '../components/Img.astro';
 
 
+import Analytics from '@vercel/analytics/astro';
 import {analyticsEnabled, googleTagScript, clarityScript} from '../lib/analytics';
 import {trackingPrivacyScript} from '../lib/tracking-privacy';
 import PrivacyControls from '../components/PrivacyControls.astro';
@@ -269,7 +270,7 @@ const showCta = false;
             {STUDIOS.map((s) => <div><h2><a href={'/locations/'+s.id+'/'}>{s.name}</a></h2><div class="fmeta">{('streetLabel' in s && s.streetLabel) || s.street}<br />{s.city}, FL {s.zip}</div></div>)}
             <div><h2>Contact</h2><div class="fmeta"><a href={'mailto:' + EMAIL} style="text-decoration:underline;text-decoration-color:var(--line)">{EMAIL}</a><br /><a href="/contact/#message-jaymie" data-message-open="message">Message Jaymie </a><br /><a href="/subscribe/">Subscribe to how-tos</a></div><div class="socs">{SOCIAL.map(([n, u]) => <a href={u} rel="noopener">{n} </a>)}</div></div>
           </div>
-          <p class="fmeta p-legal-notice" style="font-size:14px">You choose whether Google Analytics and Microsoft Clarity can measure your visit. <a href="/privacy/">Privacy and choices</a>.</p>
+          <p class="fmeta p-legal-notice" style="font-size:14px">You choose whether Google Analytics, Vercel Web Analytics and Microsoft Clarity can measure your visit. <a href="/privacy/">Privacy and choices</a>.</p>
           <PrivacyControls />
           <div class="fbot">
             <a href="/" aria-label="ZINC home"><img src={wordmark.src} alt="ZINC" width={wordmark.width} height={wordmark.height} loading="lazy" /></a>
@@ -282,11 +283,24 @@ const showCta = false;
 
     {t !== 'contact' && <MessageDialogs sourcePath={path} />}
     {t === 'case' && <CaseGalleryViewer originalHref={caseImage?.src || ogImg} />}
+    {analytics && <template id="vercel-measurement"><Analytics /></template>}
     <script>
       import { initShell } from '../scripts/shell';
       import {initPageTracking} from '../scripts/analytics';
       initShell();
       initPageTracking();
+
+      // Keep the component inert until the visitor allows website measurement.
+      const measurement = document.querySelector<HTMLTemplateElement>('#vercel-measurement');
+      if (measurement && window.zincConsent?.analytics &&
+          ['www.zincdigital.co', 'zincdigital.co'].includes(location.hostname) &&
+          new URL(location.href).searchParams.get('zinc_qa') !== '1') {
+        window.webAnalyticsBeforeSend = (event) => {
+          const url = new URL(event.url);
+          return {...event, url: url.origin + url.pathname};
+        };
+        measurement.replaceWith(measurement.content);
+      }
     </script>
   </body>
 </html>
