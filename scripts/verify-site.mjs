@@ -6,8 +6,8 @@
 // preview-era assertions replaced by the redesign's invariants:
 //   - current public routes plus 404, real SEO head, noindex ONLY on /thanks/ + 404
 //   - light default (no OS drift), header toggle → dark, label "Dark mode"/"Light mode", persists across reload
-//   - cursor dot never uses mix-blend-mode:difference (no mauve tint over dark)
-//   - shell on every page (cursor/grain/progress), reduced motion honoured, mobile drawer at 375
+//   - native cursor only
+//   - shell on every page (grain/progress), reduced motion honoured, mobile drawer at 375
 //   - blog layer + topic filters, 3-step contact form (steps and validation; the final send is not exercised)
 //   - keyboard: skip link, toggle via Enter, FAQ via Space; axe wcag2a/aa/21aa/22aa clean
 //   - reduced motion and no-JS at 375 and 1440: pinned scenes in flow, every screenshot/panel/stamp/loop link
@@ -98,7 +98,7 @@ const observe = () => driver.executeScript(function () {
     overflow: document.documentElement.scrollWidth > innerWidth + 1,
     bg: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute('data-theme'),
     toggleLabel: document.querySelector('#themeToggle [data-theme-label]')?.textContent,
-    cursorBlend: cur ? getComputedStyle(cur).mixBlendMode : null, hasGrain: !!document.querySelector('.zs-grain'), hasProg: !!document.getElementById('zsProg'),
+    hasCursorDot: !!cur, hasGrain: !!document.querySelector('.zs-grain'), hasProg: !!document.getElementById('zsProg'),
     mnavVisible: !!document.querySelector('.mnav') && getComputedStyle(document.querySelector('.mnav')).display !== 'none',
     menuToggleVisible: !!document.getElementById('mobileMenuToggle') && vis(document.getElementById('mobileMenuToggle')),
     nlinksVisible: !!document.querySelector('.nlinks') && getComputedStyle(document.querySelector('.nlinks')).display !== 'none',
@@ -181,7 +181,7 @@ try {
     await load(route, w); const o = await observe();
     check(o.h1 && !o.overflow, route + '@' + w + ' overflow/h1'); check(o.underlines === 0, route + '@' + w + ' underlines ' + o.underlines);
     check(o.bg === SNOW && o.theme === 'light' && o.toggleLabel === 'Dark mode', route + '@' + w + ' default theme/label: ' + o.theme + ' / ' + o.toggleLabel);
-    check(o.cursorBlend !== 'difference' && o.hasGrain && o.hasProg, route + '@' + w + ' shell (cursor blend=' + o.cursorBlend + ')');
+    check(!o.hasCursorDot && o.hasGrain && o.hasProg, route + '@' + w + ' shell (cursor dot=' + o.hasCursorDot + ')');
     check(w < 900 ? o.menuToggleVisible && !o.mnavVisible && !o.nlinksVisible : !o.menuToggleVisible && !o.mnavVisible && o.nlinksVisible, route + '@' + w + ' navigation');
     check(o.images.every((i) => i.ok && i.reserved), route + '@' + w + ' images: ' + JSON.stringify(o.images.filter((i) => !i.ok || !i.reserved).map((i) => i.src)));
     if(template === 'article') {

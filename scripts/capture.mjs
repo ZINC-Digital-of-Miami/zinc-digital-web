@@ -70,8 +70,8 @@ if (process.env.CHROMEDRIVER_PATH) builder.setChromeService(new chrome.ServiceBu
 const d = await builder.build();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const shot = async () => Buffer.from((await d.sendAndGetDevToolsCommand('Page.captureScreenshot', { format: 'png' })).data, 'base64');
-// Finished state for capture: no transitions, every reveal/scroll-in element in, cursor and grain off.
-const FREEZE = `if (!document.getElementById('cap-freeze')) { const s = document.createElement('style'); s.id = 'cap-freeze'; s.textContent = '*,*::before,*::after{transition:none!important;caret-color:transparent!important}.zs-cur,.cur,.zs-grain,.grain{display:none!important}'; document.head.appendChild(s); }
+// Finished state for capture: no transitions, every reveal/scroll-in element in, grain off.
+const FREEZE = `if (!document.getElementById('cap-freeze')) { const s = document.createElement('style'); s.id = 'cap-freeze'; s.textContent = '*,*::before,*::after{transition:none!important;caret-color:transparent!important}.zs-grain,.grain{display:none!important}'; document.head.appendChild(s); }
   document.querySelectorAll('.rv,.rv-stag,.stamp,.commit li,.hero,.reveal').forEach((e) => e.classList.add('in'));
   document.getAnimations().forEach((a) => { if (a instanceof CSSTransition) a.finish(); });`;
 // The site's CSP meta policy would block the freeze <style> above, so CSP is bypassed for capture only.

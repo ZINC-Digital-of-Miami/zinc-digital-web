@@ -170,7 +170,7 @@ for (const { rel, html } of pages) {
   check(/\btype="button"/.test(themeToggle) && /\baria-label="[^"]+"/.test(themeToggle) && /class="ic"[^>]*aria-hidden="true"/.test(themeToggle), rel + ' is missing the accessible icon-only appearance toggle');
   check(themeToggle.replace(/<[^>]+>/g, '').trim() === '' && !themeToggle.includes('data-theme-label'), rel + ' appearance toggle must not render a visible text label');
   check(!/mix-blend-mode:\s*difference/.test(html), rel + ' cursor still uses mix-blend-mode difference');
-  check(html.includes('id="zsCur"') && html.includes('class="zs-grain"'), rel + ' is missing the shell cursor/grain');
+  check(!html.includes('id="zsCur"') && html.includes('class="zs-grain"'), rel + ' must retain grain and use the native cursor');
   check(html.includes('href="/contact/#message-jaymie"'), rel + ' is missing the private Jaymie message link');
   check(!html.includes('href="/admin/"'), rel+' exposes the admin link in public HTML');
   check(!/href="(?:tel:|sms:)|"telephone"/.test(html), rel + ' exposes a phone contact');
