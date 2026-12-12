@@ -21,9 +21,13 @@ if(bar&&open){
  accept.disabled=window.zincPrivacySignal===true;
  if(window.zincPrivacySignal){status.hidden=false;status.textContent='Optional tracking is off because your browser sends a privacy signal. We honor Global Privacy Control and Do Not Track.';}
  else if(window.zincPrivacyStorage===false){status.hidden=false;status.textContent='Your browser cannot save a preference. Optional tracking is off.';}
- const expand=()=>{options.hidden=false;settings.setAttribute('aria-expanded','true');};
+ const expand=(show=true)=>{
+  options.hidden=!show;
+  settings.setAttribute('aria-expanded',String(show));
+  settings.textContent=show?'Hide settings':'Choose settings';
+ };
  open.addEventListener('click',()=>{bar.hidden=false;expand();settings.focus();});
- settings.addEventListener('click',()=>{expand();inputs[0]?.focus();});
+ settings.addEventListener('click',()=>{expand(Boolean(options.hidden));if(!options.hidden)inputs[0]?.focus();});
  close.addEventListener('click',()=>{bar.hidden=true;open.focus();});
  const persist=(choices:PrivacyChoices)=>{
   const next=window.zincPrivacySignal?denied:choices;
