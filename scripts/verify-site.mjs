@@ -364,14 +364,15 @@ try {
   // Only the isolated loopback browser uses stand-ins. No request is submitted.
   if (mode==='full' && new URL(base).hostname==='127.0.0.1') {
     await driver.executeScript('localStorage.removeItem("zinc-privacy")');
-    await load('/contact/?service=seo',375);
-    await driver.executeScript(`
+    // Mirror the real provider bootstraps in the document head, before the form module.
+    await driver.sendAndGetDevToolsCommand('Page.addScriptToEvaluateOnNewDocument',{source:`
       window.proposalEvents=[];
       window.addEventListener('zinc:consent',()=>{
         window.gtag=(cmd,event,params)=>{if(cmd==='event')window.proposalEvents.push([event,params.service_slug])};
         window.clarity=(cmd,event)=>{if(cmd==='event')window.proposalEvents.push([event])};
-      },{once:true,capture:true});
-    `);
+      },{once:true});
+    `});
+    await load('/contact/?service=seo',375);
     await driver.findElement(By.css('[data-privacy-accept]')).click();
     await driver.findElement(By.id('inquiry-name')).sendKeys('Test');
     const events=await driver.executeScript('return window.proposalEvents');
