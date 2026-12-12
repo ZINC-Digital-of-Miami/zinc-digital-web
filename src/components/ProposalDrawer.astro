@@ -23,7 +23,7 @@ const copy: Record<string,string>={
 const href='/contact/'+(slug?'?service='+slug:'');
 ---
 <aside class="proposal-bar" aria-label={'Request a '+label+' proposal'} data-proposal-bar data-service-slug={slug}>
-  <div class="proposal-bar-copy"><span class="proposal-eyebrow">From insight to a brief</span><strong>{label}</strong><span class="proposal-description">{slug?copy[slug]:'Tell us what you want to achieve.'}</span></div>
+  <div class="proposal-bar-copy"><span class="proposal-eyebrow">Planning a project?</span><strong>{label}</strong><span class="proposal-description">{slug?copy[slug]:'Tell us what you want to achieve.'}</span></div>
   <a class="proposal-open" href={href} data-proposal-open data-service-slug={slug}>Request a proposal <span aria-hidden="true">↗</span></a>
 </aside>
 <dialog class="proposal-drawer" data-proposal-drawer data-service-slug={slug} aria-labelledby="proposal-title" aria-describedby="proposal-description">
@@ -40,9 +40,7 @@ const href='/contact/'+(slug?'?service='+slug:'');
  initProposalDrawer();
 </script>
 <style>
- :global(body:has([data-proposal-bar])){padding-bottom:128px}
- :global(html:has([data-proposal-bar])){scroll-padding-bottom:140px}
- .proposal-bar{position:fixed;z-index:80;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 48px));display:flex;align-items:center;justify-content:space-between;gap:28px;padding:20px 24px;border-left:3px solid var(--mag);background:var(--color-near-black);color:var(--color-snow);box-shadow:0 8px 32px rgb(0 0 0 / .18)}
+ .proposal-bar{position:relative;margin:0 auto clamp(40px,5vw,84px);width:min(1120px,calc(100% - 48px));display:flex;align-items:center;justify-content:space-between;gap:28px;padding:20px 24px;border-left:3px solid var(--mag);background:var(--color-near-black);color:var(--color-snow);box-shadow:0 8px 32px rgb(0 0 0 / .18)}
  .proposal-bar-copy{display:grid;grid-template-columns:auto 1fr;gap:3px 24px;align-items:baseline;min-width:0}.proposal-eyebrow{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.proposal-bar .proposal-eyebrow{grid-column:1/-1;color:var(--color-gray-on-dark)}
  .proposal-bar strong{font-family:var(--fd);font-weight:800;font-size:23px;line-height:1.2;letter-spacing:-.02em}.proposal-description{color:var(--color-gray-on-dark);font-size:14px;line-height:1.4;max-width:35ch}
  .proposal-bar .proposal-open{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:48px;flex-shrink:0;padding:12px 18px;background:var(--color-snow);color:var(--color-near-black);font-family:var(--fm);font-size:12px;text-transform:uppercase;letter-spacing:.025em}.proposal-open span{font-size:23px;line-height:1}.proposal-bar .proposal-open:hover{background:var(--color-teal);color:var(--color-near-black)}
@@ -53,6 +51,6 @@ const href='/contact/'+(slug?'?service='+slug:'');
  :is(.proposal-close,.proposal-open):focus-visible{outline:3px solid var(--tealt);outline-offset:4px}
  @keyframes proposal-enter{from{transform:translateX(30px);opacity:.5}to{transform:translateX(0);opacity:1}}
  @media(max-width:900px){.proposal-description{display:none}.proposal-bar-copy{display:block}.proposal-bar .proposal-eyebrow{display:block;margin-bottom:5px}}
- @media(max-width:600px){.proposal-bar{width:calc(100% - 24px);bottom:max(12px,env(safe-area-inset-bottom));padding:14px;gap:14px}.proposal-bar strong{font-size:18px;display:block}.proposal-bar .proposal-eyebrow{display:none}.proposal-bar .proposal-open{font-size:12px;gap:10px;padding:10px;max-width:48%}.proposal-open span{font-size:20px}.proposal-drawer-head{padding:10px 20px}.proposal-drawer-body{padding:26px 22px max(32px,env(safe-area-inset-bottom))}.proposal-drawer :global(.p-fields){grid-template-columns:1fr}.proposal-drawer h2{font-size:38px}}
+ @media(max-width:600px){.proposal-bar{width:calc(100% - 48px);padding:20px;gap:14px;flex-direction:column;align-items:stretch}.proposal-bar strong{font-size:18px;display:block}.proposal-bar .proposal-eyebrow{display:none}.proposal-bar .proposal-open{font-size:12px;gap:10px;padding:12px;max-width:100%}.proposal-open span{font-size:20px}.proposal-drawer-head{padding:10px 20px}.proposal-drawer-body{padding:26px 22px max(32px,env(safe-area-inset-bottom))}.proposal-drawer :global(.p-fields){grid-template-columns:1fr}.proposal-drawer h2{font-size:38px}}
  @media(prefers-reduced-motion:reduce){.proposal-drawer[open]{animation:none}}
 </style>

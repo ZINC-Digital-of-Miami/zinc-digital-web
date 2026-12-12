@@ -1,4 +1,6 @@
 {
+  "article-service-visit": {"src":"/articles/service-visit-workflow.png","width":1536,"height":1024},
+  "thin-brick-illustration": {"src":"/work/case-material/thin-brick-illustration.png","width":1536,"height":1024},
   "article-expertise-cluster": {"src":"/articles/expertise-to-article-cluster.png","width":1672,"height":941},
   "article-ai-editorial-planning": {"src":"/articles/ai-editorial-planning-studio.png","width":1672,"height":941},
   "article-order-economics": {"src":"/articles/article-order-economics.png","width":1672,"height":941},

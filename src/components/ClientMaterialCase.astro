@@ -10,12 +10,38 @@ interface Props { study: Case }
 const { study } = Astro.props;
 const story=engagementStories[study.slug];
 const carla = study.slug === 'carla-funk-photography';
-const engagementTitle = study.slug === 'ballad-health' ? 'A merger.\nThousands of pages.' : study.slug === 'meade-tractor' ? 'Local search.\nEnterprise scale.' : 'National search.\nEnterprise scale.';
+const meade = study.slug === 'meade-tractor';
+const shale = study.slug === 'general-shale';
+const engagementTitle = meade ? 'One dealer at a time.' : shale ? 'Introducing Thin Brick.' : 'A merger.\nThousands of pages.';
 const concepts = [['heirloom','Heirloom'],['modern-muse','Modern Muse'],['blue-ridge','Blue Ridge']];
 ---
 <article class="material-case">
-  <section class="section wrap"><div class="intro-grid"><div><p class="kick">The engagement</p><h2 class="disp">{carla ? 'A portfolio she can\nmanage herself.' : engagementTitle}</h2></div><div><p>{study.situation}</p>{carla && <p>The upgrade adds private image management so new photographs can reach the portfolio without a separate publishing request.</p>}<dl><div><dt>Scope</dt><dd>{study.scope}</dd></div>{study.timeline && <div><dt>{carla?"Status":"Period"}</dt><dd>{study.timeline}</dd></div>}</dl><a class="arrow" href={study.url} target="_blank" rel="noopener noreferrer">{carla ? 'Visit the existing website' : 'Visit '+study.title} </a></div></div></section>
-  {story && <section class="section story-section"><div class="wrap"><div class="story-lead"><p class="kick">The work in context</p><h2 class="disp">{story.title}</h2><p>{story.intro}</p></div><div class="story-flow" aria-label="Engagement context">{story.flow.map((item,i)=><span><CaseNumber value={i+1}/>{item}</span>)}</div><div class="story-sections">{story.sections.map(([title,body])=><article><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>}
+  <section class="section wrap"><div class="intro-grid"><div><p class="kick">The engagement</p><h2 class="disp">{carla ? 'Adding photos\nbetween shoots.' : engagementTitle}</h2></div><div><p>{study.situation}</p>{carla && <p>The aim is for Carla to add a new session to her portfolio herself, without sending a separate publishing request.</p>}<dl><div><dt>Scope</dt><dd>{study.scope}</dd></div>{study.timeline && <div><dt>{carla?"Status":"Period"}</dt><dd>{study.timeline}</dd></div>}</dl><a class="arrow" href={study.url} target="_blank" rel="noopener noreferrer">{carla ? 'Visit the existing website' : 'Visit '+study.title} </a></div></div></section>
+  {story && <section class="section story-section">
+    <div class="wrap">
+      <div class:list={[{'story-context': meade || shale}]}>
+        <div class="story-lead">
+          <p class="kick">The work in context</p>
+          <h2 class="disp">{story.title}</h2>
+          <p>{story.intro}</p>
+          {meade && <a class="arrow" href="https://meadetractor.com/locations/">Find a dealership today</a>}
+          {shale && <a class="arrow" href="https://generalshale.com/old-brick-originals/">See General Shale’s Thin Brick collection</a>}
+        </div>
+        {meade && <figure class="evidence">
+          <div class="dealer-map"><span>Meade Tractor / 2018</span><span>23 farm &amp; home stores</span>
+            <img src="/media/meade-tractor-network.svg" width="902" height="538" loading="lazy" alt="Meade Tractor’s 2018 dealership network spanned Kentucky, Tennessee, Virginia, West Virginia and North Carolina." />
+          </div>
+          <figcaption>The <a href="https://www.farm-equipment.com/ext/resources/aei/2018/April/AEI_Big-Dealer-Report_2018_0418_Web.pdf#page=11">2018 Big Dealer Report</a> lists Meade’s 23 agricultural stores across these five states.</figcaption>
+        </figure>}
+        {shale && <figure class="evidence">
+          <Img k="thin-brick-illustration" alt="Illustration of two pieces of red clay veneer showing the slim edge of thin brick." sizes="(max-width: 800px) 90vw, 44vw" widths={[480,720,960,1280]} quality={95} />
+          <figcaption>Thin brick profile, illustrated. For a finished project, see <a href="https://generalshale.com/resources/file/99ce2418-90c8-4885-b489-e87abda26cbc.pdf#page=18">General Shale’s feature on The Foundry</a> in its 2013 publication.</figcaption>
+        </figure>}
+      </div>
+      {story.flow && <div class="story-flow" aria-label="Engagement context">{story.flow.map((item,i)=><span><CaseNumber value={i+1}/>{item}</span>)}</div>}
+      <div class="story-sections" style={shale ? '--client-accent:#e08867' : undefined}>{story.sections.map(([title,body],i)=><article>{(meade||shale) && <CaseNumber value={i+1}/>}<h3>{title}</h3><p>{body}</p></article>)}</div>
+    </div>
+  </section>}
   {carla && <>
     <section class="section white" id="website" data-case-pages="carla-funk-photography"><div class="wrap"><p class="kick"><CaseNumber value={1}/> Existing website · Built by ZINC in 2025</p><h2 class="disp">Her photography, online.</h2><p>The existing website brings Carla’s portfolio, services, story and contact information together. These captures show the live site before the one-year upgrade.</p><div class="website-art"><CaseHeroMockup study={study} loading="lazy" /></div></div></section>
     <section class="section wrap" id="upgrade"><p class="kick"><CaseNumber value={2}/> One-year upgrade · In progress</p><h2 class="disp">The next direction.</h2><p>The design review explores three visual directions for the next version of Carla’s website. These are upgrade concepts, with desktop and mobile layouts shown together.</p><a class="arrow" href="https://carla-funk-design-review.zinc160262.chatgpt.site/" target="_blank" rel="noopener noreferrer">Explore the upgrade design review </a><BeforeAfter before="carla-home-desktop" after="carla-upgrade-heirloom" beforeName="Existing" afterName="Concept" beforeLabel="Existing · 2025" afterLabel="Heirloom · Concept" beforeAlt="Carla Funk live website built by ZINC in 2025" afterAlt="Heirloom desktop design concept for Carla Funk’s one-year upgrade" aspectRatio="1440 / 1000" afterCrop={{left:48,top:254,width:1100}}>Existing website compared with the Heirloom concept. The upgrade is in progress; three directions are shown below.</BeforeAfter><div class="concept-grid">{concepts.map(([key,label])=><figure><LVSImage k={'carla-upgrade-'+key} alt={label+' website upgrade concept for Carla Funk, with desktop and mobile designs'} sizes="(max-width: 800px) 90vw, 30vw"/><figcaption>{label} / Design concept · In progress</figcaption></figure>)}</div></section>
@@ -24,12 +50,27 @@ const concepts = [['heirloom','Heirloom'],['modern-muse','Modern Muse'],['blue-r
   </>}
 </article>
 <style>
-.material-case{--ink:#181a1c;--muted:#555;--line:#d2d2d0;--bg:#f2f1ee;--bg2:#fff;--pn:#fff;--tealt:#007f83;background:#f2f1ee;color:#181a1c}.zn-page-hero{padding:70px 0;background:#111416;color:#fff}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}h1{font-size:clamp(58px,7vw,110px);line-height:1;overflow-wrap:break-word;margin:24px 0}h1 span{color:#14b6bb}.lede{font-size:clamp(22px,2.3vw,32px);line-height:1.4}.hero-art{min-width:0;background:white;padding:20px}.hero-art> :global(img),.hero-art> :global(picture)> :global(img){width:100%;height:auto;max-height:440px;object-fit:contain}.kick,dt,figcaption{font:11px/1.7 var(--fm)}.section{padding-block:65px;scroll-margin-top:90px}.section h2{font-size:clamp(42px,5vw,72px);line-height:1.05;white-space:pre-line;margin:22px 0}.section p{font-size:18px;line-height:1.7;max-width:62ch}.white{background:white}.website-art{max-width:1000px;margin:30px auto 0}.concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:35px;align-items:start}figure{margin:0;min-width:0}figcaption{padding-top:14px;color:#555}.concept-grid figure{background:white;border:1px solid #ddd;padding:16px}.identity-grid{display:grid;grid-template-columns:1fr 2fr;gap:35px;align-items:start}.portrait :global(img){width:100%;height:auto}.logo-stack{display:grid;grid-template-columns:1fr 1fr;gap:20px}.logo{padding:24px;background:white;border:1px solid #ddd}.logo :global(img){width:100%;height:150px;object-fit:contain}.logo.dark{background:#181a1c}.logo.mixed{background:#888}.logo.mixed figcaption{color:#111}.logo.dark figcaption{color:#ddd}dl{display:flex;flex-wrap:wrap;gap:25px;border-top:1px solid #ccc;margin:25px 0;padding-top:25px}dd{margin:8px 0 0;line-height:1.6}.closing{padding-block:35px;border-top:1px solid #ccc}a:focus-visible{outline:3px solid #00898d;outline-offset:5px}@media(max-width:800px){.intro-grid,.identity-grid,.concept-grid{grid-template-columns:1fr;gap:28px}.zn-page-hero{padding:45px 0}.section{padding-block:45px}.hero-art{padding:10px}.logo-stack{grid-template-columns:1fr}.portrait{max-width:400px}.section p{font-size:17px}}
-.story-section{background:#fff}.story-lead{max-width:850px}.story-lead h2{max-width:18ch}.story-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:28px 0;margin:35px 0;border-block:1px solid #ccc;font:18px/1.5 var(--fb)}.story-flow span{display:grid;gap:12px}.story-flow small{font:11px var(--fm);color:#007f83}.story-sections{display:grid;grid-template-columns:1fr 1fr;gap:35px 55px}.story-sections article:first-child{grid-column:1/-1;max-width:900px}.story-sections h3{font:500 25px/1.2 var(--fb);margin-bottom:15px}.closing{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}@media(max-width:800px){.story-sections{grid-template-columns:1fr}.story-flow{gap:16px;font-size:15px}.story-sections p{font-size:17px}}
+.material-case{--ink:#181a1c;--muted:#555;--line:#d2d2d0;--bg:#fff;--bg2:#fff;--pn:#fff;--tealt:#007f83;background:#fff;color:#181a1c}.zn-page-hero{padding:70px 0;background:#111416;color:#fff}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}h1{font-size:clamp(58px,7vw,110px);line-height:1;overflow-wrap:break-word;margin:24px 0}h1 span{color:#14b6bb}.lede{font-size:clamp(22px,2.3vw,32px);line-height:1.4}.hero-art{min-width:0;background:white;padding:20px}.hero-art> :global(img),.hero-art> :global(picture)> :global(img){width:100%;height:auto;max-height:440px;object-fit:contain}.kick,dt,figcaption{font:11px/1.7 var(--fm)}.section{padding-block:65px;scroll-margin-top:90px}.section h2{font-size:clamp(42px,5vw,72px);line-height:1.05;white-space:pre-line;margin:22px 0}.section p{font-size:18px;line-height:1.7;max-width:62ch}.white{background:white}.website-art{max-width:1000px;margin:30px auto 0}.concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:35px;align-items:start}figure{margin:0;min-width:0}figcaption{padding-top:14px;color:#555}.concept-grid figure{background:white;border:1px solid #ddd;padding:16px}.identity-grid{display:grid;grid-template-columns:1fr 2fr;gap:35px;align-items:start}.portrait :global(img){width:100%;height:auto}.logo-stack{display:grid;grid-template-columns:1fr 1fr;gap:20px}.logo{padding:24px;background:white;border:1px solid #ddd}.logo :global(img){width:100%;height:150px;object-fit:contain}.logo.dark{background:#181a1c}.logo.mixed{background:#888}.logo.mixed figcaption{color:#111}.logo.dark figcaption{color:#ddd}dl{display:flex;flex-wrap:wrap;gap:25px;border-top:1px solid #ccc;margin:25px 0;padding-top:25px}dd{margin:8px 0 0;line-height:1.6}.closing{padding-block:35px;border-top:1px solid #ccc}a:focus-visible{outline:3px solid #00898d;outline-offset:5px}@media(max-width:800px){.intro-grid,.identity-grid,.concept-grid{grid-template-columns:1fr;gap:28px}.zn-page-hero{padding:45px 0}.section{padding-block:45px}.hero-art{padding:10px}.logo-stack{grid-template-columns:1fr}.portrait{max-width:400px}.section p{font-size:17px}}
+.story-section{background:#fff;border-top:1px solid var(--line)}.story-lead{max-width:850px}.story-lead h2{max-width:18ch}.story-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:28px 0;margin:35px 0;border-block:1px solid #ccc;font:18px/1.5 var(--fb)}.story-flow span{display:grid;gap:12px}.story-flow small{font:11px var(--fm);color:#007f83}.story-sections{display:grid;grid-template-columns:1fr 1fr;gap:35px 55px}.story-sections article:first-child{grid-column:1/-1;max-width:900px}.story-sections h3{font:500 25px/1.2 var(--fb);margin-bottom:15px}.closing{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}@media(max-width:800px){.story-sections{grid-template-columns:1fr}.story-flow{gap:16px;font-size:15px}.story-sections p{font-size:17px}}
 
 :global(html[data-theme="dark"]) .material-case :is(.story-section,.white){background:var(--bg2)}
 :global(html[data-theme="dark"]) .material-case :is(figcaption,.story-flow small){color:var(--muted)}
 :global(html[data-theme="dark"]) .material-case .concept-grid figure{background:var(--pn);border-color:var(--line)}
 :global(html[data-theme="dark"]) .material-case .logo:not(.dark) figcaption{color:#111}
 
+.story-context{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;padding-bottom:42px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.story-context .arrow{display:inline-block;margin-top:20px}
+.evidence{width:100%;max-width:640px;justify-self:center}
+.evidence img,.evidence :global(picture img){display:block;width:100%;height:auto}
+.evidence figcaption{font:15px/1.5 var(--fb);max-width:62ch}
+.evidence a{color:var(--tealt);font-weight:700}
+.evidence a::after{content:" ↗";white-space:nowrap}
+.evidence a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.dealer-map{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:clamp(18px,3vw,38px);background:#153b2e;color:#fff;font:14px/1.35 var(--fm)}
+.dealer-map span+span{color:#f4d765}
+.story-context+.story-sections{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,55px)}
+.story-context+.story-sections article:first-child{grid-column:auto}
+.story-context+.story-sections h3{margin-top:18px}
+.story-context+.story-sections{--case-accent:var(--client-accent,#e1b942)}
+@media(max-width:800px){.story-context,.story-context+.story-sections{grid-template-columns:1fr}.dealer-map{font-size:12px}}
 </style>

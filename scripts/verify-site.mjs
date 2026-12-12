@@ -5,7 +5,7 @@
 // 2 same-origin woff2 + 1 embedded display face, all three preloaded, no underline, no overflow, no CLS from fonts), with the
 // preview-era assertions replaced by the redesign's invariants:
 //   - current public routes plus 404, real SEO head, noindex ONLY on /thanks/ + 404
-//   - light default (no OS drift), header toggle → dark, label "Dark mode"/"Light mode", persists across reload
+//   - light default (no OS drift), header toggle → dark, accessible label and pressed state, persists across reload
 //   - cursor dot never uses mix-blend-mode:difference (no mauve tint over dark)
 //   - shell on every page (cursor/grain/progress), reduced motion honoured, mobile drawer at 375
 //   - blog layer + topic filters, 3-step contact form (steps and validation; the final send is not exercised)
@@ -73,6 +73,12 @@ const matchedDriver = () => {
 };
 // In-page probes. reach(): scroll only the window, as a user would, and require each element inside the viewport
 // and top-most at its centre (an overflow:hidden track never scrolls). baState(): which image shows on each side.
+const HOME_TARGETS = [
+  ['work specialty', '.home-lane-directory a', 'h3', 3],
+  ['featured case', '#work .project .meta h3 a', null, 4],
+  ['U.S. Oil destination', '#uso + .meta + .project-links a', null, 2],
+  ['service link', '#services .service-directory a', null, slugs.length],
+];
 const REACH = `const [sel, inner] = arguments; const out = [];
   for (const el of document.querySelectorAll(sel)) { const rail=el.closest('.case-slider .uso-track'); if(rail){rail.style.scrollSnapType='none';rail.scrollLeft=el.offsetLeft-parseFloat(getComputedStyle(rail).paddingLeft);} for (let k = 0; k < 3; k++) { const q = el.getBoundingClientRect(); scrollTo({ top: scrollY + q.top + q.height / 2 - innerHeight / 2, behavior: 'instant' }); }
     const r = el.getBoundingClientRect(); const t = (inner && el.querySelector(inner)) || el; const tr = t.getBoundingClientRect();
@@ -97,7 +103,8 @@ const observe = () => driver.executeScript(function () {
     underlines: anchors.filter((a) => !a.href.startsWith('mailto:') && getComputedStyle(a).textDecorationLine !== 'none').length,
     overflow: document.documentElement.scrollWidth > innerWidth + 1,
     bg: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute('data-theme'),
-    toggleLabel: document.querySelector('#themeToggle [data-theme-label]')?.textContent,
+    toggleLabel: document.querySelector('#themeToggle')?.getAttribute('aria-label'),
+    togglePressed: document.querySelector('#themeToggle')?.getAttribute('aria-pressed'),
     cursorBlend: cur ? getComputedStyle(cur).mixBlendMode : null, hasGrain: !!document.querySelector('.zs-grain'), hasProg: !!document.getElementById('zsProg'),
     mnavVisible: !!document.querySelector('.mnav') && getComputedStyle(document.querySelector('.mnav')).display !== 'none',
     menuToggleVisible: !!document.getElementById('mobileMenuToggle') && vis(document.getElementById('mobileMenuToggle')),
@@ -180,7 +187,7 @@ try {
   for (const [route, template] of samples) for (const w of mode === 'full' ? [1440, 375] : [375, 1440]) {
     await load(route, w); const o = await observe();
     check(o.h1 && !o.overflow, route + '@' + w + ' overflow/h1'); check(o.underlines === 0, route + '@' + w + ' underlines ' + o.underlines);
-    check(o.bg === SNOW && o.theme === 'light' && o.toggleLabel === 'Dark mode', route + '@' + w + ' default theme/label: ' + o.theme + ' / ' + o.toggleLabel);
+    check(o.bg === SNOW && o.theme === 'light' && o.toggleLabel === 'Switch to dark appearance' && o.togglePressed === 'false', route + '@' + w + ' default theme/label: ' + o.theme + ' / ' + o.toggleLabel);
     check(o.cursorBlend !== 'difference' && o.hasGrain && o.hasProg, route + '@' + w + ' shell (cursor blend=' + o.cursorBlend + ')');
     check(w < 900 ? o.menuToggleVisible && !o.mnavVisible && !o.nlinksVisible : !o.menuToggleVisible && !o.mnavVisible && o.nlinksVisible, route + '@' + w + ' navigation');
     check(o.images.every((i) => i.ok && i.reserved), route + '@' + w + ' images: ' + JSON.stringify(o.images.filter((i) => !i.ok || !i.reserved).map((i) => i.src)));
@@ -194,7 +201,7 @@ try {
     // theme: OS dark must NOT change anything; the toggle must.
     await driver.sendAndGetDevToolsCommand('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] }); check((await observe()).bg === SNOW, route + ' OS dark drift'); await driver.sendAndGetDevToolsCommand('Emulation.setEmulatedMedia', { features: [] });
     if (template === 'home' || template === 'service') {
-      await driver.findElement(By.id('themeToggle')).click(); const d = await observe(); check(d.theme === 'dark' && d.bg === NEAR_BLACK && d.toggleLabel === 'Light mode', route + ' toggle → dark'); await capture((route === '/' ? 'home' : 'service') + '--' + w + '--dark');
+      await driver.findElement(By.id('themeToggle')).click(); const d = await observe(); check(d.theme === 'dark' && d.bg === NEAR_BLACK && d.toggleLabel === 'Switch to light appearance' && d.togglePressed === 'true', route + ' toggle → dark'); await capture((route === '/' ? 'home' : 'service') + '--' + w + '--dark');
       await driver.navigate().refresh(); await settle(); check((await observe()).theme === 'dark', route + ' dark persists across reload');
       await finish(); await driver.executeScript(axeSrc); const dark = await driver.executeAsyncScript('const d=arguments[arguments.length-1];axe.run(document,{runOnly:{type:"tag",values:["wcag2aa"]}}).then(r=>d(r.violations.map(v=>v.id)))'); check(dark.length === 0, route + ' dark-mode axe ' + dark.join(','));
       await driver.findElement(By.id('themeToggle')).click(); check((await observe()).theme === 'light', route + ' toggle → light');
@@ -205,8 +212,23 @@ try {
   await driver.actions().sendKeys(Key.TAB).perform(); check(await driver.executeScript('return document.activeElement.classList.contains("skip-link")'), 'first Tab lands on skip link');
   await driver.executeScript('document.getElementById("themeToggle").focus()'); await driver.actions().sendKeys(Key.ENTER).perform(); check((await observe()).theme === 'dark', 'Enter toggles theme'); await driver.actions().sendKeys(Key.ENTER).perform();
   await driver.executeScript('document.querySelector(".p-faq summary").focus()'); await driver.actions().sendKeys(Key.SPACE).perform(); check(await driver.executeScript('return document.querySelector(".p-faq details").open'), 'Space opens FAQ');
-  // Mobile drawer: modal focus, scroll restoration, every exit and real navigation.
   const openMenu = async () => { await driver.findElement(By.id('mobileMenuToggle')).click(); await driver.wait(() => driver.executeScript('return document.getElementById("mobileMenu").dataset.visible === "true"'), 1500); await settle(); };
+  for(const width of [375,1440]) {
+    await load('/',width);
+    const mobile=width<900;
+    if(mobile) await openMenu();
+    const id=mobile?'mobileServiceLinks':'serviceLinks';
+    const button=await driver.findElement(By.css('[aria-controls="'+id+'"]'));
+    await button.click();
+    const list=await driver.findElement(By.id(id));
+    check(await list.isDisplayed() && (await list.findElements(By.css('a'))).length===slugs.length, 'menu shows each service @'+width);
+    await driver.actions().sendKeys(Key.TAB).perform();
+    check(await driver.executeScript('return document.activeElement===document.getElementById(arguments[0]).querySelector("a")', id), 'first service is keyboard accessible @'+width);
+    await driver.actions().sendKeys(Key.ESCAPE).perform();
+    check(!await list.isDisplayed() && await driver.executeScript('return document.activeElement===arguments[0]',button), 'closing services restores button focus @'+width);
+    if(mobile) check(await driver.executeScript('return document.querySelector("#mobileMenu").open'), 'closing services preserves the parent menu');
+  }
+  // Mobile drawer: modal focus, scroll restoration, every exit and real navigation.
   const menuClosed = () => driver.wait(() => driver.executeScript('return !document.getElementById("mobileMenu").open'), 1500);
   await load('/blog/', 375);
   await driver.executeScript('window.scrollTo(0,300)');
@@ -243,7 +265,20 @@ try {
   for (const w of [375, 1440]) {
     await load('/', w); const rm = await observe(); check(rm.animated === 0, 'reduced motion @' + w + ': ' + rm.animated + ' elements still animate'); check(await driver.executeScript('return Array.from(document.querySelectorAll(".rv")).every(e=>getComputedStyle(e).opacity==="1")'), 'reduced motion @' + w + ': reveals visible');
     if (w === 375) { await openMenu(); check(await driver.executeScript('return document.getAnimations().filter(a=>a instanceof CSSTransition).length === 0'), 'drawer honours reduced motion'); await driver.actions().sendKeys(Key.ESCAPE).perform(); await menuClosed(); }
-    for (const [name, sel, inner] of [['layer panel', '.hz-panel', '.hz-h'], ['U.S. Oil stamp', '.stamp', '.stamp-k'], ['loop service link', '.layer-list a', null]]) { const r = await driver.executeScript(REACH, sel, inner); check(r.length > 0 && r.every((x) => x.ok), 'reduced motion @' + w + ' home: ' + name + 's unreachable ' + JSON.stringify(r.filter((x) => !x.ok).slice(0, 3))); }
+    for (const [name, sel, inner, count] of HOME_TARGETS) { const r = await driver.executeScript(REACH, sel, inner); check(r.length === count && r.every((x) => x.ok), 'reduced motion @' + w + ' home: ' + name + 's unreachable ' + JSON.stringify(r.filter((x) => !x.ok).slice(0, 3))); }
+    const preview=await driver.findElement(By.css('#uso [data-case-next]'));
+    // The reachability pass above ends much farther down the page. Bring the
+    // real control clear of the sticky header before exercising native clicks.
+    await driver.executeScript('arguments[0].scrollIntoView({block:"center",behavior:"instant"})', preview);
+    await preview.click();
+    await driver.wait(()=>driver.executeScript('const t=document.querySelector("#uso .uso-track");return t.scrollLeft>0 && t.scrollLeft>=t.scrollWidth-t.clientWidth-2'),1500);
+    await driver.wait(async()=>!await preview.isEnabled(),1500);
+    check(await driver.executeScript('return document.querySelector("#uso [data-case-count]").textContent.includes("2 / 2") && !document.querySelector("#uso [data-case-prev]").disabled'), 'second U.S. Oil preview is the final slide @'+w);
+    await driver.findElement(By.css('#uso [data-case-prev]')).click();
+    await driver.wait(()=>driver.executeScript('return document.querySelector("#uso .uso-track").scrollLeft===0'),1500);
+    await driver.wait(()=>preview.isEnabled(),1500);
+    check(await driver.executeScript(`const copy=[...document.querySelectorAll('#work .project .meta p')];return copy.length===4 && copy.every(el=>{const s=getComputedStyle(el);return parseFloat(s.fontSize)>=16 && s.textTransform==='none' && s.textAlign==='left'})`), 'readable project summaries @'+w);
+    check(await driver.executeScript('return getComputedStyle(document.querySelector("#work")).backgroundColor') === 'rgb(255, 255, 255)', 'white selected work background @'+w);
     await capture('home--' + w + '--reduced-motion');
     await load('/work/las-vegas-safety/', w); await reachAll('reduced motion @' + w + ' LVS:');
     check((await driver.findElements(By.css('.compare-grid figure'))).length === 2, 'LVS retains both original before/after presentations');
@@ -251,12 +286,12 @@ try {
   await driver.sendAndGetDevToolsCommand('Emulation.setEmulatedMedia', { features: [] });
   // Owner-reported homepage parity and the filter/reveal regression.
   await load('/', 1440);
-  const homeParity = await driver.executeScript(`const badge=document.querySelector('.signature img').getBoundingClientRect();return {badge:[badge.width,badge.height],demand:getComputedStyle(document.querySelector('.hz-panel:nth-child(2)')).backgroundColor,cards:[...document.querySelectorAll('.zn-editorial .gallery .project')].map(e=>e.querySelector('a')?.pathname)};`);
+  const homeParity = await driver.executeScript(`const badge=document.querySelector('.signature img').getBoundingClientRect();return {badge:[badge.width,badge.height],demand:getComputedStyle(document.querySelector('.home-lane-directory')).backgroundColor,cards:[...document.querySelectorAll('.zn-editorial .gallery .project .meta h3')].map(e=>e.querySelector('a')?.pathname)};`);
   check(Math.abs(homeParity.badge[0]-homeParity.badge[1]) < 1 && homeParity.badge[1] < 200, 'signature badge preserves square dimensions');
   check(homeParity.demand === NEAR_BLACK, 'Demand feature keeps the approved dark background');
-  check(homeParity.cards.length === 6 && homeParity.cards.every(p=>p?.startsWith('/work/')), 'homepage project cards link to case studies');
+  check(homeParity.cards.join('|') === ['/work/meade-tractor/','/work/general-shale/','/work/summit-marine-development/','/work/us-oil-solutions/'].join('|'), 'homepage project headings link to the four selected case studies');
   await driver.findElement(By.id('themeToggle')).click();
-  check(await driver.executeScript(`return getComputedStyle(document.querySelector('.hz-panel:nth-child(2)')).backgroundColor`) === NEAR_BLACK, 'Demand feature remains dark in the other theme');
+  check(await driver.executeScript(`return getComputedStyle(document.querySelector('.home-lane-directory')).backgroundColor`) === NEAR_BLACK, 'Demand feature remains dark in the other theme');
   await load('/work/demand/', 1440);
   await driver.executeScript(`window.scrollTo(0,document.querySelector('.wl-filterbar').getBoundingClientRect().top+scrollY-100)`);
   await driver.findElement(By.css('[data-lane-filter="Local search"]')).click();
@@ -287,10 +322,20 @@ try {
   check(await driver.executeScript(`return document.activeElement.id==='inquiry-email'&&document.querySelector('#inquiry-email').getAttribute('aria-invalid')==='true'&&document.querySelector('#inquiry-email-error').textContent.includes('email')&&document.querySelector('#inquiry-message').value.length>0`), 'server field error returns focus to the invalid step and preserves values');
   result.states.push({ contact: 'steps, validation, pending control and stubbed server field recovery verified; no inquiry sent' });
   if (mode === 'full') { await driver.sendAndGetDevToolsCommand('Emulation.setScriptExecutionDisabled', { value: true }); await driver.get(base + '/contact/'); check((await Promise.all((await driver.findElements(By.css('fieldset'))).map((f) => f.isDisplayed()))).every(Boolean), 'no-JS: all fieldsets visible'); check(await driver.findElement(By.css('[data-nojs-submit]')).isDisplayed(), 'no-JS: fallback control visible'); check(!(await driver.findElement(By.css('[data-next]')).isDisplayed()), 'no-JS: JS-only Continue hidden');
-    for (const w of [375, 1440]) { await viewport(w); await driver.get(base + '/work/las-vegas-safety/'); await reachAll('no-JS @' + w + ' LVS:'); check((await driver.findElements(By.css('.compare-grid figure'))).length === 2, 'no-JS LVS retains both before/after presentations'); await driver.get(base + '/'); for (const [name, sel, inner] of [['layer panel', '.hz-panel', '.hz-h'], ['U.S. Oil stamp', '.stamp', '.stamp-k'], ['loop service link', '.layer-list a', null]]) { const r = await driver.executeScript(REACH, sel, inner); check(r.length > 0 && r.every((x) => x.ok), 'no-JS @' + w + ' home: ' + name + 's unreachable'); } }
+    for (const w of [375, 1440]) { await viewport(w); await driver.get(base + '/work/las-vegas-safety/'); await reachAll('no-JS @' + w + ' LVS:'); check((await driver.findElements(By.css('.compare-grid figure'))).length === 2, 'no-JS LVS retains both before/after presentations'); await driver.get(base + '/'); for (const [name, sel, inner, count] of HOME_TARGETS) { const r = await driver.executeScript(REACH, sel, inner); check(r.length === count && r.every((x) => x.ok), 'no-JS @' + w + ' home: ' + name + 's unreachable'); } }
     await driver.sendAndGetDevToolsCommand('Emulation.setScriptExecutionDisabled', { value: false }); }
-  // case page pins exist and the horizontal track moves
-  await load('/work/summit-marine-development/', 1440); await driver.executeScript('window.scrollTo(0, document.getElementById("cHz").offsetTop + innerHeight)'); await new Promise((r) => setTimeout(r, 300)); check(/translateX\(-\d/.test(await driver.executeScript('return document.getElementById("cHzTrack").style.transform')), 'case screenshot scroller moves');
+  // Summit's single report should move with the page and still open full-size.
+  await load('/work/summit-marine-development/', 1440);
+  const report = await driver.findElement(By.css('#cHz .case-image'));
+  await driver.executeScript('arguments[0].scrollIntoView({block:"center",behavior:"instant"})',report);
+  const reportY = () => driver.executeScript('return arguments[0].getBoundingClientRect().top', report);
+  const before = await reportY();
+  await driver.executeScript('scrollBy({top:100,behavior:"instant"})');
+  check(Math.abs(before - await reportY() - 100) <= 1 && await driver.executeScript(`const t=document.getElementById("cHzTrack");return t.querySelectorAll("figure").length===1 && t.scrollWidth<=t.clientWidth+1`), 'single report scrolls normally and fits the page');
+  await report.click();
+  await driver.wait(()=>driver.executeScript('return document.querySelector(".gallery-viewer[open] .viewer-stage img")?.naturalWidth > 0'),2500);
+  await driver.actions().sendKeys(Key.ESCAPE).perform();
+  await driver.wait(()=>driver.executeScript('return document.activeElement === arguments[0] && !document.querySelector(".gallery-viewer[open]")',report),1500);
   // INP from Event Timing: trusted clicks and keys on the main controls. Entries under the 16 ms observer floor are
   // not reported, so performance.interactionCount proves the interactions happened; the slowest must stay < 100 ms.
   const INP = `return new Promise((done) => { const seen = []; new PerformanceObserver((l) => seen.push(...l.getEntries())).observe({ type: 'event', buffered: true, durationThreshold: 16 });

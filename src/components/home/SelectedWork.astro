@@ -1,5 +1,65 @@
 ---
 import ApprovedImage from '../ApprovedImage.astro';
+import Img from '../Img.astro';
+import CaseScene from '../CaseScene.astro';
+import OilSlider from './OilSlider.astro';
+import { services, layers, caseBy } from '../../data/site';
 
+const projects = [
+  ['meade-tractor','Local SEO and Google Maps optimization for 23 dealerships, covering equipment, parts and service searches.'],
+  ['general-shale','We helped bring Thin Brick to market with articles, publication marketing, technical SEO and KPI reporting.'],
+  ['summit-marine-development','A new identity, service pages and local campaigns for seawall and dock construction around Panama City.'],
+  ['us-oil-solutions','A public website for restaurant owners and a separate app for the technicians who service their fryers.'],
+];
 ---
-<div class="zn-editorial"><section class="light" id="work"><div class="wrap"><div class="section-head"><h2>SELECTED<br/>WORK<span class="pink">.</span></h2><p>Different businesses. Distinct identities.<br/>A closer look at what we make.</p><a class="small-link" href="/work/">All work </a></div><div class="gallery"><article class="project bear" data-category="build"><a class="zn-project-link" href="/work/bear-claw-usa/"><div class="art"><ApprovedImage name="bear-white-devices.png" alt="Bear Claw USA project preview" /></div><div class="meta"><h3>Bear Claw USA</h3><p>Industrial · Website</p></div></a></article><article class="project smoky" data-category="build"><a class="zn-project-link" href="/work/smoky-mountain-survival/"><div class="art"><ApprovedImage name="smoky-white-devices.png" alt="Smoky Mountain Survival project preview" /></div><div class="meta"><h3>Smoky Mountain Survival</h3><p>Outdoor · Website</p></div></a></article><article class="project tax" data-category="build"><a class="zn-project-link" href="/work/fraim-cawley-company/"><div class="art"><ApprovedImage name="tax.jpeg" alt="Fraim, Cawley &amp; Company project preview" /></div><div class="meta"><h3>Fraim, Cawley &amp; Company</h3><p>Accounting · Website</p></div></a></article><article class="project andrew" data-category="build"><a class="zn-project-link" href="/work/andrew-neese/"><div class="art"><ApprovedImage name="andrew-white-devices.png" alt="Andrew Neese project preview" /></div><div class="meta"><h3>Andrew Neese</h3><p>Real estate · Website</p></div></a></article><article class="project porsche" data-category="build"><a class="zn-project-link" href="/work/porsche-roanoke/"><div class="art"><ApprovedImage name="porsche-white-devices.png" alt="Illustrative Porsche device presentation" /></div><div class="meta"><h3>Porsche Roanoke</h3><p>Dealership &amp; merchandise websites · Illustrative presentation</p></div></a></article><article class="project felon" data-category="build"><a class="zn-project-link" href="/work/felon-motorwerk/"><div class="art"><ApprovedImage name="felon-white-devices.png" alt="Felon Motorwerk project preview" /></div><div class="meta"><h3>Felon Motorwerk</h3><p>Motorcycles · Web work</p></div></a></article></div><a class="all-work" href="/work/">EXPLORE WEBSITES, COMMERCE &amp; APPLICATIONS </a></div></section><section class="services" id="services"><div class="service-layout wrap"><div><p class="mono pink" style="margin-bottom:25px">THE THREE PILLARS</p><h2>THINK<br/>CONNECTED.</h2></div><div><article class="service"><h3>BUILD<span class="pink">.</span></h3><p>Websites, Shopify stores and applications.</p><a aria-label="Explore Build" href="/work/build/">Explore</a></article><article class="service"><h3>DEMAND<span class="pink">.</span></h3><p>Search, campaigns and the path to a customer.</p><a aria-label="Explore Demand" href="/work/demand/">Explore</a></article><article class="service"><h3>INTELLIGENCE<span class="pink">.</span></h3><p>Reporting and systems that support the next decision.</p><a aria-label="Explore Intelligence" href="/work/intelligence/">Explore</a></article></div></div></section><div class="signature wrap"><p>Built to work together.<br/><span class="muted">Designed to stand apart.</span></p><ApprovedImage name="mark.webp" alt="" /><code>&lt;model<b>.py</b>/&gt;</code></div></div>
+<div class="zn-editorial">
+  <section class="light" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected<br/>work<span class="pink">.</span></h2>
+        <a class="small-link" href="/work/">All work ↗</a>
+      </div>
+      <div class="gallery">
+        {projects.map(([slug,summary])=>{
+          const study=caseBy(slug);
+          const oil=slug==='us-oil-solutions';
+          return <article class="project">
+            {oil ? <OilSlider /> :
+              <a href={'/work/'+slug+'/'} class:list={['art',{'brand-art':slug!=='summit-marine-development'}]} aria-label={'View '+study.title+' case study'}>
+                {slug==='summit-marine-development' ?
+                  <CaseScene name="demand-summit" alt="ZINC’s Summit Marine Development website for Panama City waterfront services" /> :
+                  <Img k={study.hero} alt={study.title} sizes="(max-width: 760px) 65vw, 360px" />}
+              </a>
+            }
+            <div class="meta">
+              <h3><a href={'/work/'+slug+'/'}>{study.title} <span aria-hidden="true">↗</span></a></h3>
+              <p>{summary}</p>
+            </div>
+            {oil && <div class="project-links"><a href="/work/us-oil-solutions/#website">Website in development</a><a href="/work/us-oil-solutions/#operations-app">Operations app</a></div>}
+          </article>
+        })}
+      </div>
+    </div>
+  </section>
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Services<span class="pink">.</span></h2>
+        <a class="small-link" href="/services/">All services ↗</a>
+      </div>
+      <div class="service-directory">
+        {layers.map(layer=><section>
+          <h3>{layer}</h3>
+          <ul>{services.filter(s=>s.layer===layer).map(s=><li>
+            <a href={'/services/'+s.slug+'/'}>{s.title}<span aria-hidden="true">↗</span></a>
+          </li>)}</ul>
+        </section>)}
+      </div>
+      <div class="signature">
+        <p>Based in Florida.<br/><span class="muted">Projects nationwide.</span></p>
+        <ApprovedImage name="mark.webp" alt="" />
+        <div class="markets"><a href="/locations/panama-city/">Panama City</a><a href="/locations/miami/">Miami</a></div>
+      </div>
+    </div>
+  </section>
+</div>

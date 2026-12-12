@@ -19,9 +19,11 @@ import Img from '../components/Img.astro';
 import {analyticsEnabled, googleTagScript, clarityScript} from '../lib/analytics';
 import {trackingPrivacyScript} from '../lib/tracking-privacy';
 import PrivacyControls from '../components/PrivacyControls.astro';
+import ServiceMenu from '../components/ServiceMenu.astro';
 import {proposalPillar} from '../lib/proposal-pillar';
 import { Font, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { articleCardSizes, articleHeroSizes, articleHeroWidths, articleImageQuality } from '../data/article-illustrations';
 import { articleImages } from '../data/article-images';
 import { articleEditorial } from '../data/article-editorial';
 import {publicImageEntities} from '../lib/public-images';
@@ -91,8 +93,8 @@ const demandHero = path === '/work/demand/' ? imageFiles['../assets' + asset('sm
 const heroFile = demandHero || lvsHero || approvedHero || (heroArtwork ? imageFiles['../assets' + asset(heroArtwork.asset).src]?.default : undefined);
 // At quality100 the existing WebP is smaller than AVIF for this photograph.
 const heroFormat = path === '/' ? 'webp' : 'avif';
-const heroPreload = heroFile ? await getImage({ src: heroFile, widths: (demandHero ? [480,960,1440,1920,demandHero.width] : lvsHero ? [...new Set([480,640,960,1440,1920,Math.min(lvsHero.width,1920)])] : approvedHero ? path === '/work/' ? [480, 640, 768, 1100, 1536] : [480, 768, 1100, 1536, ...(path === '/' ? [approvedHero.width] : [])] : t === "blog" ? [480, 640, 720, 960, 1280, heroFile.width] : [480, 720, 960, 1280, heroFile.width]).filter(width => width <= heroFile.width), format: heroFormat, ...(demandHero ? {quality:95} : approvedHero || lvsHero ? {quality:path === "/" ? 100 : 90} : {}) }) : undefined;
-const heroSizes = demandHero ? '(max-width: 700px) 100vw, 65vw' : lvsHero ? '(max-width: 800px) 85vw, 48vw' : approvedHero ? path === '/' ? '(max-width: 760px) 150vw, 100vw' : path === '/work/' ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 92vw, (min-width: 1440px) 720px, calc(50.6vw - 11px)' : '(max-width: 700px) 100vw, 65vw' : t === 'blog' ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 90vw, 600px' : '(max-width: 900px) 90vw, 1100px';
+const heroPreload = heroFile ? await getImage({ src: heroFile, widths: (demandHero ? [480,960,1440,1920,demandHero.width] : lvsHero ? [...new Set([768,1100,1536,1920,2560,lvsHero.width])] : approvedHero ? path === '/work/' ? [480, 640, 768, 1100, 1536] : [480, 768, 1100, 1536, ...(path === '/' ? [approvedHero.width] : [])] : route.blogCategory ? [480, 640, 720, 960, 1280, heroFile.width] : [...articleHeroWidths, heroFile.width]).filter(width => width <= heroFile.width), format: heroFormat, ...(demandHero || lvsHero ? {quality:95} : approvedHero ? {quality:path === "/" ? 100 : 90} : heroArtwork ? {quality:articleImageQuality} : {}) }) : undefined;
+const heroSizes = demandHero ? '(max-width: 700px) 100vw, 65vw' : lvsHero ? '(min-width:1600px) 1456px, 92vw' : approvedHero ? path === '/' ? '(max-width: 760px) 142vw, 84vw' : path === '/work/' ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 92vw, (min-width: 1440px) 720px, calc(50.6vw - 11px)' : '(max-width: 700px) 100vw, 65vw' : route.blogCategory ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 90vw, 600px' : t === 'blog' ? articleCardSizes : articleHeroSizes;
 const caseHero = t === 'case' ? caseHeroes[route.slug!] : undefined;
 const caseImageKey = caseHero?.montage || caseHero?.desktop;
 const caseImage = caseImageKey ? imageFiles['../assets' + asset(caseImageKey).src]?.default : undefined;
@@ -219,7 +221,7 @@ const showCta = false;
           <a class="nav-logo" href="/" aria-label="ZINC home"><img src={criticalLogo} alt="ZINC" width="934" height="234" /></a>
           <nav class="nlinks" aria-label="Main navigation">
             <a class={navOn('work')} href="/work/" aria-current={t === 'work' ? 'page' : undefined}>Work</a>
-            <a class={navOn('services')} href="/services/" aria-current={t === 'services' ? 'page' : undefined}>Services</a>
+            <ServiceMenu path={path} />
             <a class={navOn('about')} href="/about/" aria-current={t === 'about' ? 'page' : undefined}>About</a>
             <a class={navOn('blog')} href="/blog/" aria-current={t === 'blog' ? 'page' : undefined}>Insights</a>
             <a class:list={["nlink", {on: t === "subscribe"}]} href="/subscribe/" aria-current={t === "subscribe" ? "page" : undefined}>Subscribe</a>
@@ -240,10 +242,11 @@ const showCta = false;
       <dialog class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle">
         <div class="menu-background" aria-hidden="true"><img src={wordmark.src} alt="" width={wordmark.width} height={wordmark.height} /></div>
         <div class="menu-head"><a href="/" aria-label="ZINC home"><img src={wordmark.src} alt="ZINC" width={wordmark.width} height={wordmark.height} /></a><button type="button" class="menu-close" data-menu-close aria-label="Close navigation" autofocus><span aria-hidden="true"></span></button></div>
-        <div class="menu-body"><h2 class="menu-title" id="mobileMenuTitle">Explore ZINC</h2><nav class="menu-links" aria-label="Mobile navigation">{[['Work','/work/'],['Services','/services/'],['About','/about/'],['Insights','/blog/'],['Subscribe','/subscribe/'],['Contact','/contact/']].map(([name, href], i) => <a href={href} class:list={{on: path.startsWith(href)}} aria-current={path === href ? 'page' : undefined} style={'--menu-order:' + i}><span>{name}</span></a>)}</nav></div>
+        <div class="menu-body"><h2 class="menu-title" id="mobileMenuTitle">Explore ZINC</h2><nav class="menu-links" aria-label="Mobile navigation">{[['Work','/work/'],['Services','/services/'],['About','/about/'],['Insights','/blog/'],['Subscribe','/subscribe/'],['Contact','/contact/']].map(([name, href], i) => href==='/services/' ? <ServiceMenu path={path} mobile /> : <a href={href} class:list={{on: path.startsWith(href)}} aria-current={path === href ? 'page' : undefined} style={'--menu-order:' + i}><span>{name}</span></a>)}</nav></div>
         <div class="menu-foot"><span>Build. Demand. Intelligence.</span><a href="/contact/#message-jaymie" data-message-open="message">Message Jaymie </a></div>
       </dialog>
 
+      <PrivacyControls />
       <main id="main" style={caseHero ? "--case-accent:"+caseHero.accent : undefined}><Fragment set:html={publicBody} />{showSubscribe && <div class="wrap"><SubscribeCallout topic={subscribeTopic} /></div>}</main>
 
       {showCta && (
@@ -270,7 +273,7 @@ const showCta = false;
             <div><h2>Contact</h2><div class="fmeta"><a href={'mailto:' + EMAIL} style="text-decoration:underline;text-decoration-color:var(--line)">{EMAIL}</a><br /><a href="/contact/#message-jaymie" data-message-open="message">Message Jaymie </a><br /><a href="/subscribe/">Subscribe to how-tos</a></div><div class="socs">{SOCIAL.map(([n, u]) => <a href={u} rel="noopener">{n} </a>)}</div></div>
           </div>
           <p class="fmeta p-legal-notice" style="font-size:14px">You choose whether Google Analytics and Microsoft Clarity can measure your visit. <a href="/privacy/">Privacy and choices</a>.</p>
-          <PrivacyControls />
+          <button class="privacy-open" type="button" data-privacy-open hidden>Privacy settings</button>
           <div class="fbot">
             <a href="/" aria-label="ZINC home"><img src={wordmark.src} alt="ZINC" width={wordmark.width} height={wordmark.height} loading="lazy" /></a>
             <span>© 2026 ZINC Digital · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>

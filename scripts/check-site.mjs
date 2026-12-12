@@ -205,12 +205,21 @@ for (const { rel, html } of pages) {
 // ---- homepage structure ----
 const home = pages.find((p) => p.rel === 'index.html');
 if (home) {
-  const order = ['id="hero"', 'id="loop"', 'id="hz"', 'id="work"', 'id="uso"', 'id="team"', 'id="notes"', 'id="inquiry"'];
+  const order = ['id="hero"', 'class="home-clients"', 'id="loop"', 'id="hz"', 'id="work"', 'id="uso"', 'id="services"', 'id="team"', 'id="notes"', 'id="inquiry"'];
   const pos = order.map((k) => home.html.indexOf(k));
   check(pos.every((p) => p >= 0), 'index.html is missing home sections: ' + order.filter((_, i) => pos[i] < 0).join(', '));
   check(pos.every((p, i) => i === 0 || p > pos[i - 1]), 'index.html home sections out of order');
-  for (const s of SERVICE_SLUGS) check(home.html.includes('href="/services/' + s + '/"'), 'index.html is missing a link to /services/' + s + '/');
-  check((home.html.match(/class="person rv"/g) || []).length === 7, 'index.html must render all 7 team members');
+  const directory = home.html.slice(pos[6],pos[7]);
+  const featured = home.html.slice(pos[4],pos[6]);
+  const hero = home.html.slice(pos[0],pos[1]);
+  check(hero.includes('class="zn-inquiry"') && hero.includes('href="/contact/"'), 'home hero needs a direct inquiry link');
+  for (const menu of ['serviceLinks', 'mobileServiceLinks']) {
+    const links = home.html.split('id="'+menu+'"')[1]?.split('</ul>')[0] || '';
+    check(home.html.includes('aria-controls="'+menu+'"') && SERVICE_SLUGS.every(s=>links.includes('href="/services/'+s+'/"')), 'incomplete service menu '+menu);
+  }
+  for (const s of SERVICE_SLUGS) check(directory.includes('href="/services/' + s + '/"'), 'home service directory is missing /services/' + s + '/');
+  for (const s of ['meade-tractor','general-shale','summit-marine-development','us-oil-solutions']) check(featured.includes('href="/work/'+s+'/"'),'missing featured case '+s);
+  check((home.html.match(/class="person"/g) || []).length === 7, 'index.html must render all 7 team members');
   check(home.html.includes('data-team'), 'index.html team grid lacks data-team (shuffle hook)');
 }
 // Homepage and Work reuse the approved lane art with live navigation.
@@ -227,8 +236,9 @@ if (home) {
 
   check((home.html.match(/<section[^>]*data-case-slider/g)||[]).length === 1, 'homepage must have one case slider');
   check(!home.html.includes('class="home-case-scenes"'), 'homepage has orphan case panels');
-  for (const scene of ['build-uos','demand-summit','intelligence-fusion','intelligence-uos']) check(home.html.includes('data-scene="'+scene+'"'), 'homepage lacks approved mockup ' + scene);
-  check(/class="band home-team" hidden/.test(home.html), 'saved staff must be hidden on home');
+  check(/data-zn-picture="intelligence"[\s\S]*?intelligence-fusion-wide\./.test(home.html), 'homepage lacks the wide Fusion hero');
+  for (const scene of ['build-uos','demand-summit','intelligence-uos']) check(home.html.includes('data-scene="'+scene+'"'), 'homepage lacks approved mockup ' + scene);
+  check(/class="band home-team"[\s\S]*?<details>[\s\S]*?<summary>[\s\S]*?data-team[\s\S]*?<\/details>/.test(home.html), 'full team roster must be closed by default and available without scripts');
   check(home.html.includes('href="/work/us-oil-solutions/#website"') && home.html.includes('href="/work/us-oil-solutions/#operations-app"'), 'homepage must keep U.S. Oil website and app destinations separate');
   for (const lane of laneNames) check(home.html.includes('href="' + workLanes[lane].path + '"'), 'homepage lacks ' + lane + ' lane link');
 }
@@ -258,7 +268,9 @@ for (const s of CASE_SLUGS) {
   if (s === 'carla-funk-photography') {
     for (const id of ['website','upgrade','image-manager','identity']) check(p.html.includes('id="'+id+'"'), 'Carla lacks '+id);
   } else if (['meade-tractor','general-shale'].includes(s)) {
-    check(p.html.includes(s+'-logo.') && p.html.includes('enterprise'), s+' lacks its logo or enterprise SEO context');
+    check(p.html.includes(s+'-logo.'), s+' lacks its supplied logo');
+    if(s==='meade-tractor') check(['23 dealerships','Google Maps','local SEO','meade-tractor-network.svg','Big Dealer Report'].every(k=>p.html.includes(k)), 'Meade needs the 23-location search and Maps story and historic map reference');
+    else check(['Thin Brick','publication marketing','technical SEO','KPI reporting','The Foundry','thin-brick-illustration.'].every(k=>p.html.includes(k)), 'General Shale needs the launch work, reporting, product illustration and publication example');
     check(!p.html.includes('data-device-composition'), s+' SEO case must not imply website design work');
   } else if (s === 'ballad-health') {
     check(p.html.includes('ballad-logo.') && p.html.includes('https://www.balladhealth.org/'), 'Ballad lacks its supplied logo or official website link');
@@ -309,6 +321,8 @@ for(const file of ['order-acquisition-calculator.xlsx','order-acquisition-worksh
   check(economics?.html.includes('/downloads/'+file),'order article lacks '+file);
 }
 check(economics?.html.includes('/media/order-economics/spending-bridge.svg'),'order article lacks instructional diagram');
+const appsPage=pages.find(p=>p.rel==='blog/scope-first-business-app-workflow/index.html');
+check(await exists(path.join(distDir,'downloads','service-visit-workflow.csv')) && appsPage?.html.includes('/downloads/service-visit-workflow.csv'),'missing Apps worksheet or link');
 const articleSocialImages = new Set();
 for (const s of POST_SLUGS) {
   const p = pages.find((x) => x.rel === 'blog/' + s + '/index.html');
@@ -317,8 +331,7 @@ for (const s of POST_SLUGS) {
   const sourceSection = p.html.match(/<section[^>]*data-article-sources[^>]*>([\s\S]*?)<\/section>/)?.[1];
   const authoredSources = p.html.match(/<h2[^>]*>Trusted Source Links<\/h2>\s*<ul>([\s\S]*?)<\/ul>/)?.[1];
   check(/<a\s[^>]*href="https:\/\/[^" ]+"/.test(sourceSection || authoredSources || ''), 'blog/' + s + ' lacks linked source references');
-  const noInlineArtwork = ['research-consensus-report','ai-research-workflow','ai-competitor-research-prompts','wordpress-php-security-moving-to-astro','build-a-content-hub-people-can-use','what-can-you-afford-to-spend-on-an-order','turn-subject-expertise-into-an-article-cluster','what-ai-discovery-changes-editorial-plan'].includes(s);
-  check(noInlineArtwork ? !p.html.includes('data-article-illustration') : p.html.includes('data-article-illustration'), 'blog/' + s + ' has an unexpected supporting illustration state');
+  check((p.html.match(/data-article-illustration/g)||[]).length===1 && !p.html.includes('p-article-figure'), 'blog/' + s + ' must have one studio illustration');
   check(p.html.includes('aria-label="Share this article"') && p.html.includes('data-author-card') && p.html.includes('data-share-url="' + SITE + '/blog/' + s + '/"'), 'blog/' + s + ' lacks sharing or author attribution');
   check(/class="p-article-hero"/.test(p.html) && /image\/avif/.test(p.html) && /image\/webp/.test(p.html), 'blog/' + s + ' lacks responsive article artwork');
   const primary=authoredArticles.find(article=>article.slug===s)?.primaryService;

@@ -3,8 +3,12 @@ import {trackRfp,trackContent} from '../lib/rfp-tracking';
 export function initPageTracking() {
   const data = document.documentElement.dataset;
   const service = data.serviceSlug;
-  if (data.pageType === 'service') trackRfp('view_service',{service_slug:service},window.gtag,window.clarity);
-  if (data.pageType === 'case') trackRfp('view_case_study',{},window.gtag,window.clarity);
+  const reportView = () => {
+    if (data.pageType === 'service') trackRfp('view_service',{service_slug:service},window.gtag,window.clarity);
+    if (data.pageType === 'case') trackRfp('view_case_study',{},window.gtag,window.clarity);
+  };
+  reportView();
+  window.addEventListener('zinc:consent',reportView,{once:true});
   document.addEventListener('click', (event) => {
     const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
     if (!anchor) return;

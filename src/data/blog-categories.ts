@@ -48,7 +48,7 @@ export const categoryEditorial: Record<string, {description: string; intro: stri
     intro: 'What does the number measure, can you trust it, and which decision does it support? Start with reporting foundations, then investigate analytics, campaign economics and research evidence.',
   },
   'apps': {
-    description: 'Business app planning: workflows, permissions, integrations and testing. Explore the service while dedicated app guides are being prepared.',
-    intro: 'Start with the workflow, its users and the information they need. Our Apps service covers interfaces, permissions, integrations and testing. Dedicated articles for this pillar are being prepared.',
+    description: 'Plan a business app around a real task. Follow a service visit, define who can change the record and test the first release with the people doing the work.',
+    intro: 'What should happen when a technician arrives and the gate is locked? Follow one visit through dispatch, the field and the office. Then try the same exercise with your own team.',
   },
 };

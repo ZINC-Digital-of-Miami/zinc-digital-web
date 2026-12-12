@@ -13,57 +13,55 @@ export const articlePlatformBasics: AddedArticle[] = [
     layer: 'Demand',
     related: ['shopping-ads', 'shopify'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-02T20:44:16Z',
-    markdown: `Merchant Center holds the product information Google uses to understand your catalog. Start with accurate records and a repeatable update process. Advertising comes after that foundation.
+    modifiedGmt: '2026-12-12T13:55:54Z',
+    markdown: `Your store changes the price of a bottle from $28 to $30. Who tells Google?
 
-## 1. Confirm the business and website
+That little question will help you choose how to set up Merchant Center. Putting a product online once is the easy part. You need a way to keep its price, stock and buying details current when a sale ends, a shipment arrives or somebody buys the last navy bottle.
 
-Create or open the business's Merchant Center account. Check the business details, intended selling countries and website address. Complete the website verification and claiming steps shown for your account.
+Merchant Center holds the product information Google can use for eligible shopping results. A feed is one way to get your catalog into it. Before you upload anything, find out whether your store is already sending those details.
 
-Google's [website verification guide](https://support.google.com/merchants/answer/11586344?hl=en) explains the available methods. Use an account the business controls, and record who maintains access. Check that checkout, contact details and store policies are easy to find on the public website.
+## Find the account your business controls
 
-## 2. Connect the system that owns the product records
+Check who can open Merchant Center on behalf of the business. Confirm the account, business details, countries you sell in and exact store address. If this is genuinely your first account, set it up with access the business can maintain.
 
-Identify where prices, inventory and product identifiers are maintained. Record the person responsible for updates and how often the data changes. Avoid overlapping sources unless you understand which supplies each item.
+Google’s [verification and claiming guide](https://support.google.com/merchants/answer/11586344?hl=en) walks you through connecting the website. Verification establishes that you can manage the site. Claiming associates its address with your Merchant Center account. A store missing from a dropdown is a good reason to double-check which account you’ve signed in with before creating another one.
 
-If Shopify maintains the catalogue, follow our [Google & YouTube connection walkthrough](/blog/shopify-google-merchant-center-checklist/) before adding another source. It covers store prerequisites, authorised account selection, ownership checks and the first synced-product review. Do not create a second Merchant Center account merely because the existing one is missing from an account selector.
+Open the public store, too. Look for contact information, shipping terms, returns and a working checkout. If you have to ask somebody on your team where the returns policy is, shoppers could probably use a little help finding it.
 
-For another platform, identify its maintained Google integration first. A file-based source is a reasonable alternative when the business can reliably generate and refresh the required fields; it is a poor choice if prices and availability will be left stale. Google's [product upload options](https://support.google.com/merchants/answer/11586438?hl=en) describe the supported routes. Choose the route whose update responsibility the business can actually sustain.
+## Who updates the price and stock?
 
-## 3. Inspect a small product sample
+Find out where your team changes stock levels, prices and product IDs. Those answers tell you which system should supply each field, how often it changes and who should investigate a missed update.
 
-Compare a simple product, a variant and an unavailable item against their landing pages. Check title, image, identifiers, selected variant, price, currency and availability.
+If you run the catalog in Shopify, the [Google & YouTube connection walkthrough](/blog/shopify-google-merchant-center-checklist/) covers the store requirements, account selection and first synced product. On another platform, check its maintained connection to Google first.
 
-Use the [product data specification](https://support.google.com/merchants/answer/7052112?hl=en) for the attributes required for your products and destination. Do not invent identifiers to fill empty fields. Correct the catalog record that supplies the feed.
+A file can work well if someone can generate it accurately and refresh it whenever your offers change. The more often stock moves, the more important that last part becomes. Compare Google’s [product upload options](https://support.google.com/merchants/answer/11586438?hl=en) with what your team can reliably keep up with. If you already have two sources supplying the same item, settle which one controls each field before adding a third.
 
-## 4. Check the purchase conditions
+## Follow one bottle through the setup
 
-Review shipping and return settings against the actual customer experience. Test the linked product on mobile, including variant selection and checkout.
+Here’s a fictional US store with a navy 750 ml bottle. We’ll keep the item, country and currency the same all the way through.
 
-If a product is rejected, read its stated issue before changing campaigns. A price mismatch, unavailable item and policy issue need different repairs. The [feed diagnostics workflow](/blog/merchant-center-feed-diagnostics/) covers that investigation.
-
-## 5. Verify updates before promotion
-
-Change an authorized test product, wait for the source's expected update and confirm the result in Merchant Center. Check both the submitted data and the product's current eligibility status. Keep the source record, website and Merchant Center in agreement.
-
-**Setup checklist:** business access; verified website; named product source; update owner; accurate sample products; shipping and returns reviewed; current issues assigned.
-
-Product eligibility does not guarantee visibility or sales. Connect this setup to the broader [Shopify SEO checklist](/blog/shopify-seo-launch-checklist/) and the product review behind [Shopping ads management](/services/shopping-ads/).
-
-## Worked check: one product, one market
-
-Suppose your store sells a navy bottle for $28 in the United States. These values are illustrative. Keep the product ID, variant and market fixed while comparing the records.
-
-| Record | Value inspected | Result |
+| Where to look | What the example shows | What you’re checking |
 | --- | --- | --- |
-| Store catalogue | BOTTLE-NAVY, 750 ml, USD 28, in stock | Defines the intended item |
-| Submitted source | Same ID, size, currency and price; link selects navy | Agrees with the catalogue |
-| Processed Merchant Center item | USD 28, in stock; no unresolved issue shown for the intended destination | Confirms what processing currently holds |
-| Public product and cart | Navy, 750 ml, USD 28; delivery and returns match the destination | Confirms what the customer can buy |
+| Store catalog | BOTTLE-NAVY, 750 ml, $28, in stock | The exact option the store can sell |
+| Latest submission | BOTTLE-NAVY, 28 USD, link selects navy | The right details left the store |
+| Processed item in Merchant Center | 28 USD, in stock, no outstanding issue shown for this destination | Google has processed the expected details |
+| Product page and cart | Navy, 750 ml, $28 | A customer can choose and buy that bottle under the stated terms |
 
-Now imagine the catalogue changes to $30 while the processed item still says $28. Check the source's latest update time and submitted value before changing anything else. If the submission is stale, repair the update path; if it contains $30 but processing still shows $28, inspect processing and the stated issue. Recheck the same item after the correction. Do not mark it complete solely because the source file was saved.
+Keep the [product data specification](https://support.google.com/merchants/answer/7052112?hl=en) open while you compare the title, image, identifiers, options, currency, price and availability. Requirements vary by product and destination. Ask for the actual manufacturer identifier where it applies. Never invent one to get past a missing field.
 
-Use the [product comparison sheet](/downloads/product-variant-comparison.csv) to record the source, processed values and customer journey. Repeat for a variant, an unavailable item and a delivery-restricted product before assuming the catalogue is ready. Keep unresolved issues with an owner and next check date.`,
+Use a blank row in the [product comparison sheet](/downloads/product-variant-comparison.csv) for your own item. Start with the catalog, copy the last submission, then open the processed link on your phone. Record the option you see before changing anything. Check shipping and returns against what the store offers at checkout for that address.
+
+## Wait for the next price change
+
+Now let’s put that $30 price through its paces. Follow a real approved change, or use a product you have permission to test. Write down when it changed and when the source last ran.
+
+- **The submission still says $28.** Check the update schedule and whether the integration picked up the change.
+- **The submission says $30 and Merchant Center still shows $28.** Check processing time and the item’s issue details. The [feed diagnostics guide](/blog/merchant-center-feed-diagnostics/) helps you follow a specific flag.
+- **The processed price is $30 and checkout still says $28.** Look at the selected variant, sale dates and store pricing before changing the feed again.
+
+Reopen the item after the update and check its eligibility for the destination you care about. Repeat with a simple product, a product with several options, an unavailable item and one with delivery restrictions. Give any unresolved issue to someone who can fix it and put a date beside the next check.
+
+Keep those results with your [store launch checklist](/blog/shopify-seo-launch-checklist/). Eligibility is one part of getting ready for [Shopping ads](/services/shopping-ads/). Whether the product appears and sells is a separate question. For now, make sure the person who changed the price knows where to check that the $30 reached Google.`,
   },
   {
     id: 90020,
@@ -77,74 +75,65 @@ Use the [product comparison sheet](/downloads/product-variant-comparison.csv) to
     layer: 'Demand',
     related: ['social-ads', 'business-intelligence'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-02T20:44:16Z',
-    markdown: `A first TikTok campaign needs one clear outcome, an offer people can understand and a working way to measure the result. Use a small, defined test instead of changing every setting at once.
+    modifiedGmt: '2026-12-12T13:55:54Z',
+    markdown: `You’ve got a video of a travel bag swallowing an impressive amount of luggage. It’s fun to watch. Would you pay to show it to more people?
 
-## 1. Choose the outcome
+If the reason you’re advertising is to sell bags on your website, start with what you can afford to spend to get a first order. Then you can choose a campaign, a video and a checkout test that all answer the same question.
 
-Write the action you want: a purchase, a qualified inquiry or another specific result. Choose the campaign objective that matches that purpose in your account's current setup flow.
+## How many orders would make the test worthwhile?
 
-TikTok's [ad-group setup guide](https://ads.tiktok.com/resources/help/article/create-ad-group?lang=en) explains how the objective connects to later campaign decisions. Define success before choosing creative. A video view and a completed order answer different questions.
+Let’s give our imaginary shop a $20 advertising allowance per first order after product, delivery and other costs. The owner approves up to $400 for the whole test. At full spend, the shop would need 20 first orders attributable to the campaign to meet that allowance.
 
-## 2. Verify access and measurement
+That’s the target. The campaign could deliver fewer orders or none at all. Use the [order acquisition calculator](/blog/what-can-you-afford-to-spend-on-an-order/) to work out your own allowance. If you’re still choosing where to spend it, the [channel planning guide](/blog/seven-digital-channels-which-to-skip/) will help you compare the test with your other options.
 
-Confirm the business controls the ad account, billing and linked identity. For a website conversion campaign, test the intended event on the actual destination before buying traffic.
+Use the [campaign test brief](/downloads/campaign-test-brief.pdf) to record your limit, the review date and the person who can pause the campaign. Include a reason to stop early, such as a broken checkout or an event that starts counting purchases twice. Those are much easier decisions to make before the first dollar goes out.
 
-TikTok's [Events Manager guidance](https://ads.tiktok.com/resources/help/article/about-tiktok-events-manager?lang=en) covers event testing and diagnostics. Record the event name and test time. If the event is absent or duplicated, resolve the implementation before interpreting campaign totals.
+## Get a purchase through before you buy traffic
 
-## 3. Set a controlled test
+Check that the business controls the ad account, payment details and identity you’ll show on the video. Have the product URL, approved footage, music permissions, current stock and shipping terms handy.
 
-Name the campaign and ad group clearly. Choose the audience, placements, budget, schedule and optimization settings available for the selected objective.
+For website sales, get the person who looks after your tracking to run an authorized test order with you. In [TikTok Events Manager](https://ads.tiktok.com/resources/help/article/about-tiktok-events-manager?lang=en), check the event source, event name and test time. Match the completed test order to the purchase event. Look for duplicates and check that an abandoned checkout doesn’t count as a sale.
 
-Write down the total amount authorized for the test and when it will be reviewed. Check the account's time zone. Do not scatter a limited budget across many nearly identical audiences without a distinct question for each.
+If the order went through and the event didn’t, fix the tracking and run the same test again before you advertise.
 
-## 4. Preview the creative and destination
+## Build the campaign around that purchase
 
-Use one understandable offer. Match the video's promise, text and call to action to the landing page. Check captions, cropping, sound and whether important details remain readable.
+Open TikTok Ads Manager and follow the [campaign setup instructions](https://ads.tiktok.com/resources/help/article/campaign-set-up) for the flow available in your account. Automated and manual setups can show different controls. The decisions you’ll want to check for this example are below.
 
-Follow TikTok's [ad creation guidance](https://ads.tiktok.com/resources/help/article/ad-set-up) and inspect the available placement previews. Then open the destination on a phone and complete the intended journey. Our [landing-page checklist](/blog/paid-media-landing-page-checklist/) makes that review concrete.
-
-![Campaign submission, approval, delivery, correct measurement and useful outcomes are separate checkpoints.](/media/blog-review/campaign-checkpoints.svg)
-
-## 5. Review delivery and real outcomes
-
-After submission, check review and delivery status. At the planned review, compare spend with the agreed outcome and inspect the underlying inquiries or orders. Keep platform attribution separate from the business's order record.
-
-**Launch checklist:** outcome; business access; tested event; budget and dates; approved creative; working destination; named review owner.
-
-Use the [channel planning guide](/blog/seven-digital-channels-which-to-skip/) to decide where this test fits. Ongoing [TikTok ads management](/services/tiktok-ads/) should turn each review into a specific next action.
-
-## Work through a first website-sales test
-
-This is an illustrative planning example, not a recommended budget or a client result. A shop wants to test one in-stock travel bag. Its owner has worked out a $20 media allowance per first order after product, delivery and other costs, and authorizes a maximum $400 experiment. That means 20 first orders would be needed to meet that particular allowance if the full amount is spent. It is not a forecast that the campaign will deliver them.
-
-Before opening Ads Manager, gather the product URL, approved videos, offer terms, linked identity, event setup and the person who can approve spending. Use the [order acquisition calculator](/blog/what-can-you-afford-to-spend-on-an-order/) to derive your own allowance.
-
-In the current campaign flow, choose the objective and destination matching website sales. Follow TikTok’s [campaign setup instructions](https://ads.tiktok.com/resources/help/article/campaign-set-up), then review the ad-group audience, placements, schedule and optimization event. Automated and manual flows can expose different controls; record what your account actually offers.
-
-Treat campaign, ad group and ad as three different decisions:
-
-| Level | What to enter for this example | What to verify |
+| Where you are | What to choose for the bag test | What to double-check |
 | --- | --- | --- |
-| Campaign | Website sales goal and a clear test name | The selected flow supports the intended website purchase outcome |
-| Ad group | Website destination, correct event source and purchase event; actual selling market; schedule and budget | The event test succeeds, delivery area is accurate and authorised spend covers the schedule |
-| Ad | Correct identity, bag video, offer, product URL and call to action | The same bag and terms appear on the phone destination, with a working checkout |
+| Campaign | A clear test name and a sales objective that supports your website | The shop’s website is where the order will happen |
+| Ad group | Website destination, correct event source and purchase event | The event matches the one you just tested |
+| Ad group | Audience, selling market, placements, schedule and spending controls | You can ship to the places you’ve selected and afford the entire run |
+| Ad | Business identity, video, caption, product link and call to action | The shopper can buy the same bag on the advertised terms |
 
-For a bounded example, a ten-day, single-ad-group test with a $400 lifetime allocation must still be checked against the account's current controls and any campaign-level limit. TikTok's [budget documentation](https://ads.tiktok.com/resources/help/article/budget) states that a daily campaign budget must exceed $50 and a daily ad-group budget must exceed $20; lifetime ad-group minimums depend on the number of days. A $400 total is therefore not interchangeable with $40 per day at campaign level. Choose the supported configuration before authorising the test, and do not quietly raise the total to satisfy a minimum. Lifetime spend can be uneven between days, and budget type cannot be switched after launch.
+Use TikTok’s [ad group instructions](https://ads.tiktok.com/resources/help/article/create-ad-group?lang=en) to confirm the controls for your objective. Start with a question you can answer. If you’re comparing two ways to show the bag, keep the offer and intended audience consistent. Splitting a small budget across several similar audiences at the same time can leave you wondering which change mattered.
 
-Set budget and dates within the approved total, accounting for the platform’s current minimums and spending rules. Do not force a test your business cannot afford simply to meet an interface minimum. Save the final settings and confirm who will stop the test if measurement or checkout fails.
+## The $40-a-day wrinkle
 
-At ad level, check the correct identity, video, caption, destination and call to action. One video could demonstrate packing capacity; another could show the bag’s compartments. Keep the offer consistent so the difference you are testing is understandable. Creative approval and music or usage rights belong in the launch check too.
+Say you’d like to run one ad group for ten days. Dividing $400 by ten gives you $40 a day. Try putting that amount into the daily campaign budget and you’ll see why the type of budget matters.
 
-## Decide what the result means
+TikTok’s [budget guidance](https://ads.tiktok.com/resources/help/article/budget) says a daily campaign budget must exceed $50 and a daily ad group budget must exceed $20. The lifetime minimum for an ad group depends on the number of days. A $400 lifetime allocation for this ten-day example can fit those published minimums, but check the actual options and any campaign limit in your account before approving it.
 
-Suppose the example spends $400 and the store records 16 distinct first orders during the test period. Dividing gives $25 of TikTok spend per new store order. This is a blended planning indicator: those customers may also have arrived through search, email or other activity. It is not proof that TikTok acquired 16 customers, and it cannot be labelled TikTok customer acquisition cost. Record TikTok-attributed purchases separately with the attribution window and reporting date. Investigate matched orders where authorised, without treating a tracking match as proof that the ad caused the purchase.
+Lifetime spend can vary from day to day. You can’t switch between daily and lifetime budget types once the campaign or ad group is live. Review the saved amount, budget type, start and end dates, and account time zone together. If the available setup would exceed your limit, change the plan or hold the test.
 
-A next step might be to inspect the product page, offer and creative before spending again. The sample does not prove the platform cannot work, nor does a single profitable day justify a larger budget.
+## Watch it the way your customer will
 
-**Before submitting:** test event once; verify product availability and shipping; preview each placement; open the destination on a phone; check identity and rights; confirm budget, dates and time zone; name the review owner. After submission, verify approval and delivery separately.
+One video might show everything you can pack. Another might show how to reach the inside pockets without unpacking the rest of the bag. Check the rights, captions, sound and crop in each available placement preview, using TikTok’s [ad creation guidance](https://ads.tiktok.com/resources/help/article/ad-set-up).
 
-[Download the campaign test brief](/downloads/campaign-test-brief.pdf) for the outcome, spending authorisation and 12 launch checks. Use the [platform settings record](/downloads/social-campaign-settings.csv) alongside it to compare the planned campaign/ad-group-or-ad-set/ad choices with the actual saved settings. The CSV examples are a planning aid; no example row is evidence of a tested account.`,
+Now put the preview down and open the link on your phone. Can you find the exact bag, see when it will arrive and complete checkout? Use the [landing page checklist](/blog/paid-media-landing-page-checklist/) to review the details. In the [TikTok rows of the settings sheet](/downloads/social-campaign-settings.csv), compare the sample ad group with yours and record the saved event, budget and dates beside the plan.
+
+![A submitted campaign still needs approval, delivery, working measurement and a review of business results.](/media/blog-review/campaign-checkpoints.svg)
+
+After submitting, check the review status and whether the ad starts delivering. At your agreed review date, open both TikTok’s report and the store’s orders.
+
+## What if the shop gets 16 first orders?
+
+Suppose you spend the full $400 and the shop records 16 distinct first orders during the test. That’s $25 of TikTok spend for every first order across the store. Even if you gave the video credit for all 16, you’d still be above the $20 allowance for that period.
+
+Those orders may have come through email, search or another route. Record TikTok’s attributed purchases separately, with the reporting date and attribution window. Where you have permission, compare the matched orders with the store records. A match tells you which order TikTok counted. It can’t tell you whether the customer would have bought the bag anyway.
+
+Before you put more into [TikTok ads](/services/tiktok-ads/), check where people stopped. If they watched the packing demonstration and never opened the product, revisit the offer and call to action. If they got as far as shipping, take another look at the delivery cost and timing. That gives the next video or store edit a specific job.`,
   },
   {
     id: 90021,
@@ -158,85 +147,68 @@ A next step might be to inspect the product page, offer and creative before spen
     layer: 'Demand',
     related: ['social-ads', 'business-intelligence'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-02T20:44:16Z',
-    markdown: `Start a Meta campaign with a business question: can this offer generate the kind of response we need at a cost we can sustain? The setup should make that question answerable.
+    modifiedGmt: '2026-12-12T13:55:54Z',
+    markdown: `A $20 lead sounds pretty good. How many of those people can you actually help?
 
-## 1. Match the objective to the goal
+Imagine you offer consultations in a particular service area. Someone outside that area might fill in every box on your form, give you a perfectly good phone number and be ready to book. You still can’t take the job. That’s worth knowing before you ask Meta to find you more people like them.
 
-Write the intended outcome before opening campaign settings. For an inquiry campaign, define what qualifies as an inquiry. For ecommerce, identify the purchase event and order record you will review.
+Let’s build a first campaign for consultation requests and make sure you can tell what a useful one costs.
 
-Meta's [campaign-objective guidance](https://www.facebookblueprint.com/student/path/211544-ads-manager-objectives) connects business goals with ad objectives and measurement. Choose the available objective that fits your goal. Do not evaluate a traffic test as though it were designed to prove sales efficiency.
+## Agree on what counts before you open Ads Manager
 
-## 2. Confirm the account and journey
+Sit down with the person who answers inquiries. For this example, a valid request comes from a real person asking for a consultation. Count them once, even if they’ve sent the form twice. A qualified request comes from someone you can reach who needs a service you offer in an area you cover.
 
-Check that the business controls account access, billing and the identity displayed on the ad. Confirm the correct destination before uploading creative.
+Decide who will follow up and where they’ll record the answer. Ask only for details you need to respond and check the fit. If nobody has called yet, keep that request in the follow-up list. It hasn’t had a chance to qualify.
 
-For a website campaign, test the form or checkout and the measurement used to record completion. For an inquiry handled elsewhere, define how the team will distinguish valid requests from spam or duplicates. A reporting field needs an operational definition.
+Use Meta’s [campaign objective guide](https://www.facebookblueprint.com/student/path/211544-ads-manager-objectives) to match the setup to the result you need. For our example, that’s **Leads**. A traffic campaign could answer a question about visits. We need to know whether someone asked for a consultation. For an online store, you’d choose the purchase outcome and check the orders instead.
 
-## 3. Set budget, timing and placements
+## Where will the customer send the request?
 
-Enter the authorized budget and schedule. Review the audience and placement settings offered in the current campaign flow. Record what you selected so a later review can explain the test.
+This business wants the consultation form on its own website, so we’ll use **Website** as the conversion location where available. Meta’s [2023 lead generation guide](https://about.fb.com/ltam/wp-content/uploads/sites/14/2023/11/LeadGenerationGuide.pdf) shows how a website journey differs from an instant form inside Meta. Its [course on objectives and conversion settings](https://www.facebookblueprint.com/student/path/253165-selecting-objectives-course) explains which decisions belong at campaign and ad set level. Check the options in your own account before following the example.
 
-Meta's [budget and placement course](https://www.facebookblueprint.com/student/path/211542-ads-manager-budgeting-course) covers these decisions. Check dates and time zone before publishing. Avoid several simultaneous changes that make the result difficult to interpret.
+An instant form can save your customer a trip to the website. It also gives your team another place to receive requests. If your setup allows both routes, send an authorized test through each and find out where each one lands.
 
-## 4. Check the complete ad
+For the website form, try submitting with a required field missing. Look for a helpful error and check that the attempt didn’t count as a successful lead. Correct it, submit a valid test and have your colleague confirm one request arrived. With the appropriate consent, check that the right website event source records one completion.
 
-Review the displayed identity, image or video, text, offer and call to action together. Inspect the available previews for cropped text, unreadable details or a promise the destination cannot support.
+If that event is missing, have the person who manages it fix the connection. Swapping in a page view to get through setup changes the [outcome you’re asking Meta to pursue](https://www.facebookblueprint.com/student/path/211544-ads-manager-objectives).
 
-Open the landing page on a phone. Confirm the advertised product or service is available and the next action works. Use the [landing-page checklist](/blog/paid-media-landing-page-checklist/) before approving traffic.
+## Put the offer into the campaign
 
-![Campaign submission, approval, delivery, correct measurement and useful outcomes are separate checkpoints.](/media/blog-review/campaign-checkpoints.svg)
+Before you build, check who controls the account, billing and the Facebook or Instagram identity customers will see. Agree on the total spend, dates and review owner. Page two of the [campaign test brief](/downloads/campaign-test-brief.pdf) has room for those choices. Use the last page to check them before submission.
 
-## 5. Compare results with the records
-
-Set a review date and name the person responsible. Compare spend, reported outcomes and the actual order or lead records for the same period. State attribution differences instead of adding unlike totals together.
-
-**Test brief:** goal; qualifying outcome; offer; audience; budget; dates; destination; measurement; reviewer. Save the final settings with it.
-
-Use the [channel planning guide](/blog/seven-digital-channels-which-to-skip/) to place Meta in the wider plan. Strong [social ads management](/services/social-ads/) connects the campaign review to a decision about creative, targeting or the customer journey.
-
-## A worked lead-generation brief
-
-Consider a hypothetical local service business testing consultation enquiries. It needs genuine requests within its service area, not every form submission. Define a qualified enquiry before launch: a reachable person, a relevant service need and a location the business serves. Collect only the information needed for that decision.
-
-| Decision | Example setting or requirement |
-| --- | --- |
-| Goal | Qualified consultation enquiries |
-| Offer | A clearly described initial conversation, without invented guarantees |
-| Destination | The matching service page and working enquiry form |
-| Measurement | Successful form completion, followed by manual qualification |
-| Audience | The actual service area and relevant permitted settings |
-| Creative | Two approved ways to explain the same offer |
-| Review | Check delivery and form health first, then cost and lead quality over the agreed period |
-
-For this illustrative consultation test, the intended configuration is **Leads** as the objective and **Website** as the conversion location. Meta’s [lead-generation guide (2023)](https://about.fb.com/ltam/wp-content/uploads/sites/14/2023/11/LeadGenerationGuide.pdf) documents the distinction between website and instant-form paths; its [objectives and conversion-settings course](https://www.facebookblueprint.com/student/path/253165-selecting-objectives-course) covers the campaign and ad-set decisions. Confirm the choices offered in your current account rather than copying an old screenshot. An instant form keeps the form within Meta's experience and needs a different receiving/follow-up check. If the account offers a combined destination, identify and test every enabled path; do not assume a website test also validates an instant form.
-
-Use the following as a setup specification to check in the current account, not a claim that every account exposes the same screen layout:
-
-| Level | Decision for this example | Validation before submission |
+| In Ads Manager | Plan for the consultation offer | Check before submitting |
 | --- | --- | --- |
-| Campaign | Leads; a name identifying the consultation test | The objective matches enquiries, not merely page visits |
-| Ad set | Website location; the actual website event source and successful-form event | Event belongs to this site and fires after successful submission, not on button click |
-| Ad set | Actual served area; permitted audience controls | Location wording and delivery settings agree; no unsupported market included |
-| Ad set / budget controls shown | Authorised total, budget type, start/end dates and account time zone | Record the actual spending controls; daily budget is not assumed to be a lifetime ceiling |
-| Placements | Only placements whose creative and destination have passed review | Crop, text, offer and action remain intelligible in each preview |
-| Ad | Correct business identity, approved creative, service-page URL and call to action | Phone journey delivers one valid request to the responsible team |
+| Campaign | Leads, with a name that identifies the test | The objective matches the consultation request |
+| Ad set | Website, the right event source and the successful form event | Your test request arrived and was measured once |
+| Audience | The area you serve and the permitted audience settings | The locations match the ones you can actually cover |
+| Budget and schedule | Approved amount, budget type, dates and time zone | The spending controls cover the full run within your limit |
+| Placements | The places where you want the ad to appear | The offer, location and call to action remain readable |
+| Ad | Correct identity, approved creative and the consultation link | The service page explains the same offer and the form works on a phone |
 
-If the website event source or completion event is missing, stop setup and have the measurement owner fix it. Selecting a page-view event just to make the form proceed changes what the campaign is being asked to achieve. Meta’s [objective guidance](https://www.facebookblueprint.com/student/path/211544-ads-manager-objectives) explains the relationship between goals and setup.
+Meta’s [budget and placement course](https://www.facebookblueprint.com/student/path/211542-ads-manager-budgeting-course) covers the available choices. Check how your account applies the budget and spending limits. A daily amount alone won’t tell you the maximum you’ve authorized for the entire test.
 
-At ad-set level, review the available conversion, audience, placement and scheduling controls. Confirm the business’s spending authorization against the budget type and current platform rules; a daily setting should not be assumed to mean an exact lifetime cap. At ad level, check the correct Facebook or Instagram identity, creative, offer, destination and call to action.
+Try two approved ways of showing the same offer. One ad could explain what you’ll cover on the call. Another could show what the customer can bring along. Keep the audience and offer steady so you can learn something from the comparison. Confirm usage rights and watch for awkward crops. If the preview cuts off the city name at the bottom of the image, move it where people can see it.
 
-Save the setup before submitting. Automated options and account interfaces change, so the saved record should show what was actually selected rather than what an old tutorial called it.
+Follow the [landing page checklist](/blog/paid-media-landing-page-checklist/) on a phone. Record the final choices for the campaign, ad set and ad in the [settings sheet](/downloads/social-campaign-settings.csv). Pay particular attention to any automatic choices that changed where people can respond.
 
-## Review qualified outcomes, not just the cheapest form
+![Check campaign approval and delivery before comparing measured submissions with the requests the business can serve.](/media/blog-review/campaign-checkpoints.svg)
 
-Illustrative figures: $300 in spend produces 15 valid, distinct enquiries, of which six meet the business’s qualification definition. Cost per valid enquiry is $20; cost per qualified enquiry is $50. Neither number is customer acquisition cost unless you know which enquiries became customers.
+## What did a useful request cost?
 
-Inspect the rejected enquiries. If most fall outside the service area, check targeting, the ad’s wording and the page’s location explanation. If the business never contacted them, the immediate problem may be follow-up rather than the creative.
+Check approval and delivery after submission. When it’s time for the review, line up spend, the results Meta attributed to the campaign and the actual inquiries for the same period. Record the attribution window and allow for follow-up. Count each request once.
 
-**Launch check:** identity and permissions; objective and conversion location; tested form and completion event; accurate service area; creative rights; mobile previews; clear terms; approved spending limits; named follow-up owner. Submit only after those checks, then verify review status and delivery. A campaign can be approved without yet producing useful enquiries.
+Here are fictional results for requests traced to the test.
 
-[Download the campaign test brief](/downloads/campaign-test-brief.pdf) for the outcome, spending authorisation and 12 launch checks. Use the [platform settings record](/downloads/social-campaign-settings.csv) alongside it to compare the planned campaign/ad-group-or-ad-set/ad choices with the actual saved settings. The CSV examples are a planning aid; no example row is evidence of a tested account.`,
+| What we counted | Calculation | Cost |
+| --- | --- | --- |
+| 15 valid, distinct inquiries | $300 spent ÷ 15 | $20 per valid inquiry |
+| 6 qualified inquiries | $300 spent ÷ 6 | $50 per qualified inquiry |
+
+That explains the $20 lead. For planning the next round, the more useful figure is $50 per request the business can serve. You’ll need to know which people became paying customers before you can calculate the cost of acquiring one.
+
+Take a look at the other requests before changing the ad. If most came from outside your area, check the location settings, the copy and the service description. If calls went unanswered, agree on the next follow-up. If people expected something quite different from the consultation, make the offer clearer.
+
+That’s the part of [managing social ads](/services/social-ads/) I’d take back to the [channel plan](/blog/seven-digital-channels-which-to-skip/). Knowing why a good-looking request went nowhere gives you a much better starting point than ordering another round of images.`,
   },
   {
     id: 90022,
@@ -250,61 +222,60 @@ Inspect the rejected enquiries. If most fall outside the service area, check tar
     layer: 'Intelligence',
     related: ['ai-search-optimization', 'seo', 'business-intelligence'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-05T17:58:02Z',
-    markdown: `An AI citation is an observation. It is not a content strategy.
+    modifiedGmt: '2026-12-12T13:53:59Z',
+    markdown: `Suppose an AI answer cites your website and tells a prospective client you can connect their accounting software to a dashboard. Your service page says you build dashboards. Nobody has checked that particular connection.
 
-Google says its [existing SEO practices apply to AI Overviews and AI Mode](https://developers.google.com/search/docs/appearance/ai-features). There is no special markup required for those features. Start with the customer question and the evidence available to answer it.
+Do you count the citation as a win? I’d start by finding out exactly what the customer was told and which sentence on your site could support it.
 
-## 1. Choose a decision worth answering
+Build your AI search content strategy around questions your business can answer accurately. Then check what gets repeated about you, especially where it goes beyond what you can deliver.
 
-Collect questions from actual inquiries, search data and product or service reviews. Choose one decision: which option fits, what preparation is needed or how to solve a specific problem.
+## Choose the decision, then check the evidence
 
-Write the reader, question and intended next step on one line. Our [SEO framework guide](/blog/four-pillars-of-seo-operators-view/) puts this work in the broader search plan. A list of fashionable prompts does not replace a useful page.
+Read recent inquiries, search queries and product or service reviews. Look for a question where a better answer would change what someone does next. For the dashboard example, one question is whether a specific integration works. Another is what the buyer needs to bring to a planning meeting. Those questions require different evidence.
 
-## 2. Assemble the facts first
+To verify an integration, get the current documentation for both systems and have the person responsible for implementation confirm what works under the buyer’s conditions. Until then, explain what you need to check before committing to a connection. A list of familiar software logos won’t settle it.
 
-Gather approved product details, methods, examples and primary references. Separate verified facts from estimates and missing information. Assign a person to check each claim.
+For the planning question, you can show the buyer how to prepare a useful set of requirements now. Here’s an illustrative brief.
 
-If a model helps draft or compare ideas, give it the supplied sources and require it to flag unsupported statements. Check citations yourself. A confidently formatted footnote can still lead nowhere.
-
-## 3. Publish an answer people can use
-
-Answer the main question early. Add steps, comparisons or decision criteria where they help. Explain limitations and identify the author or reviewer with relevant experience.
-
-Assign the article to one primary service and its matching pillar. Link directly to both, then add supporting pages with descriptive text where they help. For this article, those are [AI search optimization](/services/ai-search-optimization/) and the [AI search pillar](/blog/category/ai-search-optimization/). Cross-links to SEO or BI explain related work without changing that assignment. Keep specifications, prices and business details consistent with their source records. The [content-brief workflow](/blog/content-briefs-search-intent-internal-links/) turns this into an editorial handoff.
-
-## 4. Check eligibility and access
-
-Inspect the page's crawl access, indexing status and visible content. Google requires a supporting page to be indexed and eligible for a Search snippet to appear in its AI features; meeting those conditions does not guarantee inclusion.
-
-Use the [canonical inspection workflow](/blog/search-console-canonical-indexing-debugging/) when Google has selected another URL. Repair the actual issue rather than adding an unsupported AI-specific file or tag.
-
-## 5. Observe a repeatable sample
-
-Record the exact question, system, date, location where relevant, displayed citations and answer accuracy. Repeat the same sample and document changes. Responses and linked sources can vary.
-
-**Review record:** question; customer decision; source page; verified claims; indexing check; observed citation; date; next action.
-
-Treat the sample as evidence for [generative search work](/services/ai-search-optimization/), alongside search traffic and business outcomes. It cannot prove universal visibility or predict a future algorithm. Publish useful answers. Verify what happened.
-
-## Turn one question into an editorial assignment
-
-Here is an illustrative assignment the writer can use, rather than a request to “write something about AI”.
-
-| Field | Completed assignment |
+| Editorial decision | What goes in the article |
 | --- | --- |
-| Customer question | What information should we prepare before commissioning a reporting dashboard? |
-| Category | Business intelligence, aligned with the reporting service |
-| Direct answer | Name the decision, list the source systems and agree on the measures before choosing the display |
-| Evidence to gather | Current system documentation, approved metric definitions and a sanitised sample showing how a total is calculated |
-| Demonstration | A checklist containing source name, business owner, available dates, permissions needed and the measure supplied |
-| Limits | No credentials in the worksheet; access is arranged through the business's approved process; unsupported integrations stay unresolved |
-| Useful links | [Metric definitions and a small calculation](/blog/business-intelligence-basics/), followed by the relevant [reporting service](/services/business-intelligence/) |
-| Review test | A business owner can assemble the requirements without sending passwords or guessing what a figure means |
+| Customer question | What should I prepare before hiring someone to build a dashboard? |
+| Answer to give first | Identify the decision, list the systems that hold the records and agree on the measures |
+| Evidence to gather | Current system documentation, approved definitions and a sample calculation with sensitive details removed |
+| Demonstration | Complete one row showing the source, owner, dates, permissions and measure |
+| Limits | Keep credentials out of the worksheet. Flag connections and access that still require confirmation |
+| Where the article belongs | The Business Intelligence category alongside the reporting service |
+| Reader test | Can the buyer put together the list without guessing what a figure means or sharing a password? |
 
-A sample checklist row could be “Store orders; commerce manager; prior complete 12 months; read access to approved order fields; net merchandise sales with a recorded refund cutoff”. It describes what to request, not evidence that access already exists. Use the [brief worksheet](/downloads/content-brief-worksheet.pdf) to assign sources, reviewer and the completed example. The [content-hub plan](/blog/build-a-content-hub-people-can-use/) supplies the wider category architecture.
+Use the [brief worksheet](/downloads/content-brief-worksheet.pdf) to assign each important claim to a reviewer and record the source that supports it. If you use a model to compare drafts, give it the approved material and ask it to identify gaps. Open every cited source yourself. A reference can be perfectly real and still fail to support the sentence beside it.
 
-The assignment is complete when a business owner can prepare for the conversation, not when it repeats “AI” often enough. Verify platform claims, keep the core instructions in HTML and inspect the page’s actual search eligibility. Use the [AI-search visibility guide](/blog/ai-search-results-and-generative-search-optimization/) for the platform-specific checks and reporting limits.`,
+## Put enough of the answer on the page to use it
+
+Take the demonstration in that brief. “Gather your data” leaves the buyer with most of the work. A filled example shows what to request.
+
+| Source | Person responsible | Coverage requested | Access needed | Measure |
+| --- | --- | --- | --- | --- |
+| Store orders and refunds | Ecommerce manager | Prior 12 complete months | Read access to approved fields | Net merchandise sales with an agreed refund cutoff |
+
+The manager still needs to approve access through the business’s usual process. Keep passwords and private records out of the example. Explain how the buyer can [check a sample calculation](/blog/business-intelligence-basics/) before contacting the [reporting team](/services/business-intelligence/).
+
+Keep the instructions in the visible text, identify the author or technical reviewer and put any limitations next to the claim they qualify. Check prices, specifications and service details against the records that supply them. Follow the [content brief process](/blog/content-briefs-search-intent-internal-links/) to carry the evidence into the finished copy.
+
+Give the article one primary category and service. Our [content hub guide](/blog/build-a-content-hub-people-can-use/) explains how those routes work. The dashboard article belongs with reporting. This guide belongs with [AI search optimization](/services/ai-search-optimization/) and the [AI search article collection](/blog/category/ai-search-optimization/). A useful cross-link lets someone check a related detail without sending them through a second version of the same article.
+
+## Confirm Google can use the correct page
+
+Google’s [guidance for generative search features](https://developers.google.com/search/docs/appearance/ai-features) says a page has to be indexed and eligible for a search snippet to be considered for features such as AI Overviews and AI Mode. There’s no special AI markup required, and satisfying those conditions doesn’t guarantee a citation.
+
+Inspect the published URL in Search Console. Check crawl access, indexing and what a visitor can actually read. If Google selected a different address, [compare the canonical URLs](/blog/search-console-canonical-indexing-debugging/). If the critical instructions disappeared in the template, restore them. These checks belong in the existing [SEO review](/blog/four-pillars-of-seo-operators-view/).
+
+## Score the answer separately from the citation
+
+Save the exact question, the system you asked, the date, relevant location and any linked sources. Read the answer against the approved facts. Repeat the same questions later and record changes in both the answer and the links. The [AI search visibility guide](/blog/ai-search-results-and-generative-search-optimization/) covers what individual platforms can tell you.
+
+For the software example, a citation alongside an unsupported promise goes in two columns. You observed a link. You also found an inaccurate claim. If your own page overstates compatibility, fix the wording. If the page clearly explains the limit, preserve the evidence of the incorrect answer and check again before rewriting an accurate explanation.
+
+Keep those observations alongside traffic and qualified inquiries when you review [AI search performance](/services/ai-search-optimization/). On the next sales call, ask which systems the buyer expected you to connect. If they were promised something you can’t deliver, find out where they read it.`,
   },
   {
     id: 90023,
@@ -318,46 +289,22 @@ The assignment is complete when a business owner can prepare for the conversatio
     layer: 'Intelligence',
     related: ['business-intelligence', 'apps'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-05T20:57:48Z',
-    markdown: `Business intelligence turns business records into decisions people can act on. It connects sources, defines the measures and shows what changed. You need it when separate reports leave the team arguing about what a number means.
+    modifiedGmt: '2026-12-12T13:55:54Z',
+    markdown: `The store says $240. The dashboard says $160. Someone in accounting has $150. All three totals can come from the same records without a single arithmetic mistake.
 
-## 1. Start with a business question
+Before anyone changes the dashboard, ask which orders belong in the report and what happens to a refund that comes in later. That answer determines which number you can use.
 
-Choose a decision with an owner: which products need attention, where checkout stalls or whether a campaign is producing useful demand. Write what could change after the answer.
+Business intelligence is the work of turning records into a decision someone can defend. Start by naming the person who has to make it and what they might do differently.
 
-## 2. Identify the source records
+## Which sales are we counting?
 
-Name the system behind each measure. Store orders, search impressions and platform-attributed purchases represent different records. Preserve that distinction when connecting them.
+Suppose a store owner wants to know how much merchandise revenue remained on orders placed during a promotion. The owner is deciding whether to repeat the offer. You’ll need the original orders, discounts and any merchandise refunds tied to those orders.
 
-Google's [GA4 Data API guide](https://developers.google.com/analytics/devguides/reporting/data/v1/basics) describes reports built from a specific property, dimensions, metrics and date ranges. A connection returns data; it does not decide whether the comparison makes business sense.
+The orders placed during the promotion are your **cohort**. In this example, use US dollars and the store’s Central time for the start and end of the promotion. Agree on a cutoff for reviewing refunds. Exclude tax and shipping from both sides of the calculation.
 
-## 3. Define the measures and dates
+**Net merchandise sales for the cohort = merchandise charged after discounts − merchandise refunded on those same orders by the cutoff.**
 
-Write what each metric includes, excludes and counts. Specify the time zone, period and source freshness. Distinguish recorded results from projections. Show incomplete coverage rather than treating missing records as zero.
-
-For purchase measurement, check the [GA4 purchase specification](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#purchase) and trace an order using our [event validation guide](/blog/ga4-ecommerce-event-validation/). Keep those definitions available alongside the report.
-
-## 4. Build the view around the decision
-
-Put the comparison, relevant breakdown and source date where the operator can see them. Identify attribution limits and incomplete records in the view itself.
-
-In client work, our team built reporting into a staff application alongside assignments and service-history records. The public website was a separate part of the engagement. A prospective buyer needs an explanation of the offer; an operator needs records that support the next task. Decide which person the report serves before deciding what belongs on its first screen.
-
-For a procurement-focused example, see [ZINC Fusion v16](/work/zinc-fusion-v16/), a soybean-oil forecasting platform in development. Its project overview describes market dashboards, purchasing scenarios and policy and sentiment views, with source dates, forecast horizons and data-availability context.
-
-## 5. Assign an action and verify it
-
-Record the observation, proposed action, owner and review date. After the change, compare the same defined measures over a suitable period. A report should help test a decision, not claim the decision worked before evidence arrives.
-
-**Decision record:** question; source; metric definition; coverage dates; finding; limitation; action; owner; next check.
-
-Start with one question through [business intelligence](/services/business-intelligence/). The [channel planning guide](/blog/seven-digital-channels-which-to-skip/) helps choose which marketing decisions deserve attention first.
-
-## Define one measure before drawing the chart
-
-Illustrative question: did the store’s net sales improve? Agree whether net sales subtract discounts and refunds, whether tax and shipping are excluded, which currency applies and whether refunds belong to their processing date or the original order cohort. Different valid definitions answer different questions.
-
-Here is an illustrative definition and sample: **net merchandise sales for an order cohort = merchandise charged after discounts minus merchandise refunds for those same orders as of the review date**. Exclude tax and shipping from both sides. Use USD, the store's CT order dates and a stated refund-review cutoff. This is a cohort definition; it differs from subtracting all refunds processed today from today's new orders.
+Here’s a fictional sample you can check by hand.
 
 | Order | Merchandise after discounts | Merchandise refunded by cutoff | Net merchandise sales |
 | --- | --- | --- | --- |
@@ -366,14 +313,37 @@ Here is an illustrative definition and sample: **net merchandise sales for an or
 | C | $60 | $60 | $0 |
 | Total | $240 | $80 | $160 |
 
-A dashboard showing $240 has not yet applied these refunds. A dashboard showing $150 might include an unrelated $10 refund from a different order cohort. Neither discrepancy is solved by choosing the more flattering total. Trace the contributing records and use the agreed definition. Keep later refunds as dated revisions instead of pretending the earlier observation never existed.
+The $240 figure tells you what customers originally paid for the merchandise. The $160 figure answers the owner’s question as of the cutoff.
 
-Take a small sample of source orders and calculate the agreed measure by hand before trusting the dashboard total. Record source, grain, formula, exclusions, time zone, freshness and owner. If an order feed is missing, show the incomplete coverage rather than a zero. The acceptance test is that a second person can reproduce the result and understand what action it supports.
+Where could $150 come from? Suppose somebody also deducted a $10 refund processed during the promotion for an order placed the month before. A report that subtracts all refunds processed during the promotion would include it. The promotion cohort excludes it. Check the order ID behind that $10 before you change a formula.
 
-## Make the definition reproducible
+## Make the number reproducible
 
-Use one row per measure. Record the source, grain, formula, exclusions, time zone and cutoff, then reconcile a small sample independently. The specimen uses the article’s fictional $160 order-cohort example; it is not a live sales report.
+Download the [metric definition worksheet](/downloads/metric-definition-check.csv). The first row uses those three orders. Give a colleague the original order and refund records, the formula and the dates. Have them calculate the result independently and enter what they got beside the expected $160.
 
-[Download the metric-definition worksheet](/downloads/metric-definition-check.csv). Open the CSV in your spreadsheet application, keep the specimen labelled, and add your own rows. Pending observations are work to complete, not failed or successful results.`,
+For your own report, give each measure a row and settle four questions.
+
+- **What does one row represent?** An order, an item on an order and a refund are different records. If an order has several items, check that you haven’t added its full total once for each item.
+- **Which records belong?** Name the source, currency, time zone, exclusions and refund cutoff. Preserve the order IDs that let you trace a difference.
+- **How current is the source?** Show the last successful update and any missing dates. A failed import leaves a gap. Zero sales is a different finding.
+- **Who can approve the definition?** Give that person the example and the exceptions. If a later refund changes the total, keep the earlier figure with its cutoff and date the revision.
+
+When you compare promotions, allow each cohort the same amount of time for refunds. Otherwise the older promotion has had longer to accumulate returns. Even a perfectly reconciled sales figure still leaves costs and margin to check before you repeat the offer.
+
+## What exactly did Analytics record?
+
+Google’s [GA4 reporting guide](https://developers.google.com/analytics/devguides/reporting/data/v1/basics) describes how to request data for a property, date range, dimensions and metrics. Those choices tell you what Analytics returned. You still need to establish which business question that report answers.
+
+For instance, the [GA4 purchase specification](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#purchase) keeps shipping and tax separate from merchandise value. [Trace one order through checkout](/blog/ga4-ecommerce-event-validation/) and compare what was sent with the store record. A recorded purchase, a purchase credited to an ad and an order in the store can describe the same transaction. Adding them together would count it several times.
+
+For a [marketing channel decision](/blog/seven-digital-channels-which-to-skip/), keep attribution rules, reporting windows and any gaps visible beside the figures. Separate forecasts from recorded outcomes. In [ZINC Fusion v16](/work/zinc-fusion-v16/), a procurement forecasting project in development, a buyer needs to know both when the source data was collected and how far ahead each scenario looks.
+
+## Who needs the result?
+
+On a client project, our team built reporting into a staff application alongside assignments and service histories. The public website explained the service to potential buyers. Staff needed to see which work belonged to them and what had already happened. Those are different reasons to open a screen.
+
+If the person reading a report also needs to assign work or record what happened next, [scope the first workflow for the app](/blog/scope-first-business-app-workflow/) before adding more charts.
+
+For the store owner, show the $160 alongside a comparable promotion, the refund cutoff and the source date. Name the next action, who owns it and when they’ll review the result. The test of a [business intelligence report](/services/business-intelligence/) is whether someone else can reproduce the figure and explain why the $10 refund belongs in a different calculation.`,
   },
 ];

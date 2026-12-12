@@ -29,54 +29,20 @@ export const articleAdditions: AddedArticle[] = [
     layer: 'Intelligence',
     related: ['business-intelligence', 'shopify'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-02T20:44:16Z',
-    markdown: `A purchase event firing is not the same as a purchase being measured correctly.
+    modifiedGmt: '2026-12-12T13:42:18Z',
+    markdown: `Your customer pays $70. Google Analytics 4 records a purchase value of $60. Before anyone “fixes” the missing $10, pull the order.
 
-Trace one controlled order before trusting the revenue chart.
+In this example, the customer bought two bags at $30 each. Shipping was $6 and tax was $4. Both systems have the right number. If your tag sent $70 as the merchandise value and also reported shipping and tax separately, you have a measurement problem.
 
-## 1. Define the expected events
+![The two bags cost $60. Shipping adds $6 and tax adds $4, bringing the amount paid to $70.](/media/blog-review/purchase-value-map.svg)
 
-Write the shopping actions, triggers, source fields and implementation owner. Use Google's [ecommerce guide](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce) to map product views, cart actions, checkout, purchases and refunds to what actually happens in the store.
+## Work out the expected purchase before you open GA4
 
-Choose a test order whose quantities, discounts and payment route are easy to inspect. Record its identifier without exposing customer details.
+Start with an order you have permission to place and can identify in the store. Agree with the person responsible for the books on how to handle the order and any refund. Keep customer details out of the test record.
 
-## 2. Inspect the purchase payload
+According to Google’s [purchase event reference](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#purchase), **value** is the sum of each item’s price multiplied by its quantity. Use the discounted unit price when a discount applies. Send the currency with the value, put shipping and tax in their own fields and use a unique **transaction_id** to identify the purchase.
 
-Compare the sent fields with the order record. Google's [purchase reference](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#purchase) specifies a unique **transaction_id** and an **items** array. Include **currency** when sending **value**.
-
-Check product or variant identity, numeric prices and quantities, and the merchandise value: item price multiplied by quantity, summed across items. Keep shipping and tax in their separate parameters. Check the amounts even when the tag fires successfully.
-
-## 3. Follow the journey in DebugView
-
-Ask the person maintaining tracking to join the test. You need access to the intended Analytics property, a working tag installation and permission to place a controlled order. Establish how the order will be identified and refunded or cancelled in the store's accounting process before testing.
-
-For a website, open Google's Tag Assistant, connect the public test URL and use the connected browser tab. Tag Manager users can start through Preview. Then open **Analytics → Admin → Data display → DebugView**, select the test device and perform one shopping action at a time. Open each event to inspect its parameters. This is the personal-device route in Google's [DebugView instructions](https://support.google.com/analytics/answer/7201382?hl=en); it avoids turning on debugging for every customer.
-
-Select a variant, add to cart, change quantity and complete the controlled purchase. If nothing appears, first check the property, connected tab, selected debug device and consent state. A missing DebugView event is a problem to diagnose, not permission to add another tracking integration on top of the existing one.
-
-Record the consent state. Privacy controls or denied Analytics-cookie consent can prevent events appearing in DebugView. Diagnose that condition through the approved consent implementation; do not disable consent to produce a successful test.
-
-## 4. Test duplicate and refund paths
-
-Refresh or revisit the confirmation page and look for another purchase submission. Check for overlapping senders, such as a store integration and custom tag. A unique transaction ID helps prevent duplicate purchase events; inspect the implementation too.
-
-Test a discount, multiple items and an accelerated payment route if offered. Verify that refunds reference the original transaction and relevant items. Cancellation, failed payment and refund are different states.
-
-## 5. Reconcile the recorded transaction
-
-After report processing, compare the controlled order using the same property, dates, currency and revenue definition. Separate order creation, event collection and attribution. Document consent gaps and refunds instead of forcing unlike totals to match.
-
-**Test record:** scenario; expected event; observed fields; consent state; transaction ID; report check; issue owner.
-
-Repeat relevant checks after [Shopify changes](/services/shopify/). The [channel planning guide](/blog/seven-digital-channels-which-to-skip/) connects measurement to the decisions behind [business intelligence](/services/business-intelligence/).
-
-## Worked check: one order, one purchase
-
-Use an authorized test order and record its ID before opening Analytics. In this illustrative example, two units at $30 each plus $6 shipping and $4 tax produce a $70 order total. The purchase event’s item revenue is $60, with shipping and tax supplied in their separate fields; inspect the current event specification rather than placing the whole order total in every field.
-
-![Illustrative order: two thirty-dollar bags produce sixty dollars in purchase value; six dollars shipping and four dollars tax are separate, making seventy dollars paid in total.](/media/blog-review/purchase-value-map.svg)
-
-This is the corresponding illustrative event data. It is a comparison specimen for the person checking tracking, not code to paste into a live store:
+Here’s what to look for in the event from the bag order. The example shows the event name and its fields together so you can compare them with the receipt. Your store’s integration determines how to send them.
 
 \`\`\`json
 {
@@ -92,17 +58,39 @@ This is the corresponding illustrative event data. It is a comparison specimen f
 }
 \`\`\`
 
-The event name is shown with its parameters for readability. The actual sending format depends on the installed integration. Google supplies both tag and Tag Manager examples in its [ecommerce implementation guide](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce).
+Copy the order ID, expected quantities and amounts into the [order test sheet](/downloads/ga4-order-test.csv). Leave the observed values blank until you’ve seen what the store sends. A spreadsheet that agrees with itself has passed a very limited test.
 
-| Test | Expected comparison | What a failure tells you |
+## Follow the order through checkout
+
+Have the person who maintains tracking join you. You’ll need access to the right Analytics property and a device you can use for the test. Match your store’s actions to the events in Google’s [ecommerce guide](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce). Agree on what should trigger each event and which integration sends it.
+
+1. Connect the site through Google Tag Assistant, or use Preview in Tag Manager. Follow the [DebugView instructions](https://support.google.com/analytics/answer/7201382?hl=en) for your own device. In Analytics, open **Admin → Data display → DebugView** and select that device.
+2. In the connected tab, select a variant, add it to the cart, change the quantity and start checkout. Pause after each action to check the event. Watch the item ID and quantity. A cart that displays two bags can still send the original quantity of one.
+3. Complete the purchase. Open the purchase event, match the transaction ID to the order and compare the **items** list, currency, value, tax and shipping with your calculations.
+
+If the event is missing, check the property, browser tab, device and consent choice first. Privacy settings or denied Analytics consent can keep events out of DebugView. Record that limit and check the consent implementation with the person who manages it. Keep the visitor’s choice intact. Installing another purchase tag at this point risks sending two events when consent is granted.
+
+## Try to break the result
+
+Reload the confirmation page before leaving it. A reload should never create a new order. Check the actual submissions as well as the transaction ID. A store integration and a custom tag can both send a purchase even when the report shows only one.
+
+| Test using the example order | Expected result | Where to look if it fails |
 | --- | --- | --- |
-| Original purchase | Two units × $30 = $60 merchandise value; $6 shipping and $4 tax remain separate | $70 in merchandise value would mix definitions |
-| $5 discount per unit in a separate test | Discounted item price $25, quantity two, merchandise value $50 | Subtracting that discount again would understate the purchase |
-| Confirmation reload | No new purchase submission; original transaction identity retained | A second sender or repeated trigger needs investigation |
-| One-unit refund | Original transaction ID and refunded item's quantity one; merchandise refund $30 | A refund without the item detail cannot support the same item-level check |
-| Declined payment | No completed purchase for an order that never succeeded | The trigger may be tied to a button click instead of completion |
+| Original checkout | Two $30 bags, $60 value, $6 shipping, $4 tax | Check which order total supplies the value |
+| Separate order with $5 off each bag | Two $25 bags and $50 value | Check whether a discount was subtracted twice |
+| Confirmation page reload | Same order ID and no new purchase submission | Look for another sender or a trigger tied to a page load |
+| Refund of one full-price bag | Original transaction ID, one refunded item, $30 merchandise refund | Compare the refund record with the item details sent |
+| Declined payment | No completed purchase | Check whether the tag fires on the payment button |
 
-[Download the order-event test sheet](/downloads/ga4-order-test.csv). Record expected and observed values separately, including the consent state and the later report check. Keep the test orders out of commercial conclusions. Close the test session afterwards; if a developer added a debug parameter manually, they should remove it rather than assuming setting it to false disables debugging.`,
+Repeat the test with multiple products and any accelerated checkout you offer. A purchase that works on the standard route tells you very little about a route that skips it. Google’s [implementation examples](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce) cover both purchase and refund events.
+
+Close the test session. If the developer added **debug_mode** manually, remove that parameter. Setting it to false leaves debugging enabled.
+
+## Reconcile the transaction that made it into the report
+
+Once GA4 has processed the data, find the test transaction in the same property. Check the reporting dates, currency and definition of revenue. Record the result alongside the observed event and account for any filters, consent gaps or later refunds. Keep test orders out of your commercial analysis.
+
+Repeat this check after [changes to your Shopify store](/services/shopify/). If the order and the processed merchandise value agree but two channels both claim the sale, you have a [channel attribution question](/blog/seven-digital-channels-which-to-skip/). Settle how you assign credit before the next [business intelligence report](/services/business-intelligence/) drives a budget decision. Leave the $60 alone.`,
   },
   {
     id: 90002,
@@ -116,65 +104,47 @@ The event name is shown with its parameters for readability. The actual sending 
     layer: 'Demand',
     related: ['seo', 'web-design'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-03T14:53:14Z',
-    markdown: `A canonical tag is a preference. It is not a command.
+    modifiedGmt: '2026-12-12T13:55:54Z',
+    markdown: `The product page is live. It loads, the canonical tag points to the right URL and Search Console still shows a different one. Check the date of Google’s last crawl. You may be looking at the version you replaced yesterday.
 
-When Google chooses another URL, inspect the disagreement before changing the template.
+A canonical URL represents a group of duplicate pages. The address your site recommends and the one Google selects can differ. Compare the content and the signals each address sends before you touch the template.
 
-## 1. Identify the intended page
+## Are these actually the same page?
 
-Copy the exact URL, including hostname and parameters. Write why it should represent this content: the main service, product or article page. A generated URL is not automatically a distinct page worth indexing.
+Take the example from the [duplicate content guide](/blog/duplicate-content-isnt-a-penalty-but-its-a-tax/). An email sends shoppers to a blue bag with a campaign parameter on the URL. The same bag is available at a clean address without that parameter.
 
-Use the [four pillars of SEO](/blog/four-pillars-of-seo-operators-view/) to place this technical check within the wider plan.
+Open the [canonical inspection sheet](/downloads/canonical-inspection.csv). Start a row for the campaign URL and copy it exactly, including the hostname and everything after the question mark. Put the clean product address in the preferred URL column. Open both in a browser. Compare the product, options and purpose of the two pages. A matching headline alone won’t establish that they’re duplicates.
 
-## 2. Separate indexed and live evidence
+In Search Console, paste the campaign address into URL Inspection and expand the indexing details. Record the last crawl, user-declared canonical and Google-selected canonical when available. Repeat for the clean address and inspect any third URL Google selected. Record missing information as unavailable.
 
-Inspect the URL in Search Console. Record status, last crawl, declared canonical and Google-selected canonical where available.
+Google’s [URL Inspection documentation](https://support.google.com/webmasters/answer/9012289?hl=en) makes an important distinction. The indexed result describes the version Google has on file. The live test checks the page Google can fetch now. Only the indexed result can tell you which canonical Google selected.
 
-Google's [URL Inspection guide](https://support.google.com/webmasters/answer/9012289?hl=en) distinguishes the stored indexed version from the live test. A successful live test checks current access and potential indexability. It does not prove indexing or predict canonical selection. If the crawl predates a release, record that timing.
+## When Google has already picked the right URL
 
-## 3. Compare the selected URL
+Suppose the campaign URL declares itself as canonical and a category links to it, but Google selects the clean product URL. If both addresses show the same bag, Google has already made the choice you wanted. Correct the conflicting tag and category link. Trying to get both versions indexed would defeat the purpose.
 
-Open and inspect Google's selected address too. Compare substantive content, response codes, redirect destinations and canonical declarations. Look for parameter duplicates, another hostname or a legacy route.
+| What you find | What to check before changing anything |
+| --- | --- |
+| The live page declares the right URL and the indexed crawl predates the fix | Check the competing URL and wait for a newer crawl before judging the result |
+| An old product address now redirects | Follow the redirect through to the final page. Confirm it still represents the same product |
+| Google chooses a collection for an individual bag | Check whether the bag URL redirects, is blocked or shows the collection’s content |
+| Two pages answer different buying questions | Keep their purposes separate. Review the rendered content and links to each |
 
-Document whether the pages serve the same purpose. Do not merge distinct useful pages simply to make the export shorter.
+The collection case deserves a closer look. A buyer comparing bags and a buyer checking the dimensions of one bag need different information. Before combining those pages, [separate the technical issue from the content question](/blog/four-pillars-of-seo-operators-view/). Can Google reach the bag, and does that page explain something the collection leaves out?
 
-## 4. Align the site's signals
+## Trace the conflict back to its source
 
-Google's [canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) describes redirects and canonical annotations as strong signals; sitemap inclusion is weaker. Choose the appropriate treatment for the actual duplicate or retired page.
+Read the HTTP response for each address and inspect the rendered page. Ask whoever maintains the [website templates](/services/web-design/) for the status code, redirect destination, canonical link and indexing instructions. If the same error appears across products, check the shared template before editing individual records.
 
-Point relevant internal links and sitemap entries to the intended address. Use [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) with real destinations. Check rendered output after a [website change](/services/web-design/), not just the template source.
+Google treats [redirects and canonical annotations](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) as strong signals. A sitemap is a weaker one. Permanently redirect a retired address to its equivalent replacement when one exists. If customers still need the campaign URL, keep it accessible and point its canonical to the clean product page. Use the clean address in the sitemap and in [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) from categories and related products.
 
-## 5. Check access, then verify the repair
+Check access separately. A [robots.txt restriction](https://developers.google.com/search/docs/crawling-indexing/robots/intro) can block crawling while the address still appears in search. A crawler needs access to read a [robots meta directive](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) such as **noindex**. Using either to settle a disagreement between duplicate URLs can leave you with another problem. Private content needs access controls.
 
-Inspect HTTP responses, robots rules and indexing directives separately. Google's [robots.txt guide](https://developers.google.com/search/docs/crawling-indexing/robots/intro) explains that crawling controls do not reliably prevent indexing. Its [robots meta guidance](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) covers directives the crawler must be able to read. Private pages need actual access protection.
+## Verify the release and the next crawl separately
 
-Fix the conflict you found and retest the published page. Request indexing when appropriate, then inspect the next crawl. A completed release and Google's subsequent selection are separate observations.
+Once the change is live, follow the original category link and reopen the campaign URL. Check the response, the canonical in the rendered page and the live test. Record what changed in the live column. The later indexed result stays open until the inspected crawl reflects the release.
 
-**Inspection record:** intended URL; selected URL; crawl date; response; canonical; access rules; conflicting signals; repair; next check.
-
-Use the [Search Console operator's guide](/blog/google-search-console-the-operators-guide/) for recurring review. For [technical SEO](/services/seo/), identify the affected URLs and the conflicting signals before changing a shared template.
-
-## Fill the inspection record before asking for a fix
-
-Use the paired-URL example in our [duplicate-content guide](/blog/duplicate-content-isnt-a-penalty-but-its-a-tax/) and [download its canonical inspection sheet](/downloads/canonical-inspection.csv). Here is how to populate the Google-specific fields.
-
-Paste the exact affected URL into Search Console's inspection bar and run the inspection. Expand the indexing details and copy the user-declared and Google-selected canonical values where available, plus the last-crawl date. Repeat for the preferred URL. Missing information stays “not available”; it does not mean that Google agrees with your preference.
-
-Illustrative result: the parameter URL declares itself, Google selects the clean URL, and both show the same product. This may already be a sensible Google selection. The repair is the site's conflicting declaration and internal link—not an attempt to force Google to index both copies. If instead Google selects an unrelated collection, first compare the actual product content and inspect whether the intended page redirects or has an access problem.
-
-### Keep the two checks separate
-
-| Observation | What it establishes | What to do next |
-| --- | --- | --- |
-| Live page returns 200 and declares the intended canonical | The current response contains that signal | Check internal links, sitemap and the competing URL |
-| Live test succeeds, but the indexed crawl predates the repair | Current access may be fixed; the stored result is older | Keep the indexed outcome pending and inspect a later crawl |
-| Google selects the clean URL while a duplicate declares itself | The site's declarations disagree with Google's selection | Compare the content and align the duplicate's signals |
-| Selected URL serves a different purpose | This may involve more than an ordinary duplicate | Investigate content, redirects and access before consolidating |
-
-Use the sheet's live and indexed fields separately. “Not available” is a recorded limit, not a pass.
-
-After the developer changes the conflicting signal, open the published URL and repeat the live check. Record, for example, “200; clean product canonical; category link corrected” in the live-result column. Leave the indexed-result column pending until the inspected crawl reflects the change. A screenshot of the deployment succeeding cannot fill that column.`,
+Request indexing when appropriate and return to the [Search Console review](/blog/google-search-console-the-operators-guide/) after Google recrawls. If the selected canonical is still unexpected, take the two URLs, crawl dates and conflicting signals to the person handling [technical SEO](/services/seo/). They can now tell whether to investigate a single product or the template behind the entire collection.`,
   },
   {
     id: 90003,
@@ -188,60 +158,48 @@ After the developer changes the conflicting signal, open the published URL and r
     layer: 'Demand',
     related: ['shopping-ads', 'shopify'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-02T20:44:16Z',
-    markdown: `A Merchant Center issue needs a product-level explanation. Changing a campaign budget cannot repair a price or an unavailable variant.
+    modifiedGmt: '2026-12-12T13:55:54Z',
+    markdown: `Merchant Center says your $45 shirt is showing up at $40. You’ve checked the price twice. Before you change it, open the product link from the feed and see which size is selected.
 
-## 1. Record the reported issue
+In this example, the medium costs $40 and the large costs $45. The feed has the right prices for both. The link for the large opens the medium. You could spend all afternoon correcting a perfectly good price and still send every shopper to the wrong size.
 
-Open **Products → Needs attention** in Merchant Center and select the relevant issue. The [issue details page](https://support.google.com/merchants/answer/16431300?hl=en) explains the issue, affected product samples and available corrective or review actions. Download the affected-product list when you need to check a group rather than the displayed sample.
+## Open the link Google received
 
-Capture the item ID, exact issue, destination, market and observation time. Open the affected item's details and identify the data source supplying it. Compare the processed fields with that source's latest submission and the actual linked product page. Group affected products by shared field or template before editing.
+In Merchant Center, go to **Products → Needs attention** and select the issue. The [issue details page](https://support.google.com/merchants/answer/16431300?hl=en) gives you affected examples, the reason for the flag and the available next steps. Download the full list if you need to see how many items share the problem.
 
-Use Google's [product data specification](https://support.google.com/merchants/answer/7052112?hl=en) to identify the relevant requirements. Missing attributes, landing-page mismatches and policy issues need different investigations.
+Pick one item. Copy its ID, the issue wording, the destination, the market and the time it was reported. Look up the source that supplies that item and open the exact landing link it submitted. It’s surprisingly easy to click through your own menu, pick the right size and accidentally fix the test for yourself.
 
-## 2. Trace the item across systems
+Before touching the size selector, note the size, photo, price and availability you see. Now take that selection to the cart. Is it the one the customer meant to buy?
 
-Compare the catalog record, submitted data, processed Merchant Center item and customer-facing page. Keep the market, currency and variant consistent. Open the actual submitted landing URL and continue through variant selection.
+## Find the first place the details disagree
 
-Record each field's source value, submitted value and page value. This shows whether the correction belongs in the catalog, integration mapping or storefront. Repair a shared source when several items have the same defect.
+Here’s what you’d find with our imaginary shirts.
 
-## 3. Check price and update timing
-
-Google's [price mismatch guidance](https://support.google.com/merchants/answer/12159029?hl=en) covers agreement between submitted prices, landing pages and structured data. Compare the issue time with the price change and last successful feed update.
-
-Inspect sale prices, dates and currency, including initial page data. Today's correct visible price does not establish what the crawler saw earlier. Check the selected variant rather than a product family's lowest displayed price.
-
-## 4. Verify stock and variant identity
-
-Test whether the affected option can actually be ordered. Google's [availability documentation](https://support.google.com/merchants/answer/6324448?hl=en) distinguishes in-stock, out-of-stock, preorder and backorder states; preorder and backorder require an availability date.
-
-Compare sibling variants: individual IDs, option details, images and landing selections must describe the right item. Use genuine manufacturer identifiers where applicable. Do not invent identifiers or confuse a published page with available inventory.
-
-## 5. Repair the source and recheck status
-
-Assign the correction to the system that supplies the incorrect field. Google's [automatic update guidance](https://support.google.com/merchants/answer/12157888) states that these updates do not replace regular accurate product submissions.
-
-After the next update, inspect the processed item and issue status. Keep submitted, verified on the page and approved as separate states. Follow the issue's specified review process where applicable.
-
-**Diagnostic record:** item; issue; market; variant; source/page disagreement; correction owner; update time; current status.
-
-Use the [Merchant Center checklist](/blog/shopify-google-merchant-center-checklist/) and [Shopify SEO launch guide](/blog/shopify-seo-launch-checklist/) for the wider setup. [Shopping ads](/services/shopping-ads/) decisions follow product eligibility; [Shopify work](/services/shopify/) fixes the storefront when the disagreement begins there.
-
-## Example: a price mismatch on one size
-
-Imagine a shirt whose medium costs $40 and large costs $45. The submitted large variant says $45, but its link opens the medium by default at $40. Changing the feed price to $40 would conceal the wrong landing selection rather than repair the large item.
-
-The filled comparison looks like this. All values are illustrative.
-
-| Layer | Large shirt record | Conclusion |
+| Where you look | What you see | What that tells you |
 | --- | --- | --- |
-| Store catalogue | SHIRT-L, size large, $45 | Source price describes large |
-| Submitted item | SHIRT-L, $45, URL selecting medium | The link mapping disagrees with the item |
-| Merchant Center processed item | Same submitted large ID and $45 | Processing retained the submitted price |
-| Landing page | Medium selected, $40 | The customer reaches the wrong variant |
-| After correction | URL selects large; visible page and cart show $45 | Live journey repaired; processed issue status still requires recheck |
+| Store catalog | SHIRT-L, large, $45 | The store has the right price for the large |
+| Submitted item | SHIRT-L, $45, link for medium | The wrong size has crept into the link |
+| Processed item in Merchant Center | SHIRT-L, $45 | The submitted price came through |
+| First view of the product | Medium selected at $40 | The shopper never sees the advertised option |
+| Cart after selecting large by hand | Large, $45 | The store can sell the large at that price. The link still needs fixing |
 
-Use the [variant comparison sheet](/downloads/product-variant-comparison.csv) to retain those fields for each affected item. Open the submitted URL as a customer, confirm the selected size, inspect the visible price and continue far enough to verify the purchase terms. Correct the variant link or source mapping, then wait for the next processing cycle and inspect that same item again. Keep item ID, market, source timestamp, landing option and issue status in the record. If eligibility remains blocked, follow the actual issue’s review instructions; do not repeatedly resubmit unrelated changes.`,
+Use the [variant comparison sheet](/downloads/product-variant-comparison.csv) to put one size or color on each row. Compare a working option with a flagged one under the same market and currency. If every size lands on medium, ask whoever manages the feed to show you how the store builds each product link. If the link contains the correct selection and the store ignores it, you’ve narrowed the work to the [storefront](/services/shopify/).
+
+A missing product detail and a policy issue need different fixes. Check the exact field in Google’s [product data specification](https://support.google.com/merchants/answer/7052112?hl=en) before changing a whole group of products. Use genuine manufacturer identifiers where they apply.
+
+## What if the price looks right now?
+
+Line up the time of the flag, the sale start or end, the last successful data update and the time you checked. Your price may have changed in between. Look at the starting price for the selected option and ask the person who runs your store to check the price in the page’s structured data too. Google’s [price mismatch guidance](https://support.google.com/merchants/answer/12159029?hl=en) explains why the visible price is only part of that comparison.
+
+Next, try ordering that specific size. There may be plenty of shirts in the stockroom and no larges. Check the [availability requirements](https://support.google.com/merchants/answer/6324448?hl=en) for in-stock, out-of-stock, preorder and backorder items. For a preorder or backorder, check the availability date in the submission and on the product page.
+
+## When can you call it fixed?
+
+Fix the field where it originates. A manual edit that disappears with tomorrow’s sync is going to make for a very familiar morning. Google’s [automatic updates](https://support.google.com/merchants/answer/12157888) can help with certain changes, but you still need accurate, current submissions.
+
+For the shirt, open the corrected link on your phone. You should see the large selected at $45, and the cart should agree. After processing, reopen **SHIRT-L** in Merchant Center and record the new issue status for that market. If a review is required, follow the instructions on that issue.
+
+When the same problem stretches across the catalog, use the [Merchant Center setup checklist](/blog/shopify-google-merchant-center-checklist/) and [Shopify launch guide](/blog/shopify-seo-launch-checklist/) to check the connection and the store together. Once the item is eligible, you can judge what’s happening in [Shopping ads](/services/shopping-ads/) without wondering which shirt you’ve actually been advertising.`,
   },
   {
     id: 90004,
@@ -255,83 +213,78 @@ Use the [variant comparison sheet](/downloads/product-variant-comparison.csv) to
     layer: 'Demand',
     related: ['seo', 'ai-search-optimization'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-11-05T17:58:02Z',
-    markdown: `A useful brief tells the writer what the reader needs to decide, which evidence supports the answer and where to link next.
+    modifiedGmt: '2026-12-12T13:55:54Z',
+    markdown: `If you’ve ever sent a writer a perfectly sensible title and received a completely different article from the one you had in mind, try adding one sentence to your next brief. Tell them what the reader should be able to do by the time they finish reading.
 
-In our client work, we have built distinct pages to explain different services rather than asking one page to introduce the whole offer. That gives a writer a rather useful starting question: what does this reader still need to understand? Put that question in the brief, along with the person who can answer it. Otherwise, a perfectly respectable title can end up doing an awful lot of guessing.
+Take “Choosing a reporting dashboard.” You might picture a list of things to take to a meeting with a supplier. Your writer might be halfway through a comparison of software subscriptions. Both articles fit the title beautifully. Only one will help you get ready for Thursday’s meeting.
 
-## Start with the existing pages and a real customer question
+Let’s put together the brief for that first article, including the evidence your writer will need and the links that will genuinely help your reader.
 
-Before you start, gather your service or collection list, the existing blog URLs, the customer question and any approved source material. A spreadsheet is enough. Search your own site for the question and inspect the closest existing pages. If one already answers it, commission an update with a precise gap list instead of another competing article.
+## Could you use an article you’ve already got?
 
-Describe the reader in one sentence and name the task. “Desk lamps” is a topic; “choose lighting for a small desk without screen glare” is an assignment. List the questions the answer must resolve and the evidence you can actually supply.
+Start with the question your customer asked, your list of services or collections, and the articles you’ve already published. Have a look through the closest matches. If your dashboard guide covers the meeting but leaves out how to check the supplier’s figures, you may have found a small update for the existing guide. Your writer will be pleased to know that before they start a new one.
 
-In ZINC’s structure, the pillar is a useful overview and article collection aligned with one primary service. Give each article that explicit assignment before publication; secondary references remain cross-links. A commercial service page has a different job: helping someone choose and enquire about the offer. Do not turn all three into copies of the same sales pitch.
+In our client work, we’ve built separate pages for different services so people can find out what’s included in each. Those descriptions make useful reading when you’re preparing a brief. What would you still want to ask before you got in touch? Who in the business could give you a reliable answer?
 
-![Business intelligence service aligns with its blog category; the dashboard preparation article sits in that category and links to a useful supporting guide and its assigned service.](/media/blog-review/content-brief-map.svg)
+That’s a practical way to work out **search intent**. You’re trying to understand what someone came to find out. “Desk lamps” gives you a subject. “Which lamp will fit my small desk without reflecting in my screen?” gives you a rather good idea of what to measure and photograph.
 
-Google's [people-first content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) emphasises original value, clear sourcing and usefulness. It has no preferred word count. Decide what the reader needs to finish the task, then commission that work.
+## A brief you could send to a writer
 
-## A completed brief: choosing a reporting dashboard
+Imagine you sell reporting services. A business owner is considering a dashboard because their sales reports disagree. Here’s a completed example for the article you’d like them to find.
 
-Here is an illustrative assignment for a business that sells reporting services. It is not a client case study.
-
-| Brief field | Completed example |
+| What your writer needs | What you could put in the brief |
 | --- | --- |
-| Reader | A business owner comparing reporting options after receiving conflicting revenue reports |
-| Main question | What should we check before paying for a dashboard? |
-| Primary service and pillar | Business intelligence; /services/business-intelligence/ and /blog/category/business-intelligence/ |
-| Article’s job | Help the owner prepare a short requirements list |
-| Evidence | Approved source definitions, a labelled sample report and documentation for the source systems |
-| Sections | Decision to support; records required; metric definitions; access; acceptance checks |
-| Useful next links | Metric-definition guide, data-preparation guide, then the reporting service if implementation help is needed |
-| Exclusions | No invented savings, no promise that connecting two tools reconciles their definitions |
-| Deliverable | A one-page requirements checklist the reader can complete |
+| Who’s reading? | A business owner comparing dashboard suppliers who has two different totals for sales |
+| What’s the question? | What should I check before I pay for a dashboard? |
+| What will they take away? | A one-page list of requirements they can take to a supplier |
+| Where will the article live? | In the Business Intelligence blog category, alongside our reporting guides |
+| What should it cover? | The decision the report needs to support, records required, definitions, access and a way to check the result |
+| What evidence can we provide? | Approved definitions, a clearly labeled sample report and the supplier’s documentation for the systems used |
+| Where do we draw the line? | Leave the software comparison for another article. We can’t promise savings or assume two systems define sales the same way |
 
-Notice that the brief gives the writer a decision to help with, not a keyword to repeat. The category holds this article alongside related guidance. The service page explains the commercial offer.
+Have a go at answering the question yourself, too. A couple of sentences will do.
 
-## Specify the links and their purpose
+> Before you buy a dashboard, write down the decision you need it to help you make. Bring a few orders and agree on how to count sales and refunds so you and the supplier can each check the answer.
 
-For the dashboard example, make the linking instructions specific enough to implement:
+Now you can see what’s missing. Which orders would you bring? What happens if one was refunded the following month? Ask the person responsible for reporting to supply an approved example and explain how they handle it. A note to “add more detail” would have left your writer guessing all over again.
 
-| Placement | Link text and destination | Why it belongs there |
+Google’s [guidance on helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) is useful here. There’s no preferred word count to fill. Give each section a question, an explanation and something the reader can try or check.
+
+## Where should the links go?
+
+At ZINC, a pillar is the blog category that goes with a service or a collection. Our imaginary dashboard article belongs in the Business Intelligence category. The service description explains what someone can ask us to do for them. It’s quite possible to need both on the same visit.
+
+![The dashboard article sits in the Business Intelligence category and links to a related guide and the service it describes.](/media/blog-review/content-brief-map.svg)
+
+Make a note of the exact link and the point where your reader will need it. Here’s how that looks for our example.
+
+| Where the reader is | Link to include | What it helps them do |
 | --- | --- | --- |
-| Category navigation | [Business intelligence articles](/blog/category/business-intelligence/) | Houses this and other articles about reporting decisions |
-| Section explaining conflicting figures | [Define the reporting measures](/blog/business-intelligence-basics/) | Helps the owner identify definitions before comparing tools |
-| Section on website purchase records | [Check an ecommerce purchase event](/blog/ga4-ecommerce-event-validation/) | Relevant only when the example uses website purchase tracking; omit it for other data |
-| Final implementation step | [Business intelligence support](/services/business-intelligence/) | Gives the reader somewhere to ask for help with the requirements they have assembled |
+| Looking for other reporting questions | [Business intelligence articles](/blog/category/business-intelligence/) | Browse the category |
+| Wondering why two totals disagree | [Define the measures in a report](/blog/business-intelligence-basics/) | Compare what each total includes |
+| Checking a purchase recorded on a website | [Check an ecommerce purchase event](/blog/ga4-ecommerce-event-validation/) | Trace an order if the example involves website tracking |
+| Ready to ask for help | [Business intelligence support](/services/business-intelligence/) | Discuss the requirements they’ve just put together |
 
-Every published article needs a direct link to its assigned service and pillar. The service page links back to the pillar and relevant articles. Useful peer links can cross categories without changing the primary assignment.
+That purchase link can come out if your example is about a business taking orders over the phone. It’s a good article. It just happens to answer a question your reader hasn’t asked.
 
-Also choose an existing article that should link **to** the new one. Note the paragraph and proposed link wording, then review that change when the new article goes live. A link plan needs incoming routes as well as exits. There is no useful universal quota for links.
+Remember to plan a way **in** as well. Find an existing article where someone might be wondering what to take to that meeting. Mark the paragraph and suggest link wording such as “prepare your dashboard requirements.” Check that the service description points to the category and the relevant guides. Google’s [link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) explains how to make the wording and destination clear.
 
-Google's [link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) explains crawlable links and useful anchor text. Verify each destination and the reason for including it; a link quota is not an editorial strategy.
+## Fill in your own brief
 
-## Copy this assignment into your next brief
+[Download the content brief and review worksheet](/downloads/content-brief-worksheet.pdf) and save a copy for your next assignment. The first page has the dashboard example. Here’s how to use the rest.
 
-Complete the fields below. The downloadable version has space for the answers, a worked example and a separate review checklist.
+- On **page two**, describe your reader, their question and what they’ll finish with. Add the service and category addresses, the closest article you found and your first attempt at an answer. Give each section a job, then name the writer and reviewer and agree on a date.
+- On **page three**, pair each important claim with its source, the passage that supports it and the date someone checked it. Flag anything still waiting for an answer. Add the links in both directions and explain what the reader will do with the diagram or download.
+- Keep **page four** for the handover. Ask your writer to talk you through the example and show you where the facts will come from. You can sort out a missing refund policy much more easily now than on the afternoon you’d planned to publish.
 
-- **Reader and starting knowledge:** who is doing the task, and what can we reasonably assume they know?
-- **One question and finished outcome:** what will the reader be able to decide, prepare or do?
-- **Primary service and pillar:** record one service, its URL and its matching pillar URL. Which existing article could be updated instead?
-- **Required answer:** write a provisional two-sentence answer. List anything that still needs confirmation.
-- **Section plan:** give each section a reader question, an answer to develop and a piece of evidence or a demonstration.
-- **Evidence register:** record each consequential claim, its exact source, what the source supports, the date checked and the reviewer. Mark any example figures as illustrative.
-- **Link plan:** record source paragraph, destination, proposed link text and reader benefit. Include an incoming link from an existing page.
-- **Instructional resource:** specify what the reader should fill in or learn from the diagram. A decorative featured image does not do this job.
-- **Boundaries:** list what the article will not cover, including topics already handled elsewhere.
-- **Delivery and review:** name the writer, factual reviewer, due date, approval owner and event that should trigger an update.
+If you’re still deciding which questions belong together, the [content hub guide](/blog/build-a-content-hub-people-can-use/) and [planning workbook](/downloads/content-hub-workbook.pdf) will help you map the whole category first.
 
-For the dashboard assignment, the opening answer might be: “Before buying a dashboard, write down the decision it must support, the source records and the definitions behind its numbers. Agree on a small example that both you and the supplier can calculate before approving the full report.” The article then shows how to do each part. “Explore the power of data” can remain in the bin.
+## Try the assignment yourself
 
-## Run a practical handover check
+When the draft comes back, take a blank sheet of paper and see if you can produce the promised list for the supplier. If you get stuck at refunds, tell the writer exactly where. “Show me which date to use when a customer returns an order the following month” gives them something they can fix.
 
-Give the brief to the writer and ask them to describe the planned example, the source they will use and the finished reader outcome. Resolve disagreements before drafting. If a claim has no usable evidence, remove it or commission the missing research; an empty source field is not permission to improvise.
+Open the sources, fill in the download and follow the links on your phone. Once the article is live, check its listing in the category, the link from the existing article and the routes back to the service and category. Would a reader who saw only the summary or the search description expect the article you’ve published? Check the title, too.
 
-When the draft returns, work through its instructions as the intended reader. Can you produce the promised requirements list using the article alone? Open every source and check the actual claim, test the download, and follow the links on a phone. Send back specific omissions such as “show how the owner checks the refund definition”, rather than “make this more authoritative”.
-
-After publication, open the final URL, confirm its primary pillar listing, direct service and pillar links, and incoming link, and check that the title, summary and search description describe the article you actually published. Record a review date and a change trigger. Search appearances and enquiries can inform later improvements; one new query does not justify rewriting the whole assignment.
-
-[Download the content brief and review worksheet](/downloads/content-brief-worksheet.pdf). It includes the dashboard example, a fillable assignment, a source-and-link record and the handover checks. Use the [content hub guide](/blog/build-a-content-hub-people-can-use/) and its [planning workbook](/downloads/content-hub-workbook.pdf) when deciding how this assignment fits the wider category and article collection.`,
+Add a review date to your calendar and agree on what would bring it forward. If your business changes the way it records returns, that little example may need another look long before the rest of the article does.`,
   },
 ];

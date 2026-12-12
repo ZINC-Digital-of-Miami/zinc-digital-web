@@ -1,6 +1,13 @@
 // Reading-guide groups within service-aligned blog categories.
 export const readingGuides = [
   {
+    id: 'apps',
+    title: 'Business apps',
+    slug: 'scope-first-business-app-workflow',
+    description: 'Follow a request from the first call to a completed job and test what happens when plans change.',
+    members: ['scope-first-business-app-workflow'],
+  },
+  {
     id: 'content',
     title: 'Content hubs & planning',
     slug: 'build-a-content-hub-people-can-use',

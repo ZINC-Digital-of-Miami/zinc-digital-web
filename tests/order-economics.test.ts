@@ -12,8 +12,10 @@ test('scheduled order economics article retains Jaymie, original example and com
   assert.equal(post.authorId,2);
   assert.deepEqual(post.related,['shopify','shopping-ads','business-intelligence']);
   assert.equal(post.markdown.trim(),readFileSync(new URL('../docs/editorial/articles/'+post.slug+'.md',import.meta.url),'utf8').trim());
-  assert.equal([...post.markdown.matchAll(/^\d+\. \*\*/gm)].length,12);
-  assert.match(post.markdown,/invented USD examples, not ZINC or client results/);
+  assert.deepEqual([...post.markdown.matchAll(/^\d+\. \*\*([^*]+)\.\*\*/gm)].map(m=>m[1]),
+    ['Scope','Order quality','Revenue','Returns','Costs','Recovery','Acquisition','Denominators','Allowance','Reconciliation','Downside','Ownership']);
+  assert.match(post.markdown,/made up these US dollar amounts for the exercise/);
+  assert.match(post.markdown,/ZINC and client financials stay private/);
   assert.match(post.markdown,/fully refunded order remains/);
   assert.match(post.markdown,/\$86 − \$50 − \$6 − \$12 = \$18/);
   assert.ok(articleSources(post).length===3);

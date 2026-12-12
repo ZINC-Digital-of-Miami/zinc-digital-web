@@ -1,0 +1,11 @@
+Record,Visit ID,Starting state,Role,Action,Information needed,Expected result,Observed result,Next owner
+Example,V-101,New,Dispatcher,Log request,Site and work and time window,One requested visit,,Dispatcher
+Example,V-101,Requested,Dispatcher,Assign technician,Available technician,One visit on the assigned schedule,,Technician
+Example,V-101,Assigned,Technician,Return to dispatch,Locked gate,Open request with the reason and no completion,,Dispatcher
+Example,V-101,Requested,Dispatcher,Assign again,New time window,Same ID and earlier attempt visible,,Technician
+Example,V-101,Assigned,Technician,Tap Complete twice,Work performed,One completion with technician and time,,Office
+Example,V-102,Reassigned,Former technician,Attempt an edit from the old screen,Updated assignee,Change refused and new assignment intact,,New technician
+Your test,,,,,,,,
+Your test,,,,,,,,
+Your test,,,,,,,,
+Your test,,,,,,,,
