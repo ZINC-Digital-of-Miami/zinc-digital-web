@@ -1,9 +1,8 @@
 ---
 import logo from '../assets/zinc-white.webp?inline';
 ---
-<button class="privacy-open" type="button" data-privacy-open hidden>Privacy settings</button>
 <noscript><p class="privacy-nojs">Optional tracking is off without JavaScript. <a href="/privacy/">Privacy Policy</a>.</p></noscript>
-<section class="consent-bar" aria-label="Privacy settings" data-consent-bar hidden>
+<section class="consent-bar" aria-label="Privacy settings" data-consent-bar>
  <div class="consent-copy">
   <div class="privacy-mast"><img src={logo} width="934" height="234" alt="ZINC" /><a href="/privacy/">Privacy policy <span aria-hidden="true">↗</span></a></div>
   <h2>Your privacy<span aria-hidden="true">.</span></h2>
@@ -21,12 +20,12 @@ import logo from '../assets/zinc-white.webp?inline';
   <label><input type="checkbox" data-privacy-choice="analytics" /><span><strong>Measure website visits</strong><small>Google Analytics and Vercel Web Analytics measure visits and traffic sources. Google Analytics also measures form use.</small></span></label>
   <label><input type="checkbox" data-privacy-choice="recordings" /><span><strong>Record clicks and scrolling</strong><small>Microsoft Clarity records page activity so we can see how people use the site. Form fields are masked.</small></span></label>
   <label><input type="checkbox" data-privacy-choice="advertising" /><span><strong>Advertising</strong><small>Allow Google advertising measurement and personalization, and Microsoft advertising use when activity recording is also on.</small></span></label>
-  <p class="consent-note">Your choice applies to this browser for 180 days. Saving reloads the page. Turning tracking off does not erase data already sent or existing provider cookies.</p>
+  <p class="consent-note">Your choice applies to this browser for 180 days. Changing active tracking settings may reload the page. Turning tracking off does not erase data already sent or existing provider cookies.</p>
   <button type="button" data-privacy-save>Save my choices</button>
  </div>
 </section>
 <style>
- .privacy-open{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:44px;margin:8px 0;cursor:pointer}
+ :global(.privacy-open){font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:44px;margin:8px 0;cursor:pointer}
  .privacy-nojs{font-size:14px}
  .consent-bar{
   position:fixed;z-index:10000;right:clamp(12px,2vw,32px);bottom:max(clamp(12px,2vw,32px),env(safe-area-inset-bottom));
@@ -34,7 +33,8 @@ import logo from '../assets/zinc-white.webp?inline';
   background:#111112;color:#f5f6f7;border:1px solid #454547;border-top:3px solid var(--mag);
   padding:clamp(18px,3vw,28px);box-shadow:0 12px 40px #0003;text-align:left;font-family:var(--fb)
  }
- .consent-bar[hidden],.consent-bar [hidden],.privacy-open[hidden]{display:none!important}
+ :global(html:not([data-privacy-prompt])) .consent-bar:not([data-preferences]){display:none}
+ .consent-bar[hidden],.consent-bar [hidden],:global(.privacy-open)[hidden]{display:none!important}
  .privacy-mast,.consent-actions{display:flex;align-items:center;justify-content:space-between}
  .privacy-mast img{width:76px;height:auto}
  .privacy-mast a,.consent-bar button{font:400 13px/1.25 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:inherit}
@@ -51,7 +51,7 @@ import logo from '../assets/zinc-white.webp?inline';
  .consent-bar [data-privacy-save]{width:100%;background:#f5f6f7;color:#111112}
  .consent-bar button:hover:not(:disabled){background:var(--teal);color:#0a0a0b;border-color:var(--teal)}
  .consent-bar button:disabled{opacity:.6;cursor:default}
- .consent-bar :focus-visible,.privacy-open:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+ .consent-bar :focus-visible,:global(.privacy-open):focus-visible{outline:3px solid var(--teal);outline-offset:3px}
  .consent-options{border-top:1px solid #454547;margin-top:18px;padding-top:18px}
  .consent-options label{display:flex;gap:12px;align-items:flex-start;margin:18px 0;cursor:pointer}
  .consent-options input{width:20px;height:20px;flex-shrink:0;margin:2px 0;accent-color:var(--teal)}
@@ -59,6 +59,32 @@ import logo from '../assets/zinc-white.webp?inline';
  .consent-options small{display:block}
  .consent-bar .consent-note{margin:18px 0;font-size:14px}
  .consent-bar [data-privacy-status]{margin-top:10px;color:white;font-weight:600}
+ /* Reserve space for the first decision. Reopened settings stay within reach of the footer control. */
+ .consent-bar:not([data-preferences]){
+   position:relative;inset:auto;width:100%;max-height:none;border:0;border-bottom:1px solid #3d4042;
+   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 32px;
+   padding:18px max(24px,calc((100vw - 1350px)/2));box-shadow:none;z-index:3
+ }
+ .consent-bar:not([data-preferences]) .consent-copy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 20px;align-items:center}
+ .consent-bar:not([data-preferences]) h2{font-size:23px;grid-row:1;margin:0}
+ .consent-bar:not([data-preferences]) .privacy-mast{grid-row:1;grid-column:2;justify-content:flex-start}
+ .consent-bar:not([data-preferences]) .privacy-mast img{display:none}
+ .consent-bar:not([data-preferences]) .privacy-mast a{font-size:11px;padding:6px 0}
+ .consent-bar:not([data-preferences]) .consent-copy p{grid-column:1/-1;max-width:75ch;font-size:14px}
+ .consent-bar:not([data-preferences]) .consent-actions{margin:0;gap:8px}
+ .consent-bar:not([data-preferences]) .consent-actions button{flex:0 1 auto;padding:12px 16px}
+ .consent-bar:not([data-preferences]) .consent-options{grid-column:1/-1;margin:0;padding:8px 0 0;max-width:760px}
+ @media(max-width:1020px){
+  .consent-bar:not([data-preferences]){grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 5vw}
+  .consent-bar:not([data-preferences]) .consent-actions{justify-content:flex-start}
+ }
+ @media(max-width:560px){
+  .consent-bar:not([data-preferences]) .consent-copy{gap:6px 12px}
+  .consent-bar:not([data-preferences]) h2{font-size:20px}
+  .consent-bar:not([data-preferences]) .consent-actions{gap:4px 8px}
+  .consent-bar:not([data-preferences]) .consent-actions button{flex:1 0 calc(50% - 4px);padding:9px 5px;font-size:12px}
+  .consent-bar:not([data-preferences]) .consent-actions [data-privacy-settings]{flex-basis:100%}
+ }
 </style>
 <script>
  import '../scripts/tracking-privacy';

@@ -6,6 +6,7 @@ import type { ImageMetadata } from 'astro';
 import Img from './Img.astro';
 import summitDevices from '../assets/work/smd-devices.png';
 import { caseBy } from '../data/site';
+import { caseHeroes } from '../data/case-heroes';
 import { laneNames, workLanes, projectLink, type WorkLane } from '../data/work-lanes';
 import '../styles/work-lanes.css';
 interface Props { lane: WorkLane }
@@ -65,7 +66,7 @@ const action = lane === 'Build' ? 'Explore the build' : lane === 'Demand' ? 'Exp
       <div class:list={['wl-cards', {'wl-cards--build':lane==='Build'}]}>
         {cards.map(project => <article class="wl-card" data-lane-project data-categories={project.category.join('|')}>
           <a href={project.href || projectLink(project.slug,lane)} class="wl-card-link">
-            <div class:list={['wl-card-art', {'wl-card-art--framed': !['lvs-storefront-first-aid','smd-devices','ballad-logo','meade-tractor-logo','general-shale-logo',...composedAssets].includes(project.asset!), 'wl-card-art--original': composedAssets.includes(project.asset!)}]}><Img k={project.asset!} alt={project.slug === 'porsche-roanoke' ? 'Illustrative Porsche device presentation' : (project.title || caseBy(project.slug).title) + ' — ' + project.label} sizes="(max-width: 700px) 90vw, 40vw" /></div>
+            <div class:list={['wl-card-art', {'wl-card-art--framed': !['lvs-storefront-first-aid','smd-devices','ballad-logo','meade-local-search','shale-thin-brick-launch',...composedAssets].includes(project.asset!), 'wl-card-art--original': composedAssets.includes(project.asset!), 'wl-card-studio': caseHeroes[project.slug]?.studio === project.asset && !!project.asset}]}><Img k={project.asset!} alt={caseHeroes[project.slug]?.studio === project.asset && project.asset ? caseHeroes[project.slug].imageDescription : project.slug === 'porsche-roanoke' ? 'Illustrative Porsche device presentation' : (project.title || caseBy(project.slug).title) + ' — ' + project.label} sizes="(max-width: 700px) 90vw, 40vw" /></div>
             <div class="wl-card-copy"><h3>{(project.title || caseBy(project.slug).title)}</h3><p class="wl-eyebrow">{project.label}</p><p>{project.summary}</p>{project.status && <span class="wl-status">{project.status}</span>}<span class="wl-card-arrow">Explore </span></div>
           </a>
         </article>)}

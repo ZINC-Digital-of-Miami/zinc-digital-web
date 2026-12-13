@@ -42,24 +42,40 @@ test('each consent combination gates the matching loader, destination, event and
  }
 });
 function controls({savedChoice=false,signal=false,storageError=false,providerError=false}={}){
- const listeners:Record<string,Function>={},stored:any[]=[];let reloads=0;
- const element=(key:string)=>({hidden:true,disabled:false,checked:false,textContent:'',dataset:{privacyChoice:key},setAttribute(){},focus(){},addEventListener(_name:string,fn:Function){listeners[key]=fn;}});
+ const listeners:Record<string,Function>={},stored:any[]=[];const events:Record<string,Function[]>={};let reloads=0;
+ const element=(key:string)=>({hidden:true,disabled:false,checked:false,textContent:'',dataset:{privacyChoice:key},setAttribute(){},focus(){},after(){},addEventListener(_name:string,fn:Function){listeners[key]=fn;}});
  const status=element('status'),options=element('options'),settings=element('settings'),accept=element('accept'),reject=element('reject'),save=element('save'),close=element('close'),open=element('open');
  const fields=['analytics','recordings','advertising'].map(element);
  const selectors:any={'[data-privacy-status]':status,'#privacy-options':options,'[data-privacy-settings]':settings,'[data-privacy-accept]':accept,'[data-privacy-reject]':reject,'[data-privacy-save]':save,'[data-privacy-close]':close};
- const bar={hidden:true,querySelector:(s:string)=>selectors[s],querySelectorAll:()=>fields};
- const window:any={zincConsent:savedChoice?all:none,zincConsentSaved:savedChoice,zincPrivacySignal:signal,zincPrivacyStorage:!storageError,gtag(){if(providerError)throw Error('blocked')},clarity(){if(providerError)throw Error('blocked')},addEventListener(name:string,fn:Function){listeners[name]=fn;}};
- const document={body:{append(){}},querySelector:(s:string)=>s==='[data-consent-bar]'?bar:open};
+ const bar={hidden:true,dataset:{},querySelector:(s:string)=>selectors[s],querySelectorAll:()=>fields};
+ const window:any={dispatchEvent(e:Event){for(const listener of [...(events[e.type]||[])])listener(e);},zincConsent:savedChoice?all:none,zincConsentSaved:savedChoice,zincPrivacySignal:signal,zincPrivacyStorage:!storageError,gtag(){if(providerError)throw Error('blocked')},clarity(){if(providerError)throw Error('blocked')},addEventListener(name:string,fn:Function){(events[name]??=[]).push(fn);listeners[name]=fn;}};
+ const document={body:{append(){}},documentElement:{dataset:{}},querySelector:(s:string)=>s==='[data-consent-bar]'?bar:open};
  const code=stripTypeScriptTypes(readFileSync('src/scripts/tracking-privacy.ts','utf8')).replace(/^import .*;\n/,'');
- runInNewContext(code,{window,document,PRIVACY_KEY,PRIVACY_VERSION,localStorage:{setItem(k:string,v:string){if(storageError)throw Error('blocked');stored.push([k,JSON.parse(v)]);}},location:{reload(){reloads++;}},Date});
+ runInNewContext(code,{window,document,Event,PRIVACY_KEY,PRIVACY_VERSION,localStorage:{setItem(k:string,v:string){if(storageError)throw Error('blocked');stored.push([k,JSON.parse(v)]);}},location:{reload(){reloads++;}},Date});
  return{window,bar,fields,open,status,accept,close,listeners,stored,reloads:()=>reloads};
 }
 test('first visit shows the bar, reject persists all-off, and settings reopen after a saved decision',()=>{
  const first=controls();assert.equal(first.bar.hidden,false);assert.equal(first.open.hidden,false);assert.equal(first.close.hidden,true);
- first.listeners.reject();assert.equal(first.reloads(),1);assert.deepEqual(first.stored[0][1],{...none,version:1,savedAt:first.stored[0][1].savedAt});
+ first.listeners.reject();assert.equal(first.reloads(),0);assert.equal(first.bar.hidden,true);assert.equal(first.window.zincConsentSaved,true);assert.deepEqual(first.stored[0][1],{...none,version:1,savedAt:first.stored[0][1].savedAt});
  const returning=controls({savedChoice:true});assert.equal(returning.bar.hidden,true);returning.listeners.open();assert.equal(returning.bar.hidden,false);
  returning.fields[0].checked=true;returning.fields[1].checked=false;returning.fields[2].checked=false;returning.listeners.save();
  assert.equal(returning.stored[0][1].analytics,true);assert.equal(returning.stored[0][1].recordings,false);assert.equal(returning.stored[0][1].advertising,false);
+});
+test('an initial grant keeps the current page and starts only the selected services once',()=>{
+ for(let mask=0;mask<8;mask++){
+  const c=controls(),loaded:string[]=[];
+  const context={window:c.window,location:{hostname:'www.zincdigital.co',href:'https://www.zincdigital.co/'},document:{referrer:'',documentElement:{dataset:{}},createElement:()=>({}),head:{appendChild:(s:{src:string})=>loaded.push(s.src)}},URL,Date};
+  delete c.window.gtag;delete c.window.clarity;
+  runInNewContext(googleTagScript()+clarityScript(),context);
+  assert.equal(loaded.length,0);
+  c.fields.forEach((input,i)=>input.checked=!!(mask&(1<<i)));
+  c.listeners.save();
+  assert.equal(c.reloads(),0);
+  assert.equal(c.bar.hidden,true);
+  assert.equal(loaded.filter(x=>x.includes('googletagmanager')).length,Number(!!(mask&5)));
+  assert.equal(loaded.filter(x=>x.includes('clarity')).length,Number(!!(mask&2)));
+  c.listeners.open();c.listeners.close();assert.equal(c.bar.hidden,true);
+ }
 });
 test('GPC disables grants; storage and provider failures cannot falsely save consent or prevent withdrawal',()=>{
  const signal=controls({signal:true});assert.equal(signal.accept.disabled,true);assert.ok(signal.fields.every(f=>f.disabled));signal.listeners.accept();assert.equal(signal.stored[0][1].analytics,false);

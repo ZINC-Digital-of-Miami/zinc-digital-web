@@ -9,7 +9,7 @@ status: published
 publish_not_before: 2026-10-30
 target_run: "2026-10-30 09:00 America/Chicago"
 timezone: America/Chicago
-source_checked: 2026-10-30
+source_checked: 2026-12-12
 published_at: "2026-10-30T14:04:34Z"
 live_url: https://www.zincdigital.co/blog/build-a-content-hub-people-can-use/
 release_pr: 41
@@ -27,201 +27,110 @@ keywords:
   - business blog
 ---
 
-A content hub is a way of organising the blog section of a website. It groups related articles into categories and connects them with relevant links. The category page introduces the subject and helps readers find the articles they need.
+You’ve booked a cleaner for the first time. They’re coming on Thursday. It’s Wednesday evening and you’re standing in the kitchen, cleaning.
 
-For a business website, those categories should relate to the products or services you offer. Within each category, plan articles around the questions customers ask. Check what you have already published, identify the gaps and give each new article a real purpose.
+There’s a perfectly reasonable question in here somewhere. What, exactly, are you meant to do before they arrive?
 
-This guide explains how to organise those categories, decide which articles belong in each one and link them to related advice and relevant service or product pages. The downloadable workbook is a separate planning tool, with a worked example and checklist.
+The cleaning company may well have written a splendid answer. Unfortunately, it’s tucked away amongst three years’ worth of articles under ‘News’, between a charity walk and a photograph of the new van.
 
-**Take the tools with you:** [Download the six-page blog planning workbook (PDF)](/downloads/content-hub-workbook.pdf) for a worked example, fillable planning sheets and the complete checklist. [Download the illustrated page-and-link reference (PDF)](/downloads/content-hub-architecture.pdf) to share with your writer or website team. No email required.
+Let’s see if we can make it a little easier to find.
 
-## 1. Start with the service or collection, then its blog category
+## Give the articles a home
 
-In the model used here, a **pillar is a service-aligned overview and collection of articles**, published at its main blog category URL. It groups articles about that subject. For a cleaning business, “Regular home cleaning” can be a pillar aligned with that service. For a shop, a product collection such as “Garden lighting” can be the main subject of the category.
+Take a service your business offers, or a collection you sell in your shop. Write its name at the top of a sheet of paper. For our imaginary cleaning firm, it’s **Regular home cleaning**.
 
-The **category landing page** is the hub: it introduces the topic and helps readers find the relevant articles. It should explain what belongs there and organise the articles around useful questions. An article can be a substantial guide, comparison or how-to inside that category; the article itself is not the category.
+Underneath, jot down the questions that come up when someone rings. What’s included? Will it cost more if there’s a dog? How often should I book? Do I have to be in? Ask the people who take those calls and the people who turn up on the doorstep. They’ll often give you slightly different lists.
 
-A **topic cluster** is a related set of articles within the pillar. It lets you plan narrower questions without creating a new top-level category for every keyword. The separate service or collection page explains what you sell and helps someone enquire or buy.
+The **blog category** brings those answers together. Give it a short introduction and help people choose an article according to what they’re trying to do. Your **service page** explains what you offer, where you work and how to ask for a quote. The two pages have every reason to introduce readers to one another.
 
-ZINC uses eleven service-aligned pillars, including separate Meta and TikTok collections. Every article has one primary service. Its pillar, direct service link and proposal form agree with that choice; useful cross-links do not reassign it.
+We call that central category a *pillar*. You’ll come across other meanings. [HubSpot uses the term for a substantial page on a topic](https://knowledge.hubspot.com/content-strategy/pillar-pages-topics-and-subtopics) with related articles around it. Here at ZINC we organise our blog around our eleven services. Each article has one main category, and a longer guide can sit quite happily within it.
 
-This is a chosen organisation, not a universal definition. [HubSpot describes a pillar page as a comprehensive resource](https://knowledge.hubspot.com/content-strategy/pillar-pages-topics-and-subtopics) connected to supporting articles. A substantial guide can fulfil that role. Here we use the service-aligned category overview for the central resource. It needs useful explanation as well as an article list.
+![The regular home cleaning category leads to a choosing guide and four practical articles. A separate service page takes quote requests.](/media/content-hub/pillar-map.svg)
 
-This is not a special Google ranking feature. Google's [SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) supports logical organisation and useful information. Neither a category name nor a fixed number of posts guarantees authority.
+[Download the six-page planning workbook](/downloads/content-hub-workbook.pdf) if you’d like to work through your own example as we go. Save a copy, open it in a PDF reader that supports forms, or print it and use a pencil. The [two-page illustrated guide](/downloads/content-hub-architecture.pdf) is handy if a colleague is looking after the website.
 
-![A regular-home-cleaning pillar category aligned with that primary service contains a choosing guide and four related articles. A separate service page explains the offer and how to request a quote.](/media/content-hub/pillar-map.svg)
+## Decide what belongs together
 
-*In this example, the category overview groups the articles and connects them with the service. A broad guide is supporting content within this chosen structure.*
+We’d like a household considering a regular clean to understand the service and feel comfortable asking for a quote. End-of-tenancy cleaning, office contracts and holiday-let changeovers can wait. They’re perfectly good subjects for a business that offers them, but they’re unlikely to help our reader get ready for Thursday.
 
-## 2. Set the business goal and the boundaries
+Use the planning sheet to write down your reader, what they need to decide, the service that fits and anything you’re leaving out. Look at your existing articles and the searches that brought people to them. Search Console can show you questions your website appeared for. Your receptionist may have quite a few more.
 
-Choose the service or product you want to explain, who the articles are for and what those readers need to decide. A topic can attract attention while being a poor fit for what you sell.
+Now try to give each question an address.
 
-Our **illustrative example** is an imaginary residential cleaning business. These are planning examples, not a client project or measured results.
+| What the reader wants to know | Where I’d send them | What I’d expect to find |
+| --- | --- | --- |
+| How do I choose a cleaner? | A guide to choosing regular home cleaning | An overview of visits, costs and what to ask |
+| Will anyone clean the oven? | What’s included in a regular clean? | A checked list of tasks, extras and exclusions |
+| How often should I book? | Weekly or fortnightly? | Examples of how different households might choose |
+| What will it cost? | How a cleaning quote is worked out | The details that affect the price and where to request a quote |
+| What do I do before Thursday? | Getting ready for your first clean | Access arrangements, pets, belongings and anything you’re asked to provide |
+| Can I book this firm? | The service page | The area covered, the service and a way to enquire |
 
-- **Business goal:** help suitable households request a regular-cleaning quote.
-- **Reader:** a homeowner considering professional cleaning for the first time.
-- **Pillar category:** Regular home cleaning, aligned with the service of the same name.
-- **Subjects to include:** inclusions, frequency, quote factors and first-visit preparation.
-- **Subjects to leave out:** office cleaning, holiday-rental changeovers and detailed end-of-tenancy advice. Those serve different situations and may need their own collections if the business offers them.
-- **Where to enquire:** the regular-cleaning service page and quote form.
+That’s one guide and four articles in our category. Yours may have two or twenty. The number depends on how many genuinely different answers you have.
 
-“Everything about cleaning” gives you no useful limit. “Why weekly cleaning is good” is an article subject within it. The category should cover related questions while leaving room for other subjects elsewhere on the website.
+## Read what’s already there
 
-Gather actual customer enquiries, existing pages and input from the people delivering the service. Reliable Search Console data can add questions and landing pages to investigate. It describes searches where your site appeared, rather than every question your market might ask.
+Open the articles labelled ‘What’s included in a weekly clean?’ and ‘What does regular cleaning cover?’ If you swapped the headings, would anybody notice?
 
-## 3. Decide which questions each article should answer
+Before commissioning a third, put the two addresses in the workbook. Record which facts are still correct, which paragraphs are worth saving, where links come from and who can confirm the details.
 
-**Search intent** means what someone is trying to accomplish: learn, compare, prepare or buy, for example. Similar wording can hide different tasks. Different wording can describe the same task.
+- **Keep** an accurate article that’s doing its job. You may only need to make it easier to find.
+- **Update** a useful answer when a detail has changed or an important exception is missing.
+- **Combine** two articles if they really do answer the same question. Choose the address to keep and bring across the useful bits from both.
+- **Write** a new piece when you have a question with nowhere suitable to send the reader.
 
-Review customer questions and current search results for representative phrases. Note the date, location and kinds of pages you see. Use results to test assumptions, rather than copying competitors' headings.
+If you combine pages, ask your website team to redirect the old address to the finished article, update the links and try the old address afterwards. [Google’s guidance on choosing a preferred URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) deals with duplicate or very similar pages. You still need to decide what’s worth keeping.
 
-For each question, choose an existing article or decide whether a new one is needed. Record the facts to check and what the reader should be able to do next.
+A page with very few visitors might be answering a question for people who’ve already booked. I’d be rather sorry to lose our Wednesday evening article simply because it seldom produced a new enquiry.
 
-| What the reader needs | Where to answer it | What to explain and link to |
-|---|---|---|
-| Understand how to choose a provider | Guide within the category: choosing regular home cleaning | Explain scope, options, quotes and preparation; signpost detailed answers. |
-| Check tasks and exclusions | What's included in a regular clean? | Give the verified task list and exclusions; return to the guide or view the service. |
-| Decide visit frequency | Weekly or fortnightly cleaning? | Compare household needs and trade-offs; link to inclusions where useful. |
-| Understand a quote | What affects the price of home cleaning? | Explain genuine quote factors and required details; link to the quote request. |
-| Prepare for a booked visit | How to prepare for your first clean | Give practical access and preparation instructions. |
-| Choose this business and enquire | Regular home-cleaning service | State the actual offer, service area, proof, process and contact route. |
+## Give the writer the awkward little details
 
-These are suggested titles, not measured search demand. Four supporting pages fit this example; there is no minimum cluster size.
+Imagine the brief says ‘Explain how to prepare for a clean’. A writer could make a fair start on that. What they can’t know is whether this particular firm brings a vacuum cleaner, collects a key or minds a friendly Labrador helping with the dusting.
 
-**Do not create one page per keyword variation.** “What's included in a weekly clean?” and “What does regular cleaning cover?” may need the same answer. A price explainer and a booking page can share language while serving different purposes.
+Ask the team for the actual arrangements. Then give the writer the customer’s question, the facts you’ve checked, the person who can answer anything outstanding and the next page the reader might need. There’s a [brief you can follow here](/blog/content-briefs-search-intent-internal-links/).
 
-## 4. Review existing articles and remove unnecessary repetition
+Put the answer near the beginning. If the cleaner brings the equipment, say so. If a customer needs to supply something, tell them what. Once you’ve written the piece, [Google’s helpful content questions](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) are useful for spotting advice that still leaves a reader hunting for the answer.
 
-Record each relevant page's address, purpose, accuracy, useful material, known incoming links, owner and proposed action. Choose:
+## Join the pages where the questions arise
 
-- **Keep:** it answers its assigned question accurately. Add missing links or navigation.
-- **Update:** it answers the right question but needs better sources, more detail or a clearer next step.
-- **Combine:** pages substantially answer the same question without a separate purpose. Preserve useful material and plan what happens to the retired address.
-- **Create:** a necessary question has no suitable existing answer.
+A visitor reading about weekly and fortnightly visits will probably want to compare what gets done. Put a link to **what’s included in a regular clean** beside that explanation. On the price page, offer a link to the quote form just after you’ve explained which details the firm will need.
 
-Two pages mentioning the same phrase is not proof of a problem. Look for competing purposes, unnecessary duplication or customers reaching the wrong answer. A month with few visits is not enough reason to delete an article.
+![The category links to the articles. Each article links back to its category and service, with a route between related questions.](/media/content-hub/link-plan.svg)
 
-For a combination, choose the destination, preserve useful content, arrange a relevant redirect for the retired address and update internal links. Have your website team verify it. A canonical tag does not give two overlapping articles distinct purposes; Google's [canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) concerns duplicate or very similar URLs.
+The category should reach all its articles. Give each article a route back to the category and to the service. On the service page, offer a little reading for anyone who still has questions. Make sure someone starting at the main menu can find the category in the first place.
 
-The workbook has space for the old address, action and replacement. Do not approve a “merge” with no destination recorded.
+On your linking sheet, write down the page you’re starting from, the words you’ll make clickable and the page you expect to reach. Then open the website and follow each link. It’s astonishing how well links behave in a spreadsheet.
 
-## 5. Build the category hub and useful articles inside it
+Your website team can use [Google’s link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) and [SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) to check the practical details. You can usually organise the articles without changing all their addresses.
 
-The category hub should introduce the main topic, explain its relationship to your service or collection, and make its articles easy to find. A bare chronological list gives the customer little help choosing where to start.
+## Have a look round our own blog
 
-Organise the posts by task: understanding the service, comparing options, planning the budget and getting ready. Give each link a useful description. If a comprehensive introductory guide would help, publish it within the category and link to it from the category page.
+You’re reading an article in our [SEO category](/blog/category/seo/). The [SEO service page](/services/seo/) explains what we do for clients. Our [guide to the four parts of SEO](/blog/four-pillars-of-seo-operators-view/) explains the work itself. You can come in through any one of those pages and find the others.
 
-For the cleaning example, the category hub offers routes to the choosing guide, inclusions, frequency, quote factors and first-visit preparation. The choosing guide gives a substantial answer to its own broad question, summarises the relevant decisions and links to detailed posts. It should still be useful without opening every link.
+If you’re sitting with a list of possible titles, try [turning an expert’s examples into separate articles](/blog/turn-subject-expertise-into-an-article-cluster/). If you already have most of the answers, [review the older pieces](/blog/content-refresh-review/), [check the service page](/blog/service-page-content-checklist/) and [follow the links](/blog/internal-link-audit/).
 
-Answer the main question near the start. Use clear headings, relevant examples and reliable sources. Explain what the reader can do next. There is no word-count quota. Include what completes the answer.
+Sometimes a useful answer lives in a neighbouring category. Our [AI search articles](/blog/category/ai-search-optimization/) include a guide to [making your content easier to understand](/blog/ai-search-content-strategy/) and another on [what to put in the editorial diary](/blog/what-ai-discovery-changes-editorial-plan/). Both might help you plan your blog. Neither needs a second copy under SEO.
 
-Write supporting pages from focused briefs: the question, what the category overview or another guide already covers, facts to check and the useful next page. Our [content brief guide](/blog/content-briefs-search-intent-internal-links/) shows what to include before writing.
+## Try it on somebody who hasn’t seen the plan
 
-The inclusions page needs the real exclusions; the price page needs the genuine quote factors. Neither needs an invented national average. Google's [helpful-content questions](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) offer a useful editorial check for originality, completeness and trust.
+Hand them a phone, open the homepage and tell them they’ve booked their first clean for Thursday. Ask them to find out what they need to do before the cleaner arrives. Sit on your hands if you must. The moment you start pointing, you’re testing your directions.
 
-## 6. Specify the links and navigation
+Where did they look first? Which words did they expect to see? Could they answer the question when they found the article? Now ask them to find out whether the company works in their area and how to get a quote.
 
-A list of URLs in a spreadsheet does not create the connections on your website. Name where each link belongs and why a reader would use it.
+Use the workbook’s 24 checks to record what happened. Mark **Pass**, **Fix** or **Not applicable** and add a reason or an example. Leave anything you haven’t tried open. In particular, check these five things together.
 
-![The category hub links to its articles, which offer a route back to the category. Related articles link to one another where useful, and readers can visit the separate service page to enquire.](/media/content-hub/link-plan.svg)
+1. **The plan.** Every page has a purpose, an address and a sensible next step. You’ve checked for overlaps and agreed what belongs elsewhere.
+2. **The answers.** Somebody who knows the work has checked the service details, prices, exclusions and examples. Titles, summaries and bylines match what’s on the page.
+3. **The routes.** The menu, category, articles and service connect. Your website team has checked old links, preferred addresses, indexing settings, the sitemap and any structured information supplied to search engines.
+4. **The practical bits.** Try the links and forms on a phone and with a keyboard. Read the tables, check the image descriptions and open the downloads. With permission, send a test enquiry and have the recipient confirm it arrived.
+5. **The follow-up.** Put a name and a date beside each repair. Record the figures you’re starting with and agree when you’ll look at them again.
 
-*The category helps readers find articles. The comparison helps them choose, and the quote link lets them enquire. Every page does not need to link to every other page.*
+There are [scalable copies of the category map](/media/content-hub/pillar-map.svg) and [the linking plan](/media/content-hub/link-plan.svg) if you’d like to use them in your working document.
 
-For the example:
+## What would you like to be different afterwards?
 
-- The category hub links to every article in the category, including the frequency comparison.
-- Every article links directly to its assigned category overview and service. The comparison also links to inclusions where readers need to check what they are comparing.
-- The price article links to the quote request after explaining the information required.
-- The service page links back to its pillar and selected explanatory articles for customers who are not ready to enquire.
-- Relevant navigation or existing content links to the category hub so the articles can be found.
+For the choosing guide, you might look at which searches bring people in and how many suitable quote requests follow. Compare similar periods and keep a note of promotions, seasonal changes and the size of the sample. [Google’s advice on AI search](https://developers.google.com/search/docs/appearance/ai-features) is worth reading before anyone promises a particular arrangement will earn you a citation.
 
-Use link wording such as **what's included in a regular clean**. Google's [link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) explains crawlable links and meaningful wording. Ask your website team to verify that links work on a phone and reach the intended addresses.
+For our first-visit article, I’d ask the person who answers the phone whether new customers are still ringing on Wednesday to ask what to do. Keep a record of the questions alongside the number of first visits. If everyone’s still asking about the vacuum cleaner, we know exactly which paragraph to revisit.
 
-You do not need to move every URL into a new folder. Keep useful addresses unless there is a sound reason to change them. Breadcrumbs or a visible category label can explain which category a post belongs to, but do not replace useful contextual links. Avoid rigid silos that hide relevant answers elsewhere on the site.
-
-## 7. See how this article fits ZINC's SEO pillar
-
-This article belongs to the [SEO blog category](/blog/category/seo/), aligned with our [SEO service](/services/seo/). That category groups the articles about SEO, including content planning, technical search work and measurement. It is the pillar; this how-to is one article within it.
-
-Within that SEO category, these articles address content planning:
-
-- [Write a content brief](/blog/content-briefs-search-intent-internal-links/) to assign the question, evidence and links.
-- [Turn an expert’s examples into article assignments](/blog/turn-subject-expertise-into-an-article-cluster/) when several titles seem to answer the same question.
-- [Audit internal links](/blog/internal-link-audit/) to check whether the planned routes exist.
-- [Check a service page](/blog/service-page-content-checklist/) to explain the offer clearly.
-- [Review existing content](/blog/content-refresh-review/) to decide what needs keeping, updating or combining.
-
-Useful cross-pillar reading belongs to the separate [AI search collection](/blog/category/ai-search-optimization/):
-
-- [Plan content for AI discovery](/blog/ai-search-content-strategy/) to review answer quality and evidence.
-- [Decide what AI discovery changes in your editorial plan](/blog/what-ai-discovery-changes-editorial-plan/) before writing another article.
-
-The [SEO framework](/blog/four-pillars-of-seo-operators-view/) explains technical SEO, content, authority and experience as disciplines. Its “four pillars” title describes those disciplines; it does not define four blog categories. Keep the category structure tied to the business's services and collections.
-
-## 8. Complete the launch checklist
-
-Use **Pass / Fix / Not applicable**, record evidence and name the person responsible for fixing each unresolved issue. The workbook contains the same checks, with status boxes and a review record. “Looks fine” is not particularly useful to the next person.
-
-**Purpose and planning**
-
-- Reader, business goal, one primary service, matching pillar URL and excluded subjects are recorded.
-- Every article, category and service page has a clear purpose, an address and a useful next step.
-- Similar questions have been reviewed together; unnecessary duplicates are resolved.
-- Existing articles have been checked before new ones are planned.
-
-**Content and evidence**
-
-- The category hub introduces the topic and lists the relevant articles; each guide answers its own question in substance.
-- Articles within the category add distinct answers rather than repeating one another.
-- Service details, prices, exclusions and procedures match the current offer.
-- Claims have suitable sources or a factual reviewer; examples are labelled.
-- Each page has a useful title, headings, descriptive search summary and accurate author or reviewer identity.
-
-**Links and technical delivery**
-
-- Each article links to its pillar and primary service; both link back to relevant articles.
-- Contextual links connect related answers where helpful, without compulsory links to everything.
-- Relevant navigation or content reaches the category hub; no required page is isolated.
-- Links reach correct live destinations; redirects and replacement links are verified.
-- The website team has checked successful responses, indexing access and preferred addresses; intended public pages have no accidental draft blocking.
-- The sitemap includes the intended public pages; structured data, if used, matches visible content. Neither guarantees indexing or ranking.
-
-**Customer use and downloads**
-
-- Someone who did not write the guide can find the answer and complete the intended task.
-- Mobile headings, diagrams, tables and links are usable; keyboard users can reach actions.
-- Images have useful alternatives; important information is also explained in the text.
-- Downloads open, contain the promised pages and have descriptive names; workbook fields can be used or printed.
-- The form, checkout or booking route works, including confirmation and delivery to the right person.
-
-**Responsibilities and results**
-
-- Named people check the facts, publish the pages and keep them current.
-- The team has recorded the collection's pages and measures it can reliably use.
-- Existing performance is recorded with dates and known limitations.
-- A review date and triggers are assigned: changed services, questions, links or instructions.
-
-Fix failures that prevent an accurate answer or a completed task before publishing the changes. Mark not applicable only with a reason. An unanswered check is not a pass.
-
-## 9. Review the results and improve the articles
-
-Review the pillar category and its articles as a group as well as individually. Search Console can help compare relevant queries and pages. Website analytics may show movement between pages and completed enquiries where those events work correctly.
-
-Choose measures suited to the purpose: visibility for relevant questions, visits to useful answers, quote requests and questions still reaching your team. A preparation guide can help an already-booked customer even if it rarely starts an enquiry.
-
-Record the starting results, comparable review dates, changes and the person responsible for following up. Allow for low volumes, seasonality and other campaigns. Enquiry growth alone does not prove the hub caused it. A workbook download shows interest, but does not tell you whether someone completed it or improved their blog.
-
-If the articles attract the wrong readers, reconsider the subjects and advice. If readers cannot find the next answer, improve the links. When the offer changes, update the affected pages together. Use our [content refresh process](/blog/content-refresh-review/) for the maintenance work.
-
-Google's [AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) does not prescribe a special category format or promise inclusion. Treat citations as something to observe, not something a diagram can guarantee.
-
-## Download the planning pack
-
-- [Six-page blog planning workbook — fillable PDF](/downloads/content-hub-workbook.pdf): worked example, planning brief, questions and pages, review and linking plan, complete checklist and results record.
-- [Two-page guide to categories, articles and links — PDF](/downloads/content-hub-architecture.pdf): both illustrations with explanations.
-- [Category and article map — SVG](/media/content-hub/pillar-map.svg) and [linking illustration — SVG](/media/content-hub/link-plan.svg): scalable copies for working documents.
-
-Print the workbook or fill its fields in a PDF reader that supports forms. Keep a copy with your article brief so the writer and website team work from the same plan.
-
-Start with a subject that matters to your customers and relates to what you offer. Give each article a real purpose, then check that readers can find the answer and take the next step. Our [SEO service](/services/seo/) covers the connected content and technical work when you need help.
+And if our reader can put the vacuum cleaner away and sit down with a cup of tea, that particular article has done a very good evening’s work.

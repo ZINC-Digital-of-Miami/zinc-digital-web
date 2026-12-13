@@ -12,6 +12,8 @@ export type SourceArticle = {
 // Public first-party documentation, standards and original research. A provider's
 // ads, account screens and sharing endpoints are not reference material.
 const primary: Record<string, { path: RegExp; name: string }> = {
+  'www.gov.uk': {path: /^\/service-manual\/(?:agile-delivery\/writing-user-stories|user-research\/using-moderated-usability-testing)\/?$/, name:'GOV.UK Service Manual'},
+  'knowledge.hubspot.com': {path: /^\/content-strategy\/pillar-pages-topics-and-subtopics\/?$/, name:'HubSpot Knowledge Base'},
   'blogs.bing.com': {path: /^\/webmaster\//, name:'Bing Webmaster Blog'},
   'about.ads.microsoft.com': {path: /^\/en\/blog\/post\//, name:'Microsoft Advertising'},
   'docs.perplexity.ai': {path: /^\/docs\/resources\//, name:'Perplexity documentation'},

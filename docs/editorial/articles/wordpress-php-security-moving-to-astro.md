@@ -6,7 +6,7 @@ layer: Build
 status: published
 target_date: 2026-10-27
 timezone: America/Chicago
-source_checked: 2026-10-27
+source_checked: 2026-12-12
 primary_service: web-design
 manuscript_synced: 2026-11-05
 description: "What WordPress owners should check after PHP's October security updates, when staying makes sense, and how to plan a move to Astro."
@@ -18,101 +18,67 @@ featured_image: src/assets/articles/article-wordpress-astro.png
 
 # WordPress security—and why we moved ZINC to Astro
 
-You should not have to become your website’s IT department.
+I’d like two names from anyone responsible for a WordPress site. Who keeps the software underneath it current? Who checks that a customer can still send an inquiry after the update?
 
-But if nobody can tell you who handles its security updates, you already have a problem. A good-looking homepage does not answer that question.
+If you get the same name twice, that’s fine. If you get a list of plugins, ask again.
 
-WordPress runs on PHP. On October 21, 2026, the PHP team released fixes for two critical security flaws that could let an attacker run code on an affected server. In plain English: this is something your hosting company needs to check, even if your website appears to work perfectly.
+We moved ZINC’s public website from WordPress to Astro. I’ll explain why, but a security problem on the site you run today needs attention long before a replacement goes live.
 
-The [official PHP notice](https://www.php.net/archive/2026.php) has the technical details. You do not need to memorize them. You need someone accountable for fixing the right thing.
+## Get a specific answer from your host
 
-![A platform change moves responsibility. 01 / Address the immediate issue: Confirm current PHP fixes: Test forms, logins and checkout: Save who checked and when. 02 / Choose the editing arrangement: Keep WordPress: maintain PHP too: Replace it: test the new editor: Inventory every required function. 03 / Verify the replacement: Check old links and public pages: Confirm the receiving form record: Name support and recovery owners](/media/blog-review/platform-responsibility.svg)
+WordPress runs on PHP, software your hosting company may manage separately. On October 21, 2026, the PHP team announced fixes for two critical vulnerabilities that could allow unauthorized code to run on affected servers. There was follow-up guidance on October 23 and a separate update to Windows builds on October 26. The [PHP project’s notices](https://www.php.net/archive/2026.php) give your host the details.
 
-## Deal with the security issue first
+For a business owner, this is the question worth sending.
 
-Send your host or agency this:
+> Which PHP installation serves our live site? Please confirm that it receives security updates, that the October advisories and subsequent fixes have been checked against our configuration, and that any required updates have been applied. Who checked it, when, and what did you test afterward?
 
-> Please confirm that the PHP software running our website has the current security fixes, including the October 21 advisories and any follow-up updates that apply to our hosting. Please also confirm that our forms, logins and checkout still work after the update.
+Ask about the software actually running the site. Hosting providers sometimes supply fixes through their own supported packages. A version number copied from an old article won’t tell you what’s installed or covered today. The [PHP support calendar](https://www.php.net/supported-versions.php) explains how long the project maintains each branch.
 
-Ask who completed the check and when. Save the answer.
+Have the person responsible check WordPress, its themes and its plugins separately. Ask them to verify logins and the functions that bring in business, including forms, bookings or checkout. If there’s reason to suspect a compromise, have your host and incident response team investigate promptly. A replacement site can’t tell you what happened to the old one.
 
-Updating WordPress and updating the PHP software underneath it are separate jobs. “We updated your plugins” does not answer both. PHP published additional guidance on October 23 and updated Windows packages on October 26, so the person responsible should check the current notices rather than stop at an old version number.
+![Check the current installation first, identify what will remain after a move and test the replacement with the people who use it.](/media/blog-review/platform-responsibility.svg)
 
-If your site may already have been compromised, get your host involved immediately. Rebuilding it does not replace investigating what happened.
+## Why we chose Astro for ZINC
 
-Then, once the immediate issue is handled, have the bigger conversation.
+Most people visiting this website should see the same case study, service page or article. We can prepare those pages when we publish them. There’s very little reason for our visitors to wait for a publishing system to put an article together each time they ask for it.
 
-## Is the website earning its upkeep?
+Astro lets us generate those public pages ahead of time. We also wanted direct control of the design and the way our project examples work on a phone. We chose to replace the WordPress installation, along with its themes and plugins.
 
-WordPress can be the right choice. It has a familiar editor, a huge ecosystem and plenty of businesses running it successfully.
+**Astro itself doesn’t use PHP.** Our current site also has its own editing system, so we don’t need a separate WordPress installation behind it. The inquiry form, private administration, hosting and software dependencies still need maintenance. We own that work.
 
-What I question is keeping a setup nobody would choose again simply because it is already there.
+There’s an important question hidden in a proposal to “move to Astro.” [You can keep WordPress for editing](https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/) and use Astro to publish the public pages. In that arrangement, the WordPress installation still uses PHP. Ask the agency to list what it intends to keep and who will support each part.
 
-If changing an ordinary service page starts a chain of plugin updates, compatibility checks and support tickets, ask what you are getting in return. The useful comparison is the total effort needed to keep the site working: hosting, support, editing, maintenance and the cost of things going wrong.
+## When I’d keep WordPress
 
-Your website does not need its own management committee.
+If I ran a membership business with an established renewal process, I’d want to see a working renewal before agreeing to replace the system that handles it. The same goes for a store with years of order history and custom shipping rules.
 
-A business with memberships, bookings and a complex WooCommerce store has a different decision from a company that needs service pages, useful articles, proof of its work and an inquiry form.
+| What works for you today | What I’d ask to see |
+| --- | --- |
+| Your team likes WordPress and key features depend on it | A maintenance plan and the cost of fixing the current problems |
+| Editors need WordPress but you want to change how public pages are delivered | A demonstration of publishing from WordPress to Astro and a support plan for both |
+| The site mainly publishes articles, services and project examples | A working replacement editor, form delivery and a plan for preserving useful links |
 
-Start with what customers and your team actually use. Then choose the technology.
+Compare the total cost of hosting, support, editing and recovery. Include staff time. If changing a phone number starts a three-day email exchange, that belongs in the cost of running the site.
 
-## Astro does not use PHP
+## Make the proposed replacement earn the job
 
-**Astro itself does not use PHP. Neither does our Astro website need WordPress running behind it.**
+[Download the website platform decision sheet](/downloads/website-platform-decision.csv) and open it in a spreadsheet. The example starts with an inquiry form. Duplicate the blank row for every function a customer or staff member relies on. Record what runs it today, what would replace it, which services it still depends on and who will test it.
 
-We moved ZINC’s public site from WordPress to Astro. Our public pages are prepared ahead of time and served to visitors, instead of WordPress assembling those pages when someone requests them.
+For the inquiry form, I’d ask for this demonstration on a private test site with an approved test recipient.
 
-For our site, that removes the WordPress themes, plugins and PHP installation from the public website’s operating requirements. It gives us direct control over the design and how the site works.
+1. Open an old service-page address on a phone. Check that it reaches the correct service.
+2. Send a clearly identified test inquiry. Check the confirmation the customer sees.
+3. Have the recipient open the message or saved inquiry and read back what came through. Check that a reply would go to the intended address.
+4. Ask who gets an alert if delivery fails and how the business would recover the inquiry.
 
-That is a real architectural difference. It is not a promise that nothing can ever break.
+A thank-you page proves you can display a thank-you page. It tells you very little about the inbox.
 
-Our inquiry form and private administration still need proper security and maintenance. So do the services and software they depend on. We chose a different setup; we did not discover a website that looks after itself.
+Give an editor the same chance to change a service, add an image, preview an article and correct a mistake. Write down what happened in the observed result column. Put a name and a date beside anything the team still needs to show you.
 
-There is one detail worth getting right: an agency can put an Astro website in front of WordPress and keep WordPress for editing. [Astro supports that arrangement](https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/). If you choose it, the WordPress part still uses PHP and still needs updating.
+## Keep the links customers already use
 
-Ask whether the proposal replaces WordPress or just changes the part visitors see.
+Before a move, inventory the pages, articles, media and inbound links worth preserving. Keep working addresses where you can. For each URL that has to change, map it to the closest useful replacement and test the redirect. Someone following a link to a particular service should land on that service.
 
-## Three sensible choices
+[Google’s site move guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) covers URL mapping and monitoring. Our [SEO guide](/blog/four-pillars-of-seo-operators-view/) explains how the technical work fits with what a customer finds when the page opens.
 
-| Your situation | The option worth considering |
-|---|---|
-| WordPress works well, your team likes the editor and maintenance is handled properly | Keep it. Fix the current security issue and maintain it. |
-| Your editors need WordPress, but the public site needs a different design or delivery setup | Consider Astro with WordPress retained for editing. Budget for maintaining both. |
-| You want to replace WordPress and its plugin dependencies on a content-led business site | Assess a complete move to Astro, including a suitable way for your team to edit content. |
-
-The editing part matters. You should be able to change a phone number, add a case study or publish an article without wondering whether you need to learn to code.
-
-An agency should show you that process before you agree to it.
-
-## What we should bring across
-
-A migration is more than rebuilding the homepage and moving the logo.
-
-Your articles, images, useful page addresses and search visibility have value. So do the less visible things that keep business moving: where inquiries go, how appointments are booked, whether a purchase is measured and who receives an error notification.
-
-For a move to Astro, I would expect the project to include:
-
-- **An inventory of what you have.** Pages, articles, images and the features customers actually use.
-- **A plan for every necessary function.** Explain how forms, search, bookings or other tools will work after the move.
-- **A working editing demonstration.** Let your team try the tasks they will do regularly.
-- **A plan for old links.** Keep useful addresses where possible. Send changed addresses to their proper replacements, rather than dumping everything onto the homepage.
-- **Checks on the finished site.** Open it on a phone. Send an inquiry. Follow an old link. Verify that the right person receives the message.
-- **Clear responsibility after launch.** Know who handles support, updates and recovery.
-
-Google’s [migration guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) explains why changed URLs and redirects need care. A new platform does not give you a fresh start on the search value you have already earned. Our [SEO framework](/blog/four-pillars-of-seo-operators-view/) covers the connected work behind that visibility.
-
-## Ask for a recommendation you can understand
-
-At ZINC, we can assess whether to improve the WordPress site you have or build an Astro replacement as part of our [website design and development work](/services/web-design/).
-
-The recommendation should explain what gets easier, what still needs maintenance, how your team edits the site and what the move costs to deliver and support. You should not need a technical translator to compare the options.
-
-Get the current security issue handled. Then make the platform decision around the business you run.
-
-That is the job the website is there to do.
-
-## Compare the upkeep before choosing a platform
-
-Use one row per business function: editing, forms, bookings or checkout. Record the current arrangement, the proposed replacement and who will test it. The specimen is fictional; security confirmation and migration acceptance stay pending until someone verifies them.
-
-[Download the website platform decision sheet](/downloads/website-platform-decision.csv). Open the CSV in your spreadsheet application, keep the specimen labelled, and add your own rows. Pending observations are work to complete, not failed or successful results.
+When you compare [website proposals](/services/web-design/), put the completed sheet beside the price. If the proposal leaves a required function without an owner or a working demonstration, you still have a question to settle before you sign.

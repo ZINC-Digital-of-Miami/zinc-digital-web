@@ -37,7 +37,15 @@ export function initBlog() {
 }
 
 export function initForm(form = document.querySelector<HTMLFormElement>('[data-inquiry-form]')) {
-  if (!form || form.dataset.initialized || (form.closest('dialog') && !form.closest('dialog')!.open)) return;
+  if (!form || form.closest('dialog:not([open])')) return;
+  // First consent can arrive after the form opens. Count only a current view,
+  // once per form. A drawer closed before consent can still be reopened.
+  const reportView = () => {
+    if (form.dataset.viewed || form.closest('dialog:not([open])') || (!window.gtag && !window.clarity)) return;
+    form.dataset.viewed = 'true';
+    trackRfp('rfp_form_view', {service_slug: form.dataset.serviceSlug}, window.gtag, window.clarity);
+  };
+  if (form.dataset.initialized) { reportView(); return; }
   form.dataset.initialized = 'true';
   const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-step]'));
   const bars = Array.from(form.querySelectorAll<HTMLElement>('[data-step-bar]'));
@@ -75,7 +83,8 @@ export function initForm(form = document.querySelector<HTMLFormElement>('[data-i
   if (preselected && !form.closest('dialog')) { form.dataset.serviceSlug=preselected; form.querySelectorAll<HTMLInputElement>('[data-service]').forEach(f=>{f.checked=f.value===preselected;}); }
   const source = form.querySelector<HTMLInputElement>('[name=source_path]');
   if(source?.value==='/contact/')try{const ref=new URL(document.referrer);if(ref.origin===location.origin&&/^\/blog\/[a-z0-9-]+\/$/.test(ref.pathname))source.value=ref.pathname;}catch{}
-  track('rfp_form_view');
+  reportView();
+  window.addEventListener('zinc:consent', reportView, {once:true});
   const show = (focus = false) => {
     if (!seenSteps.has(step)) { seenSteps.add(step); if (step === 1) track('rfp_scope_view'); if (step === 2) track('rfp_context_view'); }
     steps.forEach((el, i) => { el.hidden = i !== step; });

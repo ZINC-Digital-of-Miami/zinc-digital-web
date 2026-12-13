@@ -10,9 +10,37 @@ const NAV = 76;
 export function initShell() {
   initTheme();
   initMobileMenu();
+  initServiceMenus();
   initMotion();
   initScroll();
   initTeamShuffle();
+}
+
+function initServiceMenus() {
+  for (const toggle of q<HTMLButtonElement>('.service-toggle')) {
+    const list = document.getElementById(toggle.getAttribute('aria-controls')!)!;
+    const group = toggle.parentElement!;
+    const setOpen = (open:boolean) => {
+      list.hidden = !open;
+      toggle.setAttribute('aria-expanded',String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(Boolean(list.hidden)));
+    group.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !list.hidden) {
+        event.preventDefault();
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    const dismiss = (event: Event) => {
+      if (!list.hidden && !group.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown',dismiss);
+    document.addEventListener('focusin',dismiss);
+    group.closest('dialog')?.addEventListener('close',()=>setOpen(false));
+    matchMedia('(max-width: 900px)').addEventListener('change',()=>setOpen(false));
+    addEventListener('pagehide',()=>setOpen(false));
+  }
 }
 
 // The native modal makes the page behind it inert; wrap Tab inside the menu
@@ -43,6 +71,7 @@ function initMobileMenu() {
   toggle.addEventListener('click', () => {
     if (menu.open) return;
     menu.showModal();
+    menu.scrollTop = 0;
     document.documentElement.classList.add('menu-open');
     toggle.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(() => requestAnimationFrame(() => { if (menu.open && !closing) menu.dataset.visible = 'true'; }));

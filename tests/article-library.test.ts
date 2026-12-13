@@ -12,7 +12,7 @@ const serviceSlugs = new Set(['shopify','web-design','apps','seo','local-seo','a
 
 test('articles retain sources and reading paths; short guides retain their instructional format', () => {
   assert.equal(authoredArticles.filter(p=>p.format!=='feature'&&!articleGuides.some(g=>g.id===p.id)).length, 23);
-  assert.equal(authoredArticles.filter(p=>p.format==='feature').length, 5);
+  assert.equal(authoredArticles.filter(p=>p.format==='feature').length, 6);
   assert.equal(new Set(all.map(p=>p.slug)).size, all.length);
   assert.equal(new Set(all.map(p=>p.id)).size, all.length);
   for (const post of authoredArticles) {
@@ -43,4 +43,24 @@ test('all published articles retain sources without borrowing citations from met
 test('platform references are safe public learning pages rather than ad account destinations', () => {
   assert.equal(articleSources({markdown:'[Meta objectives](https://www.facebookblueprint.com/student/path/211544-ads-manager-objectives)'}).length, 1);
   assert.equal(articleSources({markdown:'[Account](https://www.facebookblueprint.com/student/account/settings)'}).length, 0);
+});
+
+test('the Apps guide has a complete exercise and two linked references',()=>{
+  const guide=authoredArticles.find(p=>p.slug==='scope-first-business-app-workflow')!;
+  assert.equal(guide.primaryService,'apps');
+  assert.equal(guide.authorName,'Kirk Musick, MS, MBA');
+  assert.deepEqual(articleSources(guide).map(s=>s.url),[
+    'https://www.gov.uk/service-manual/agile-delivery/writing-user-stories',
+    'https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing',
+  ]);
+  const {html}=renderArticleMarkdown(guide.markdown);
+  assert.match(html,/<table /);
+  const file='/downloads/service-visit-workflow.csv';
+  assert.ok(html.includes('href="'+file+'"'));
+  const rows=readFileSync(new URL('../public'+file, import.meta.url),'utf8').trim().split(/\r?\n/).map(row=>row.split(','));
+  assert.ok(rows.every(row=>row.length===9));
+  assert.equal(rows[0][7],'Observed result');
+  assert.ok(rows.slice(1).every(row=>row[7]===''));
+  assert.ok(rows.some(row=>row[5]==='Locked gate'));
+  assert.ok(rows.some(row=>row[0]==='Your test'));
 });

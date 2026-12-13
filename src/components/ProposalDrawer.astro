@@ -22,7 +22,7 @@ const copy: Record<string,string>={
 };
 const href='/contact/'+(slug?'?service='+slug:'');
 ---
-<aside class="proposal-bar" aria-label={'Request a '+label+' proposal'} data-proposal-bar data-service-slug={slug}>
+<aside class="proposal-bar" aria-label={'Request '+(/^[aeiou]|^SEO/i.test(label)?'an ':'a ')+label+' proposal'} data-proposal-bar data-service-slug={slug}>
   <div class="proposal-bar-copy"><span class="proposal-eyebrow">From insight to a brief</span><strong>{label}</strong><span class="proposal-description">{slug?copy[slug]:'Tell us what you want to achieve.'}</span></div>
   <a class="proposal-open" href={href} data-proposal-open data-service-slug={slug}>Request a proposal <span aria-hidden="true">↗</span></a>
 </aside>
@@ -55,4 +55,6 @@ const href='/contact/'+(slug?'?service='+slug:'');
  @media(max-width:900px){.proposal-description{display:none}.proposal-bar-copy{display:block}.proposal-bar .proposal-eyebrow{display:block;margin-bottom:5px}}
  @media(max-width:600px){.proposal-bar{width:calc(100% - 24px);bottom:max(12px,env(safe-area-inset-bottom));padding:14px;gap:14px}.proposal-bar strong{font-size:18px;display:block}.proposal-bar .proposal-eyebrow{display:none}.proposal-bar .proposal-open{font-size:12px;gap:10px;padding:10px;max-width:48%}.proposal-open span{font-size:20px}.proposal-drawer-head{padding:10px 20px}.proposal-drawer-body{padding:26px 22px max(32px,env(safe-area-inset-bottom))}.proposal-drawer :global(.p-fields){grid-template-columns:1fr}.proposal-drawer h2{font-size:38px}}
  @media(prefers-reduced-motion:reduce){.proposal-drawer[open]{animation:none}}
+ :global(body:has([data-consent-bar][data-preferences]:not([hidden]))) .proposal-bar{visibility:hidden}
+ @media(max-width:400px){.proposal-bar{gap:8px;padding:12px}.proposal-bar strong{font-size:16px}.proposal-bar .proposal-open{font-size:11px;gap:6px;min-width:108px}}
 </style>

@@ -11,11 +11,10 @@ if(bar&&open){
  const close=bar.querySelector<HTMLButtonElement>('[data-privacy-close]')!;
  const inputs=bar.querySelectorAll<HTMLInputElement>('[data-privacy-choice]');
  const denied:PrivacyChoices={analytics:false,recordings:false,advertising:false};
- const current=window.zincConsent||denied;
+ let current=window.zincConsent||denied;
  for(const input of inputs){input.checked=current[input.dataset.privacyChoice as keyof PrivacyChoices];input.disabled=window.zincPrivacySignal===true;}
  open.hidden=false;
- // Place the fixed bar directly under body, outside footer transforms/overflow.
- document.body.append(bar);
+ // The first choice occupies its own space. Reopened preferences sit beside the footer control.
  bar.hidden=window.zincConsentSaved===true||window.zincPrivacySignal===true;
  close.hidden=!window.zincConsentSaved&&!window.zincPrivacySignal;
  accept.disabled=window.zincPrivacySignal===true;
@@ -26,7 +25,10 @@ if(bar&&open){
   settings.setAttribute('aria-expanded',String(show));
   settings.textContent=show?'Hide settings':'Choose settings';
  };
- open.addEventListener('click',()=>{bar.hidden=false;expand();settings.focus();});
+ open.addEventListener('click',()=>{
+  for(const input of inputs)input.checked=current[input.dataset.privacyChoice as keyof PrivacyChoices];
+  open.after(bar);bar.dataset.preferences='';bar.hidden=false;close.hidden=false;expand();settings.focus();
+ });
  settings.addEventListener('click',()=>{expand(Boolean(options.hidden));if(!options.hidden)inputs[0]?.focus();});
  close.addEventListener('click',()=>{bar.hidden=true;open.focus();});
  const persist=(choices:PrivacyChoices)=>{
@@ -35,12 +37,27 @@ if(bar&&open){
   try{localStorage.setItem(PRIVACY_KEY,JSON.stringify({...next,version:PRIVACY_VERSION,savedAt:Date.now()}));saved=true;}
   catch{status.hidden=false;status.textContent='Your browser could not save this choice. Optional tracking is off. You can continue using the site.';}
   const effective=saved?next:denied;
-  // Tell already-loaded providers about withdrawal before reloading; then stop local events.
+  const active=Object.values(current).some(Boolean);
+  const changed=Object.keys(denied).some(key=>current[key as keyof PrivacyChoices]!==effective[key as keyof PrivacyChoices]);
+  if(saved){
+   bar.hidden=true;
+   close.hidden=false;
+   window.zincConsentSaved=true;
+   if('preferences' in bar.dataset)open.focus();
+  } else close.hidden=false;
+  window.zincConsent=effective;
+  current=effective;
+  // No script needs to be unloaded on the first decision. Preserve scroll, forms and the next tap.
+  if(!active){
+   if(saved&&Object.values(effective).some(Boolean))window.dispatchEvent(new Event('zinc:consent'));
+   return;
+  }
+  if(!changed)return;
+  // A change to an active provider still needs a fresh page to stop its existing listeners.
   try{window.gtag?.('consent','update',{analytics_storage:effective.analytics?'granted':'denied',ad_storage:effective.advertising?'granted':'denied',ad_user_data:effective.advertising?'granted':'denied',ad_personalization:effective.advertising?'granted':'denied'});}catch{/* A blocked provider cannot prevent withdrawal. */}
   try{window.clarity?.('consentv2',{analytics_Storage:effective.recordings?'granted':'denied',ad_Storage:effective.advertising?'granted':'denied'});}catch{/* Continue to the reload even if the provider fails. */}
-  window.zincConsent=effective;
   window.gtag=()=>{};window.clarity=()=>{};
-  if(saved||Object.values(current).some(Boolean))location.reload();
+  location.reload();
  };
  reject.addEventListener('click',()=>persist(denied));
  accept.addEventListener('click',()=>persist({analytics:true,recordings:true,advertising:true}));

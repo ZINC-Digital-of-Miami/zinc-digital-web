@@ -9,7 +9,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 <section class="p-band thin" id="the-situation">
   <div class="wrap">
     <div class="p-split">
-      <div class="rv"><span class="kick">{sit} / The situation</span><h2 class="disp p-sec">What they arrived with.</h2></div>
+      <div class="rv"><span class="kick">{sit} / The situation</span><h2 class="disp p-sec">Where does the product work?</h2></div>
       <div class="rv"><p class="bc-lead">{situation}</p></div>
     </div>
     <ol class="bc-needs rv-stag">{challenge.map((c, i) => <li class="rv"><span class="bc-n">{pad(i)}</span><h3 class="disp">{needTags[i]}</h3><p>{c}</p></li>)}</ol>
@@ -17,7 +17,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 </section>
 <section class="p-band thin" id="the-approach">
   <div class="wrap p-split">
-    <div class="rv bc-sticky"><span class="kick">{app} / The approach</span><h2 class="disp p-sec">What ZINC did.</h2></div>
+    <div class="rv bc-sticky"><span class="kick">{app} / The approach</span><h2 class="disp p-sec">From application to quote.</h2></div>
     <CaseSteps items={approach.map((body,i)=>({title:routeTags[i],body}))} />
   </div>
 </section>

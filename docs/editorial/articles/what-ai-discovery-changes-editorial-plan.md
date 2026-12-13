@@ -10,12 +10,12 @@ status: live
 target_run: "2026-11-04 09:00 America/Chicago"
 publish_not_before: "2026-11-04T09:00:00-06:00"
 timezone: America/Chicago
-source_checked: 2026-11-04
+source_checked: 2026-12-12
 published_at: "2026-11-04T15:06:39Z"
-modified_at: "2026-11-04T15:06:39Z"
+modified_at: "2026-12-12T14:10:00Z"
 description: "AI discovery changes what an editorial calendar must account for. Plan evidence, maintenance and measurement without confusing visibility with business results."
-excerpt: "A calendar full of titles leaves several important jobs unassigned. Here is what current AI-search controls and reporting change about commissioning and reviewing content."
-tldr: "Give each editorial assignment an evidence owner, make room to refresh useful pages, and decide how you will judge the result. Current AI-search reports help you observe visibility; they do not turn an impression or citation into a customer. Commission new work when it fills a real gap, rather than adding another article to an already crowded subject."
+excerpt: "Is an AI search citation enough reason to write another piece? Follow a fictional kitchen showroom as it decides which page to check first."
+tldr: "Take one customer question to your next editorial meeting. Find the existing answer and the person who can check it. You may have a perfectly good article in need of one small correction."
 featured_image: src/assets/articles/ai-editorial-planning-studio.png
 featured_image_alt: "An open black editorial folio, clipped source notes and a paper calendar beside a laptop on a light studio desk."
 related_services:
@@ -28,121 +28,74 @@ instructional_graphic: public/media/blog-review/ai-editorial-commissioning-loop.
 download_resource: public/downloads/ai-editorial-decision-register.csv
 ---
 
-Have you ever looked at a beautifully full content calendar and wondered when anyone was going to check what was actually going into it?
+The kitchen designer has made you a lovely little drawing. There’s a place for the coffee machine, a drawer for the baking trays and, rather miraculously, somewhere for all the lids.
 
-The titles are there. The dates are there. Somebody has even colour-coded the thing. It all looks wonderfully organised, until a writer asks who is checking the facts and the meeting becomes rather quiet.
+There’s just one thing you’d quite like to know before you agree to anything. How long will you be without a sink?
 
-AI discovery gives us a good reason to sort out those less glamorous details. Before we add another article, we need to know what we can explain properly, which useful pages need attention, and how we will tell whether the work has helped.
+Imagine you’ve been asked to look after the blog for this kitchen showroom. You’ve a free Tuesday in the diary and a piece on kitchen trends pencilled in. Then you discover that the showroom’s installation page says the team will ‘take care of everything’.
 
-You can keep your calendar. We are simply going to give it a little more to do.
+I think we’ve found a better use for Tuesday.
 
-## First, what has actually changed?
+## What can an AI search report tell us?
 
-Google's June 2026 announcement introduced dedicated generative-AI visibility reports in Search Console. Its update says they reached websites worldwide on 31 August. The reports show impressions within Google's AI search features, giving content teams a more specific observation to discuss than “we seem to be doing something with AI”. [Google's reporting announcement](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
+Someone might read about the showroom in a search answer long before they set foot in it. I’d like to know which of our pages helped form that answer and, if at all possible, whether we’ve left the poor soul any the wiser about the sink.
 
-There is also a participation decision to check. Google's Search generative AI control lets a property include or exclude its links and content from the covered features, separately from AI training preferences. Before commissioning a visibility experiment, ask the person authorised to manage the property what the business has chosen. There is little point giving the writer an ambitious brief while leaving that question unanswered. [Google's control documentation](https://support.google.com/webmasters/answer/16908024?hl=en)
+[Google’s announcement about generative AI reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) gives us a starting point. In Search Console, open the [generative AI performance report for Search](https://support.google.com/webmasters/answer/16984139) and look under Pages for the installation guide. Check the dates and the country you’re interested in. Google documents impressions, clicks and click-through rate for supported features, including AI Overviews and AI Mode.
 
-Microsoft's AI Performance preview reports citations across supported AI experiences. Microsoft explains that those counts do not establish ranking or position within an answer. So, yes, a citation is worth noticing. It tells you that material has been referenced; it does not tell you that someone visited the website or became a customer. [Microsoft's AI Performance announcement](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
+An impression tells us a link was shown. A click tells us somebody followed it. If those impressions also appear in your overall Search figures, adding the two totals together would give the showroom a rather splendid imaginary audience.
 
-These developments give us more to observe. The interesting bit is deciding what to do with the information, without immediately commissioning another dozen articles.
+[Microsoft’s AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) can show which pages have been cited. A citation won’t tell you where you ranked in the answer or whether anybody made an appointment. And none of these figures will tell you what the fitter actually does on Tuesday morning. For that, I’m afraid we shall have to ask the fitter.
 
-## Give somebody the questions, as well as the title
+## Have a look at the page you already have
 
-A title can sound perfectly sensible while hiding quite a few unanswered questions.
+Our showroom is fictional. Take a real service page of your own and the next article you’re proposing to write. Read them as someone trying to organise their week.
 
-Who can confirm the service details? Where are the current product specifications? Does that comparison reflect what the business actually offers? And is there someone available to explain the awkward exception that customers will inevitably ask about?
+What happens first? Which bits will the company take care of? Is there anything you need to arrange yourself? Put a small mark beside the point where you’d have to pick up the phone.
 
-Put a name beside those questions before the writer starts. “Ask the team” sounds friendly, but it can leave everybody waiting for somebody else.
+We’ve built separate pages for services a single business provides. It’s surprisingly easy to explain each job beautifully and leave a gap where one finishes and the next begins. A customer who needs both has every reason to be interested in that gap.
 
-The evidence need not be elaborate. Depending on the article, you might need an approved service document, a manufacturer's current guidance, a completed example or a conversation with the person who delivers the work. What matters is knowing where the answer comes from and who will check it.
+For the showroom, I’d ask the person who books the trades to talk me through the day the old kitchen comes out. Who disconnects the water? Who books the plumber? What might delay reconnection? What can the customer arrange before the work begins?
 
-In our client work, we have built separate pages to explain different services. That is useful experience for an editorial brief: each explanation needs someone who knows what the business actually delivers. The writer can make the answer readable, but should not have to conjure up the service details as well. Give them a person to ask, rather than a very optimistic deadline.
+You can see why I’m reluctant to promise the reader a precise number of days. The answer may depend on the worktop they’ve chosen, the plumbing work involved or an appointment somebody else needs to make.
 
-Our [content-brief guide](/blog/content-briefs-search-intent-internal-links/) explains the writing handoff. For the editorial calendar, the useful addition is an evidence owner: the person responsible for helping the writer resolve what is still missing.
+## Turn that conversation into an assignment
 
-If that person cannot confirm the main claim, change the promise or investigate further. A confident introduction will not make an unanswered question go away.
+Here’s what I’d put in the diary.
 
-## Leave a little room for the pages you already have
+> Check the installation page with the project manager. Help a family work out when they’ll lose the use of the sink, who will reconnect it and which parts of the timetable the showroom can confirm before work starts. Check the wording against the current installation agreement. Revisit it if the booking arrangements change.
 
-A new article is easy to put in the diary. Rechecking an existing page is less exciting, particularly when there is a lovely fresh title waiting for its turn.
+That’s quite a different piece of work from ‘Write something about kitchen installation’. There’s a person to speak to, something to read and a point at which we’ll know we’re finished.
 
-But imagine someone comparing your service with another supplier's. They find the guide you published last year, only to discover that the process described there no longer matches the service page. They should not have to work out which version of the business to believe.
+Our [guide to writing a content brief](/blog/content-briefs-search-intent-internal-links/) will help you put the details together. One little favour for the writer, though. Pop the project manager’s name and the date they’re free to talk in the brief. ‘Speak to the team’ can take up a remarkably large part of a week.
 
-Make maintenance assignments specific. Name the information that needs checking, the person who can confirm it, and the pages affected. If delivery terms have changed, for example, the answer may need updating in the commercial page, a guide and a comparison. Giving one introduction a polish will leave the rest of the muddle intact.
-
-Keep those pages connected within the relevant service-aligned blog category. The category houses the articles; the service page explains the offer. A long guide still has its own job to do. Our [content-hub walkthrough](/blog/build-a-content-hub-people-can-use/) covers those page roles.
-
-You may still need a new article. Have a look at what is already there first. The next useful assignment might be waiting in your archive.
-
-## Shall we try that with an imaginary showroom?
-
-Let's say a fictional kitchen showroom has room for one substantial editorial assignment. This is an illustrative example, not a client project or a measured result.
-
-The first suggestion is “Kitchen renovation trends”. There is already a general inspiration article on the website, so the editor needs a good reason to commission another.
-
-For our example, the brief also says that prospective customers want to know what happens between choosing a design and installation. That question is part of the fictional scenario, not a claim about real customer research.
-
-I would start by asking the project manager to check the showroom's existing process page. Does it explain the stages, dependencies and boundaries of the actual service? Is an important question missing?
-
-The answer might justify a refresh, a new explanation or both, provided the pages have distinct purposes. We do not have to decide on another URL before we have looked.
-
-A useful assignment could say:
-
-> **Reader decision:** Is this installation process compatible with my household's plans?  
-> **Evidence needed:** Approved scope, project stages, dependencies and the person authorised to confirm them.  
-> **Editorial action:** Inspect the existing process page before commissioning another URL.  
-> **Review trigger:** A confirmed service change, or evidence that the explanation is inaccurate or incomplete.
-
-There is no invented installation timetable to make the example look finished. The business needs to supply that information. Nobody wants to discover that their carefully planned kitchen schedule began with a writer having a guess.
-
-Now the calendar has a proper assignment: a reader's question, a source of evidence and a reason for the work.
-
-![An editorial planning model connects a commissioning decision, evidence and maintenance work, and a review of visibility, visits and enquiries.](/media/blog-review/ai-editorial-commissioning-loop.svg)
-
-*This is an editorial planning model, not a measured conversion funnel. Each part is explained in the article.*
-
-## Before we admire the numbers, what are they telling us?
-
-Decide what you want to learn before publication. It is much easier to judge the work fairly when you have not already become rather fond of whichever number looks best.
-
-**Visibility:** Has the page appeared or been cited in the source you are examining? Google's generative-AI Search report is an impressions view, and its data is also included in overall Search reporting. Do not add the two together as separate audiences. If the dedicated report is missing, check its documented eligibility and access conditions before treating the absence as zero visibility. [Google's report documentation](https://support.google.com/webmasters/answer/16984139)
-
-**Visits:** Have people reached the page? Look at the available referral and landing-page evidence. Keep the visits you can identify, and leave the rest unattributed. We cannot assign them to an AI product simply because the dates happen to look promising.
-
-**Enquiries:** Has the business received suitable enquiries, and what evidence connects them with the page? Keep the definition consistent. Someone reading an article, submitting a form and becoming a qualified opportunity are different observations.
-
-You want to understand how these observations relate. You do not want to bundle them into one reassuring total.
-
-More citations without identifiable visits could prompt a review of what is being referenced and why. Visits without suitable enquiries suggest another line of investigation: does the page help the right reader understand the offer and take the next step? Neither pattern, by itself, supplies the answer.
-
-For a repeatable AI-answer sample, record the exact prompt, platform, date and time, cited URLs and whether the answer is factually accurate. Keep the context as consistent as possible and note changes. The sample describes those observations, rather than everyone's experience of the platform.
-
-The [AI-content strategy guide](/blog/ai-search-content-strategy/) explains the publishing and observation workflow. Here we are deciding what the findings should change in the calendar. Sometimes that will be a new assignment. Sometimes a specific correction is enough.
-
-## A few things to check before giving the writer more work
-
-If a fact is wrong, correct it. If an existing answer is hard to find, look at the links from the relevant category. If the proposed article has no evidence owner, finish that part of the brief first.
-
-Those are sensible editorial decisions. We cannot promise that a platform will reward each one with a citation or a customer.
-
-Permission and access questions need their own owner, too. OpenAI documents separate controls for OAI-SearchBot, used for search, and GPTBot, associated with training. The business's training preference should not be changed casually as part of an article experiment. [OpenAI's crawler documentation](https://developers.openai.com/api/docs/bots)
-
-Ask the authorised person to confirm the position and keep that decision with the evidence record. Otherwise, we may be trying to judge an experiment without knowing what was available to be discovered.
-
-## Bring one proposal and one existing page
-
-For the next editorial meeting, choose one proposed assignment and one useful page already on the website.
-
-| What you find | Editorial decision | What closes the assignment |
+| What you discover | Where I’d put the answer | Who can check it |
 | --- | --- | --- |
-| A useful answer exists, but its service details are out of date | Refresh that explanation and any connected pages affected by the change | The responsible person confirms the facts and checks the published pages |
-| A distinct customer question has no useful answer, and evidence is available | Commission an article within the relevant service-aligned category | The article answers the question, shows an example and gives a useful next action |
-| The proposed claim cannot yet be supported | Assign the missing check before commissioning the claim | The evidence owner supplies a source or narrows the promise |
+| The installation page still describes an old arrangement | Correct the page and any guides that repeat it | The person who books the work |
+| The service is clear, but families need help planning meals and washing up | Write a practical guide and link it from the installation page | Someone who helps customers prepare |
+| The timetable depends on a supplier’s visit | Explain the dependency and how to confirm the date | The person who coordinates the supplier |
 
-For each, write down the customer decision, the evidence owner, the current gap and the next observation that would change your mind. The [editorial decision register](/downloads/ai-editorial-decision-register.csv) includes a blank row and a labelled example to help you get started. Open it in your spreadsheet app, keep the example separate and duplicate the blank row for each real proposal. At the next review, check whether the named person supplied the evidence and whether that changed your decision; leave results you have not observed marked as pending.
+The [blog organisation guide](/blog/build-a-content-hub-people-can-use/) shows how to keep the practical article and the service page within easy reach of each other. A reader who finds the article first ought to be able to get to the booking details without a tour of the entire website.
 
-Then decide what deserves the time. You might commission something new, refresh a particular explanation or leave a useful page alone.
+![An editorial assignment connects the reader’s decision with the person checking the facts, the pages to maintain and the results to review.](/media/blog-review/ai-editorial-commissioning-loop.svg)
 
-If you need help checking the discovery side, our [Generative Search Optimization service](/services/ai-search-optimization/) is a sensible next conversation. Bring the customer question, the pages you already have and the evidence still missing. You can browse the [related service-aligned articles](/blog/category/ai-search-optimization/) before you put anything else in the diary.
+## What if you can’t find the report?
 
-There is no need to fill every available date before you have answered those questions. Give the evidence a little room. The calendar will cope.
+Check with the person who looks after Search Console. Google says a property with very few impressions in these features may have no report to show you. There’s also a [setting for participation in Google’s generative search features](https://support.google.com/webmasters/answer/16908024?hl=en). Ask what the business has chosen before drawing conclusions from an empty screen.
+
+Other services have their own arrangements. [OpenAI’s crawler guidance](https://developers.openai.com/api/docs/bots) explains the distinction between OAI-SearchBot, used for search, and GPTBot, used in connection with training. Leave those choices with the person authorised to make them. We’re reviewing the editorial diary.
+
+## What deserves the next free Tuesday?
+
+Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) in your spreadsheet programme. Keep the showroom example for reference and copy the blank row for your own page. Fill in the reader’s question, the person who can check the answer and the date you’ll look again.
+
+When that date comes round, keep three things separate.
+
+- **Where the page appeared.** Record the report, dates and URL. If you’re checking an AI answer yourself, save the exact question, service, time, answer and links. Read the wording against your approved facts.
+- **Who came through to the site.** Check the available clicks, landing pages and referrals. Leave a visit unattributed if you can’t establish where it came from.
+- **What people asked the business.** Did a prospective customer mention the guide when arranging an appointment? What did they still need to know? Ask whoever answered the enquiry.
+
+If the guide is being cited with an old timetable, follow the link. You might find an out-of-date paragraph on a page you’d quite forgotten about. If the correct page is getting visits but the same question keeps coming in, try reading the answer aloud to somebody who hasn’t seen it before.
+
+There’s a [walkthrough for checking AI answers](/blog/ai-search-content-strategy/) and more in our [AI search articles](/blog/category/ai-search-optimization/). If you’d like us to [look at your search visibility](/services/ai-search-optimization/), bring the question and the pages you’ve checked.
+
+And do ring the showroom with one last question. ‘If the sink’s coming out on Tuesday, when can I fill the kettle again?’ If the answer is already on the page, you can have your piece on kitchen trends back.

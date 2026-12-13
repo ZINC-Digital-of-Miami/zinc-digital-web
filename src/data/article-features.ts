@@ -1,6 +1,71 @@
 import type { AddedArticle } from './article-additions.ts';
 
 export const articleFeatures: AddedArticle[] = [{
+  id: 94006,
+  format: 'feature',
+  slug: 'scope-first-business-app-workflow',
+  primaryService: 'apps',
+  title: 'How to scope the first workflow for a business app',
+  description: 'Follow one service visit from request to completion. Map who can change it, test a locked gate and use a worksheet to decide what your first app needs.',
+  keywords: ['business app planning', 'workflow design', 'field service app', 'acceptance testing'],
+  authorName: 'Kirk Musick, MS, MBA',
+  authorId: 1,
+  layer: 'Build',
+  related: ['apps', 'business-intelligence'],
+  dateGmt: '2026-12-13T01:24:31Z',
+  markdown: `The technician taps **Complete**. The visit disappears from the schedule. The customer calls the next morning to ask when somebody is coming.
+
+The gate was locked.
+
+If the software gives the technician one way to get that visit off the screen, I can tell you which button is going to get used. That’s where I’d start scoping the app.
+
+## Pick a piece of work you can follow
+
+On a field service app our team built, technicians needed their assignments and the service history for the equipment in front of them. Supervisors needed to see what still required attention. Both worked from the same visit. That distinction matters more in an early design meeting than the number of screens anybody wants.
+
+For this exercise, use a fictional maintenance call. Bring a blank work order, the schedule your dispatcher uses and the person who took the last call about an unfinished job. Leave customer information off the copies.
+
+Ask that person to finish this sentence. “I know a visit is over when…”
+
+If the dispatcher says “the technician leaves” and the office says “we have a record of the work we can bill for,” you’ve just found a requirement. Somebody has to distinguish an attempted visit from a completed one.
+
+## Write down what changes hands
+
+Start where a customer asks for service. If the request comes through your site, use the [service page checklist](/blog/service-page-content-checklist/) to check what the customer was promised and which details the form already collected. Give the request an ID and carry it through the job.
+
+Here is the entire first release I’d put in front of this crew.
+
+| Person | What they do | What the next person sees |
+| --- | --- | --- |
+| Dispatcher | Log the site, requested work and time window | One requested visit in the queue |
+| Dispatcher | Assign that visit to a technician | The technician sees the address, work and relevant history |
+| Technician | Record the work and mark it complete | The office sees who did the work and when |
+| Technician denied access | Choose “Return to dispatch” and give a reason | The same visit is back in the queue with the reason attached |
+
+Give dispatch the authority to reassign a visit. Allow a technician to update the visit assigned to them. Let the office read the completion record. Now ask who can change it after the customer has been billed. If the answer is “only the supervisor,” write down how a correction preserves the original entry and who made it.
+
+The [GOV.UK guide to writing user stories](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) is useful here. It pairs the person’s need with conditions you can check. “Manage visits” leaves a developer guessing. “When I send a visit back, dispatch can see why and give it a new time” gives both of you something you can demonstrate.
+
+## Run the locked-gate test
+
+[Download the service visit worksheet (CSV)](/downloads/service-visit-workflow.csv) and open it in Excel or Google Sheets. The example rows describe the visit above. Copy the blank rows into a fresh sheet along with the headings, then use the language on your own work orders. Leave the observed result blank until somebody tries the task.
+
+Use a fictional address and four test accounts. You need a dispatcher, two technicians and someone in the office. Have dispatch assign visit **V-101** to the first technician. Hand that person the phone and tell them the gate is locked. Resist the urge to point at a button. The [GOV.UK guide to moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) explains how to give someone a realistic task without walking them through the answer.
+
+Ask dispatch to find **V-101** and explain the delay without calling the technician. You should see one open visit with the failed attempt in its history. Have the office look it up, too. Is anything ready to bill? There shouldn’t be.
+
+Have dispatch book another time on **V-101**. This time the gate is open. Record the work, tap **Complete** twice and refresh the office screen. There should be one completed visit ready for billing, with the original attempt still on the record.
+
+Now try the part that tends to get missed in a demo. Assign **V-102** to the first technician and leave it open on the phone. Have dispatch give the job to the second technician. Try saving a change from the first phone. The app should refuse the edit. Check the second technician’s account to make sure the assignment is there and the old edit never got through.
+
+## Decide what can wait
+
+I’d leave route optimization, automated invoices and a management dashboard out of this release. The office can use the completion record in its existing billing process. If it actually needs a signed work order to do that, collecting the signature belongs in the first release. A missing signature stops the job.
+
+The [app](/services/apps/) has to put an unfinished visit back in somebody’s hands. Once that works, you can ask how often visits come back and what causes the delay. That’s the point to use the [business intelligence guide](/blog/business-intelligence-basics/) to agree on what counts as a repeat visit.
+
+For your own [app plan](/blog/category/apps/), take the last job that went sideways and ask the team to show you what happened to it. If you have to open a group text to find out who owns it now, you know where the first release is still short.`,
+}, {
   "id": 94005,
   "format": "feature",
   "slug": "turn-subject-expertise-into-an-article-cluster",
@@ -96,7 +161,78 @@ For help reading overlapping search results, see our [SEO service](/services/seo
     "seo"
   ],
   "dateGmt": "2026-11-04T15:06:39Z",
-  "markdown": "Have you ever looked at a beautifully full content calendar and wondered when anyone was going to check what was actually going into it?\n\nThe titles are there. The dates are there. Somebody has even colour-coded the thing. It all looks wonderfully organised, until a writer asks who is checking the facts and the meeting becomes rather quiet.\n\nAI discovery gives us a good reason to sort out those less glamorous details. Before we add another article, we need to know what we can explain properly, which useful pages need attention, and how we will tell whether the work has helped.\n\nYou can keep your calendar. We are simply going to give it a little more to do.\n\n## First, what has actually changed?\n\nGoogle's June 2026 announcement introduced dedicated generative-AI visibility reports in Search Console. Its update says they reached websites worldwide on 31 August. The reports show impressions within Google's AI search features, giving content teams a more specific observation to discuss than “we seem to be doing something with AI”. [Google's reporting announcement](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)\n\nThere is also a participation decision to check. Google's Search generative AI control lets a property include or exclude its links and content from the covered features, separately from AI training preferences. Before commissioning a visibility experiment, ask the person authorised to manage the property what the business has chosen. There is little point giving the writer an ambitious brief while leaving that question unanswered. [Google's control documentation](https://support.google.com/webmasters/answer/16908024?hl=en)\n\nMicrosoft's AI Performance preview reports citations across supported AI experiences. Microsoft explains that those counts do not establish ranking or position within an answer. So, yes, a citation is worth noticing. It tells you that material has been referenced; it does not tell you that someone visited the website or became a customer. [Microsoft's AI Performance announcement](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)\n\nThese developments give us more to observe. The interesting bit is deciding what to do with the information, without immediately commissioning another dozen articles.\n\n## Give somebody the questions, as well as the title\n\nA title can sound perfectly sensible while hiding quite a few unanswered questions.\n\nWho can confirm the service details? Where are the current product specifications? Does that comparison reflect what the business actually offers? And is there someone available to explain the awkward exception that customers will inevitably ask about?\n\nPut a name beside those questions before the writer starts. “Ask the team” sounds friendly, but it can leave everybody waiting for somebody else.\n\nThe evidence need not be elaborate. Depending on the article, you might need an approved service document, a manufacturer's current guidance, a completed example or a conversation with the person who delivers the work. What matters is knowing where the answer comes from and who will check it.\n\nIn our client work, we have built separate pages to explain different services. That is useful experience for an editorial brief: each explanation needs someone who knows what the business actually delivers. The writer can make the answer readable, but should not have to conjure up the service details as well. Give them a person to ask, rather than a very optimistic deadline.\n\nOur [content-brief guide](/blog/content-briefs-search-intent-internal-links/) explains the writing handoff. For the editorial calendar, the useful addition is an evidence owner: the person responsible for helping the writer resolve what is still missing.\n\nIf that person cannot confirm the main claim, change the promise or investigate further. A confident introduction will not make an unanswered question go away.\n\n## Leave a little room for the pages you already have\n\nA new article is easy to put in the diary. Rechecking an existing page is less exciting, particularly when there is a lovely fresh title waiting for its turn.\n\nBut imagine someone comparing your service with another supplier's. They find the guide you published last year, only to discover that the process described there no longer matches the service page. They should not have to work out which version of the business to believe.\n\nMake maintenance assignments specific. Name the information that needs checking, the person who can confirm it, and the pages affected. If delivery terms have changed, for example, the answer may need updating in the commercial page, a guide and a comparison. Giving one introduction a polish will leave the rest of the muddle intact.\n\nKeep those pages connected within the relevant service-aligned blog category. The category houses the articles; the service page explains the offer. A long guide still has its own job to do. Our [content-hub walkthrough](/blog/build-a-content-hub-people-can-use/) covers those page roles.\n\nYou may still need a new article. Have a look at what is already there first. The next useful assignment might be waiting in your archive.\n\n## Shall we try that with an imaginary showroom?\n\nLet's say a fictional kitchen showroom has room for one substantial editorial assignment. This is an illustrative example, not a client project or a measured result.\n\nThe first suggestion is “Kitchen renovation trends”. There is already a general inspiration article on the website, so the editor needs a good reason to commission another.\n\nFor our example, the brief also says that prospective customers want to know what happens between choosing a design and installation. That question is part of the fictional scenario, not a claim about real customer research.\n\nI would start by asking the project manager to check the showroom's existing process page. Does it explain the stages, dependencies and boundaries of the actual service? Is an important question missing?\n\nThe answer might justify a refresh, a new explanation or both, provided the pages have distinct purposes. We do not have to decide on another URL before we have looked.\n\nA useful assignment could say:\n\n> **Reader decision:** Is this installation process compatible with my household's plans?  \n> **Evidence needed:** Approved scope, project stages, dependencies and the person authorised to confirm them.  \n> **Editorial action:** Inspect the existing process page before commissioning another URL.  \n> **Review trigger:** A confirmed service change, or evidence that the explanation is inaccurate or incomplete.\n\nThere is no invented installation timetable to make the example look finished. The business needs to supply that information. Nobody wants to discover that their carefully planned kitchen schedule began with a writer having a guess.\n\nNow the calendar has a proper assignment: a reader's question, a source of evidence and a reason for the work.\n\n![An editorial planning model connects a commissioning decision, evidence and maintenance work, and a review of visibility, visits and enquiries.](/media/blog-review/ai-editorial-commissioning-loop.svg)\n\n*This is an editorial planning model, not a measured conversion funnel. Each part is explained in the article.*\n\n## Before we admire the numbers, what are they telling us?\n\nDecide what you want to learn before publication. It is much easier to judge the work fairly when you have not already become rather fond of whichever number looks best.\n\n**Visibility:** Has the page appeared or been cited in the source you are examining? Google's generative-AI Search report is an impressions view, and its data is also included in overall Search reporting. Do not add the two together as separate audiences. If the dedicated report is missing, check its documented eligibility and access conditions before treating the absence as zero visibility. [Google's report documentation](https://support.google.com/webmasters/answer/16984139)\n\n**Visits:** Have people reached the page? Look at the available referral and landing-page evidence. Keep the visits you can identify, and leave the rest unattributed. We cannot assign them to an AI product simply because the dates happen to look promising.\n\n**Enquiries:** Has the business received suitable enquiries, and what evidence connects them with the page? Keep the definition consistent. Someone reading an article, submitting a form and becoming a qualified opportunity are different observations.\n\nYou want to understand how these observations relate. You do not want to bundle them into one reassuring total.\n\nMore citations without identifiable visits could prompt a review of what is being referenced and why. Visits without suitable enquiries suggest another line of investigation: does the page help the right reader understand the offer and take the next step? Neither pattern, by itself, supplies the answer.\n\nFor a repeatable AI-answer sample, record the exact prompt, platform, date and time, cited URLs and whether the answer is factually accurate. Keep the context as consistent as possible and note changes. The sample describes those observations, rather than everyone's experience of the platform.\n\nThe [AI-content strategy guide](/blog/ai-search-content-strategy/) explains the publishing and observation workflow. Here we are deciding what the findings should change in the calendar. Sometimes that will be a new assignment. Sometimes a specific correction is enough.\n\n## A few things to check before giving the writer more work\n\nIf a fact is wrong, correct it. If an existing answer is hard to find, look at the links from the relevant category. If the proposed article has no evidence owner, finish that part of the brief first.\n\nThose are sensible editorial decisions. We cannot promise that a platform will reward each one with a citation or a customer.\n\nPermission and access questions need their own owner, too. OpenAI documents separate controls for OAI-SearchBot, used for search, and GPTBot, associated with training. The business's training preference should not be changed casually as part of an article experiment. [OpenAI's crawler documentation](https://developers.openai.com/api/docs/bots)\n\nAsk the authorised person to confirm the position and keep that decision with the evidence record. Otherwise, we may be trying to judge an experiment without knowing what was available to be discovered.\n\n## Bring one proposal and one existing page\n\nFor the next editorial meeting, choose one proposed assignment and one useful page already on the website.\n\n| What you find | Editorial decision | What closes the assignment |\n| --- | --- | --- |\n| A useful answer exists, but its service details are out of date | Refresh that explanation and any connected pages affected by the change | The responsible person confirms the facts and checks the published pages |\n| A distinct customer question has no useful answer, and evidence is available | Commission an article within the relevant service-aligned category | The article answers the question, shows an example and gives a useful next action |\n| The proposed claim cannot yet be supported | Assign the missing check before commissioning the claim | The evidence owner supplies a source or narrows the promise |\n\nFor each, write down the customer decision, the evidence owner, the current gap and the next observation that would change your mind. The [editorial decision register](/downloads/ai-editorial-decision-register.csv) includes a blank row and a labelled example to help you get started. Open it in your spreadsheet app, keep the example separate and duplicate the blank row for each real proposal. At the next review, check whether the named person supplied the evidence and whether that changed your decision; leave results you have not observed marked as pending.\n\nThen decide what deserves the time. You might commission something new, refresh a particular explanation or leave a useful page alone.\n\nIf you need help checking the discovery side, our [Generative Search Optimization service](/services/ai-search-optimization/) is a sensible next conversation. Bring the customer question, the pages you already have and the evidence still missing. You can browse the [related service-aligned articles](/blog/category/ai-search-optimization/) before you put anything else in the diary.\n\nThere is no need to fill every available date before you have answered those questions. Give the evidence a little room. The calendar will cope."
+  modifiedGmt: '2026-12-12T14:10:00Z',
+  markdown: `The kitchen designer has made you a lovely little drawing. There’s a place for the coffee machine, a drawer for the baking trays and, rather miraculously, somewhere for all the lids.
+
+There’s just one thing you’d quite like to know before you agree to anything. How long will you be without a sink?
+
+Imagine you’ve been asked to look after the blog for this kitchen showroom. You’ve a free Tuesday in the diary and a piece on kitchen trends pencilled in. Then you discover that the showroom’s installation page says the team will ‘take care of everything’.
+
+I think we’ve found a better use for Tuesday.
+
+## What can an AI search report tell us?
+
+Someone might read about the showroom in a search answer long before they set foot in it. I’d like to know which of our pages helped form that answer and, if at all possible, whether we’ve left the poor soul any the wiser about the sink.
+
+[Google’s announcement about generative AI reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) gives us a starting point. In Search Console, open the [generative AI performance report for Search](https://support.google.com/webmasters/answer/16984139) and look under Pages for the installation guide. Check the dates and the country you’re interested in. Google documents impressions, clicks and click-through rate for supported features, including AI Overviews and AI Mode.
+
+An impression tells us a link was shown. A click tells us somebody followed it. If those impressions also appear in your overall Search figures, adding the two totals together would give the showroom a rather splendid imaginary audience.
+
+[Microsoft’s AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) can show which pages have been cited. A citation won’t tell you where you ranked in the answer or whether anybody made an appointment. And none of these figures will tell you what the fitter actually does on Tuesday morning. For that, I’m afraid we shall have to ask the fitter.
+
+## Have a look at the page you already have
+
+Our showroom is fictional. Take a real service page of your own and the next article you’re proposing to write. Read them as someone trying to organise their week.
+
+What happens first? Which bits will the company take care of? Is there anything you need to arrange yourself? Put a small mark beside the point where you’d have to pick up the phone.
+
+We’ve built separate pages for services a single business provides. It’s surprisingly easy to explain each job beautifully and leave a gap where one finishes and the next begins. A customer who needs both has every reason to be interested in that gap.
+
+For the showroom, I’d ask the person who books the trades to talk me through the day the old kitchen comes out. Who disconnects the water? Who books the plumber? What might delay reconnection? What can the customer arrange before the work begins?
+
+You can see why I’m reluctant to promise the reader a precise number of days. The answer may depend on the worktop they’ve chosen, the plumbing work involved or an appointment somebody else needs to make.
+
+## Turn that conversation into an assignment
+
+Here’s what I’d put in the diary.
+
+> Check the installation page with the project manager. Help a family work out when they’ll lose the use of the sink, who will reconnect it and which parts of the timetable the showroom can confirm before work starts. Check the wording against the current installation agreement. Revisit it if the booking arrangements change.
+
+That’s quite a different piece of work from ‘Write something about kitchen installation’. There’s a person to speak to, something to read and a point at which we’ll know we’re finished.
+
+Our [guide to writing a content brief](/blog/content-briefs-search-intent-internal-links/) will help you put the details together. One little favour for the writer, though. Pop the project manager’s name and the date they’re free to talk in the brief. ‘Speak to the team’ can take up a remarkably large part of a week.
+
+| What you discover | Where I’d put the answer | Who can check it |
+| --- | --- | --- |
+| The installation page still describes an old arrangement | Correct the page and any guides that repeat it | The person who books the work |
+| The service is clear, but families need help planning meals and washing up | Write a practical guide and link it from the installation page | Someone who helps customers prepare |
+| The timetable depends on a supplier’s visit | Explain the dependency and how to confirm the date | The person who coordinates the supplier |
+
+The [blog organisation guide](/blog/build-a-content-hub-people-can-use/) shows how to keep the practical article and the service page within easy reach of each other. A reader who finds the article first ought to be able to get to the booking details without a tour of the entire website.
+
+![An editorial assignment connects the reader’s decision with the person checking the facts, the pages to maintain and the results to review.](/media/blog-review/ai-editorial-commissioning-loop.svg)
+
+## What if you can’t find the report?
+
+Check with the person who looks after Search Console. Google says a property with very few impressions in these features may have no report to show you. There’s also a [setting for participation in Google’s generative search features](https://support.google.com/webmasters/answer/16908024?hl=en). Ask what the business has chosen before drawing conclusions from an empty screen.
+
+Other services have their own arrangements. [OpenAI’s crawler guidance](https://developers.openai.com/api/docs/bots) explains the distinction between OAI-SearchBot, used for search, and GPTBot, used in connection with training. Leave those choices with the person authorised to make them. We’re reviewing the editorial diary.
+
+## What deserves the next free Tuesday?
+
+Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) in your spreadsheet programme. Keep the showroom example for reference and copy the blank row for your own page. Fill in the reader’s question, the person who can check the answer and the date you’ll look again.
+
+When that date comes round, keep three things separate.
+
+- **Where the page appeared.** Record the report, dates and URL. If you’re checking an AI answer yourself, save the exact question, service, time, answer and links. Read the wording against your approved facts.
+- **Who came through to the site.** Check the available clicks, landing pages and referrals. Leave a visit unattributed if you can’t establish where it came from.
+- **What people asked the business.** Did a prospective customer mention the guide when arranging an appointment? What did they still need to know? Ask whoever answered the enquiry.
+
+If the guide is being cited with an old timetable, follow the link. You might find an out-of-date paragraph on a page you’d quite forgotten about. If the correct page is getting visits but the same question keeps coming in, try reading the answer aloud to somebody who hasn’t seen it before.
+
+There’s a [walkthrough for checking AI answers](/blog/ai-search-content-strategy/) and more in our [AI search articles](/blog/category/ai-search-optimization/). If you’d like us to [look at your search visibility](/services/ai-search-optimization/), bring the question and the pages you’ve checked.
+
+And do ring the showroom with one last question. ‘If the sink’s coming out on Tuesday, when can I fill the kettle again?’ If the answer is already on the page, you can have your piece on kitchen trends back.`,
 },
 {
   id: 94001,
@@ -111,105 +247,71 @@ For help reading overlapping search results, see our [SEO service](/services/seo
   format: 'feature',
   related: ['web-design', 'seo'],
   dateGmt: '2026-10-27T11:00:04Z',
-  modifiedGmt: '2026-11-03T14:53:14Z',
-  markdown: `You should not have to become your website’s IT department.
+  modifiedGmt: '2026-12-12T14:10:00Z',
+  markdown: `I’d like two names from anyone responsible for a WordPress site. Who keeps the software underneath it current? Who checks that a customer can still send an inquiry after the update?
 
-But if nobody can tell you who handles its security updates, you already have a problem. A good-looking homepage does not answer that question.
+If you get the same name twice, that’s fine. If you get a list of plugins, ask again.
 
-WordPress runs on PHP. On October 21, 2026, the PHP team released fixes for two critical security flaws that could let an attacker run code on an affected server. In plain English: this is something your hosting company needs to check, even if your website appears to work perfectly.
+We moved ZINC’s public website from WordPress to Astro. I’ll explain why, but a security problem on the site you run today needs attention long before a replacement goes live.
 
-The [official PHP notice](https://www.php.net/archive/2026.php) has the technical details. You do not need to memorize them. You need someone accountable for fixing the right thing.
+## Get a specific answer from your host
 
-![A platform change moves responsibility. 01 / Address the immediate issue: Confirm current PHP fixes: Test forms, logins and checkout: Save who checked and when. 02 / Choose the editing arrangement: Keep WordPress: maintain PHP too: Replace it: test the new editor: Inventory every required function. 03 / Verify the replacement: Check old links and public pages: Confirm the receiving form record: Name support and recovery owners](/media/blog-review/platform-responsibility.svg)
+WordPress runs on PHP, software your hosting company may manage separately. On October 21, 2026, the PHP team announced fixes for two critical vulnerabilities that could allow unauthorized code to run on affected servers. There was follow-up guidance on October 23 and a separate update to Windows builds on October 26. The [PHP project’s notices](https://www.php.net/archive/2026.php) give your host the details.
 
-## Deal with the security issue first
+For a business owner, this is the question worth sending.
 
-Send your host or agency this:
+> Which PHP installation serves our live site? Please confirm that it receives security updates, that the October advisories and subsequent fixes have been checked against our configuration, and that any required updates have been applied. Who checked it, when, and what did you test afterward?
 
-> Please confirm that the PHP software running our website has the current security fixes, including the October 21 advisories and any follow-up updates that apply to our hosting. Please also confirm that our forms, logins and checkout still work after the update.
+Ask about the software actually running the site. Hosting providers sometimes supply fixes through their own supported packages. A version number copied from an old article won’t tell you what’s installed or covered today. The [PHP support calendar](https://www.php.net/supported-versions.php) explains how long the project maintains each branch.
 
-Ask who completed the check and when. Save the answer.
+Have the person responsible check WordPress, its themes and its plugins separately. Ask them to verify logins and the functions that bring in business, including forms, bookings or checkout. If there’s reason to suspect a compromise, have your host and incident response team investigate promptly. A replacement site can’t tell you what happened to the old one.
 
-Updating WordPress and updating the PHP software underneath it are separate jobs. “We updated your plugins” does not answer both. PHP published additional guidance on October 23 and updated Windows packages on October 26, so the person responsible should check the current notices rather than stop at an old version number.
+![Check the current installation first, identify what will remain after a move and test the replacement with the people who use it.](/media/blog-review/platform-responsibility.svg)
 
-If your site may already have been compromised, get your host involved immediately. Rebuilding it does not replace investigating what happened.
+## Why we chose Astro for ZINC
 
-Then, once the immediate issue is handled, have the bigger conversation.
+Most people visiting this website should see the same case study, service page or article. We can prepare those pages when we publish them. There’s very little reason for our visitors to wait for a publishing system to put an article together each time they ask for it.
 
-## Is the website earning its upkeep?
+Astro lets us generate those public pages ahead of time. We also wanted direct control of the design and the way our project examples work on a phone. We chose to replace the WordPress installation, along with its themes and plugins.
 
-WordPress can be the right choice. It has a familiar editor, a huge ecosystem and plenty of businesses running it successfully.
+**Astro itself doesn’t use PHP.** Our current site also has its own editing system, so we don’t need a separate WordPress installation behind it. The inquiry form, private administration, hosting and software dependencies still need maintenance. We own that work.
 
-What I question is keeping a setup nobody would choose again simply because it is already there.
+There’s an important question hidden in a proposal to “move to Astro.” [You can keep WordPress for editing](https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/) and use Astro to publish the public pages. In that arrangement, the WordPress installation still uses PHP. Ask the agency to list what it intends to keep and who will support each part.
 
-If changing an ordinary service page starts a chain of plugin updates, compatibility checks and support tickets, ask what you are getting in return. The useful comparison is the total effort needed to keep the site working: hosting, support, editing, maintenance and the cost of things going wrong.
+## When I’d keep WordPress
 
-Your website does not need its own management committee.
+If I ran a membership business with an established renewal process, I’d want to see a working renewal before agreeing to replace the system that handles it. The same goes for a store with years of order history and custom shipping rules.
 
-A business with memberships, bookings and a complex WooCommerce store has a different decision from a company that needs service pages, useful articles, proof of its work and an inquiry form.
+| What works for you today | What I’d ask to see |
+| --- | --- |
+| Your team likes WordPress and key features depend on it | A maintenance plan and the cost of fixing the current problems |
+| Editors need WordPress but you want to change how public pages are delivered | A demonstration of publishing from WordPress to Astro and a support plan for both |
+| The site mainly publishes articles, services and project examples | A working replacement editor, form delivery and a plan for preserving useful links |
 
-Start with what customers and your team actually use. Then choose the technology.
+Compare the total cost of hosting, support, editing and recovery. Include staff time. If changing a phone number starts a three-day email exchange, that belongs in the cost of running the site.
 
-## Astro does not use PHP
+## Make the proposed replacement earn the job
 
-**Astro itself does not use PHP. Neither does our Astro website need WordPress running behind it.**
+[Download the website platform decision sheet](/downloads/website-platform-decision.csv) and open it in a spreadsheet. The example starts with an inquiry form. Duplicate the blank row for every function a customer or staff member relies on. Record what runs it today, what would replace it, which services it still depends on and who will test it.
 
-We moved ZINC’s public site from WordPress to Astro. Our public pages are prepared ahead of time and served to visitors, instead of WordPress assembling those pages when someone requests them.
+For the inquiry form, I’d ask for this demonstration on a private test site with an approved test recipient.
 
-For our site, that removes the WordPress themes, plugins and PHP installation from the public website’s operating requirements. It gives us direct control over the design and how the site works.
+1. Open an old service-page address on a phone. Check that it reaches the correct service.
+2. Send a clearly identified test inquiry. Check the confirmation the customer sees.
+3. Have the recipient open the message or saved inquiry and read back what came through. Check that a reply would go to the intended address.
+4. Ask who gets an alert if delivery fails and how the business would recover the inquiry.
 
-That is a real architectural difference. It is not a promise that nothing can ever break.
+A thank-you page proves you can display a thank-you page. It tells you very little about the inbox.
 
-Our inquiry form and private administration still need proper security and maintenance. So do the services and software they depend on. We chose a different setup; we did not discover a website that looks after itself.
+Give an editor the same chance to change a service, add an image, preview an article and correct a mistake. Write down what happened in the observed result column. Put a name and a date beside anything the team still needs to show you.
 
-There is one detail worth getting right: an agency can put an Astro website in front of WordPress and keep WordPress for editing. [Astro supports that arrangement](https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/). If you choose it, the WordPress part still uses PHP and still needs updating.
+## Keep the links customers already use
 
-Ask whether the proposal replaces WordPress or just changes the part visitors see.
+Before a move, inventory the pages, articles, media and inbound links worth preserving. Keep working addresses where you can. For each URL that has to change, map it to the closest useful replacement and test the redirect. Someone following a link to a particular service should land on that service.
 
-## Three sensible choices
+[Google’s site move guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) covers URL mapping and monitoring. Our [SEO guide](/blog/four-pillars-of-seo-operators-view/) explains how the technical work fits with what a customer finds when the page opens.
 
-| Your situation | The option worth considering |
-|---|---|
-| WordPress works well, your team likes the editor and maintenance is handled properly | Keep it. Fix the current security issue and maintain it. |
-| Your editors need WordPress, but the public site needs a different design or delivery setup | Consider Astro with WordPress retained for editing. Budget for maintaining both. |
-| You want to replace WordPress and its plugin dependencies on a content-led business site | Assess a complete move to Astro, including a suitable way for your team to edit content. |
-
-The editing part matters. You should be able to change a phone number, add a case study or publish an article without wondering whether you need to learn to code.
-
-An agency should show you that process before you agree to it.
-
-## What we should bring across
-
-A migration is more than rebuilding the homepage and moving the logo.
-
-Your articles, images, useful page addresses and search visibility have value. So do the less visible things that keep business moving: where inquiries go, how appointments are booked, whether a purchase is measured and who receives an error notification.
-
-For a move to Astro, I would expect the project to include:
-
-- **An inventory of what you have.** Pages, articles, images and the features customers actually use.
-- **A plan for every necessary function.** Explain how forms, search, bookings or other tools will work after the move.
-- **A working editing demonstration.** Let your team try the tasks they will do regularly.
-- **A plan for old links.** Keep useful addresses where possible. Send changed addresses to their proper replacements, rather than dumping everything onto the homepage.
-- **Checks on the finished site.** Open it on a phone. Send an inquiry. Follow an old link. Verify that the right person receives the message.
-- **Clear responsibility after launch.** Know who handles support, updates and recovery.
-
-Google’s [migration guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) explains why changed URLs and redirects need care. A new platform does not give you a fresh start on the search value you have already earned. Our [SEO framework](/blog/four-pillars-of-seo-operators-view/) covers the connected work behind that visibility.
-
-## Ask for a recommendation you can understand
-
-At ZINC, we can assess whether to improve the WordPress site you have or build an Astro replacement as part of our [website design and development work](/services/web-design/).
-
-The recommendation should explain what gets easier, what still needs maintenance, how your team edits the site and what the move costs to deliver and support. You should not need a technical translator to compare the options.
-
-Get the current security issue handled. Then make the platform decision around the business you run.
-
-That is the job the website is there to do.
-
-## Compare the upkeep before choosing a platform
-
-Use one row per business function: editing, forms, bookings or checkout. Record the current arrangement, the proposed replacement and who will test it. The specimen is fictional; security confirmation and migration acceptance stay pending until someone verifies them.
-
-[Download the website platform decision sheet](/downloads/website-platform-decision.csv). Open the CSV in your spreadsheet application, keep the specimen labelled, and add your own rows. Pending observations are work to complete, not failed or successful results.`,
+When you compare [website proposals](/services/web-design/), put the completed sheet beside the price. If the proposal leaves a required function without an owner or a working demonstration, you still have a question to settle before you sign.`,
 }, {
   "id": 94002,
   "slug": "build-a-content-hub-people-can-use",
@@ -231,205 +333,114 @@ Use one row per business function: editing, forms, bookings or checkout. Record 
     "ai-search-optimization"
   ],
   "dateGmt": "2026-10-30T14:04:34Z",
-  modifiedGmt: '2026-11-05T17:58:02Z',
-  markdown: `A content hub is a way of organising the blog section of a website. It groups related articles into categories and connects them with relevant links. The category page introduces the subject and helps readers find the articles they need.
+  modifiedGmt: '2026-12-12T14:10:00Z',
+  markdown: `You’ve booked a cleaner for the first time. They’re coming on Thursday. It’s Wednesday evening and you’re standing in the kitchen, cleaning.
 
-For a business website, those categories should relate to the products or services you offer. Within each category, plan articles around the questions customers ask. Check what you have already published, identify the gaps and give each new article a real purpose.
+There’s a perfectly reasonable question in here somewhere. What, exactly, are you meant to do before they arrive?
 
-This guide explains how to organise those categories, decide which articles belong in each one and link them to related advice and relevant service or product pages. The downloadable workbook is a separate planning tool, with a worked example and checklist.
+The cleaning company may well have written a splendid answer. Unfortunately, it’s tucked away amongst three years’ worth of articles under ‘News’, between a charity walk and a photograph of the new van.
 
-**Take the tools with you:** [Download the six-page blog planning workbook (PDF)](/downloads/content-hub-workbook.pdf) for a worked example, fillable planning sheets and the complete checklist. [Download the illustrated page-and-link reference (PDF)](/downloads/content-hub-architecture.pdf) to share with your writer or website team. No email required.
+Let’s see if we can make it a little easier to find.
 
-## 1. Start with the service or collection, then its blog category
+## Give the articles a home
 
-In the model used here, a **pillar is a service-aligned overview and collection of articles**, published at its main blog category URL. It groups articles about that subject. For a cleaning business, “Regular home cleaning” can be a pillar aligned with that service. For a shop, a product collection such as “Garden lighting” can be the main subject of the category.
+Take a service your business offers, or a collection you sell in your shop. Write its name at the top of a sheet of paper. For our imaginary cleaning firm, it’s **Regular home cleaning**.
 
-The **category landing page** is the hub: it introduces the topic and helps readers find the relevant articles. It should explain what belongs there and organise the articles around useful questions. An article can be a substantial guide, comparison or how-to inside that category; the article itself is not the category.
+Underneath, jot down the questions that come up when someone rings. What’s included? Will it cost more if there’s a dog? How often should I book? Do I have to be in? Ask the people who take those calls and the people who turn up on the doorstep. They’ll often give you slightly different lists.
 
-A **topic cluster** is a related set of articles within the pillar. It lets you plan narrower questions without creating a new top-level category for every keyword. The separate service or collection page explains what you sell and helps someone enquire or buy.
+The **blog category** brings those answers together. Give it a short introduction and help people choose an article according to what they’re trying to do. Your **service page** explains what you offer, where you work and how to ask for a quote. The two pages have every reason to introduce readers to one another.
 
-ZINC uses eleven service-aligned pillars, including separate Meta and TikTok collections. Every article has one primary service. Its pillar, direct service link and proposal form agree with that choice; useful cross-links do not reassign it.
+We call that central category a *pillar*. You’ll come across other meanings. [HubSpot uses the term for a substantial page on a topic](https://knowledge.hubspot.com/content-strategy/pillar-pages-topics-and-subtopics) with related articles around it. Here at ZINC we organise our blog around our eleven services. Each article has one main category, and a longer guide can sit quite happily within it.
 
-This is a chosen organisation, not a universal definition. [HubSpot describes a pillar page as a comprehensive resource](https://knowledge.hubspot.com/content-strategy/pillar-pages-topics-and-subtopics) connected to supporting articles. A substantial guide can fulfil that role. Here we use the service-aligned category overview for the central resource. It needs useful explanation as well as an article list.
+![The regular home cleaning category leads to a choosing guide and four practical articles. A separate service page takes quote requests.](/media/content-hub/pillar-map.svg)
 
-This is not a special Google ranking feature. Google's [SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) supports logical organisation and useful information. Neither a category name nor a fixed number of posts guarantees authority.
+[Download the six-page planning workbook](/downloads/content-hub-workbook.pdf) if you’d like to work through your own example as we go. Save a copy, open it in a PDF reader that supports forms, or print it and use a pencil. The [two-page illustrated guide](/downloads/content-hub-architecture.pdf) is handy if a colleague is looking after the website.
 
-![A regular-home-cleaning pillar category aligned with that primary service contains a choosing guide and four related articles. A separate service page explains the offer and how to request a quote.](/media/content-hub/pillar-map.svg)
+## Decide what belongs together
 
-*In this example, the category overview groups the articles and connects them with the service. A broad guide is supporting content within this chosen structure.*
+We’d like a household considering a regular clean to understand the service and feel comfortable asking for a quote. End-of-tenancy cleaning, office contracts and holiday-let changeovers can wait. They’re perfectly good subjects for a business that offers them, but they’re unlikely to help our reader get ready for Thursday.
 
-## 2. Set the business goal and the boundaries
+Use the planning sheet to write down your reader, what they need to decide, the service that fits and anything you’re leaving out. Look at your existing articles and the searches that brought people to them. Search Console can show you questions your website appeared for. Your receptionist may have quite a few more.
 
-Choose the service or product you want to explain, who the articles are for and what those readers need to decide. A topic can attract attention while being a poor fit for what you sell.
+Now try to give each question an address.
 
-Our **illustrative example** is an imaginary residential cleaning business. These are planning examples, not a client project or measured results.
+| What the reader wants to know | Where I’d send them | What I’d expect to find |
+| --- | --- | --- |
+| How do I choose a cleaner? | A guide to choosing regular home cleaning | An overview of visits, costs and what to ask |
+| Will anyone clean the oven? | What’s included in a regular clean? | A checked list of tasks, extras and exclusions |
+| How often should I book? | Weekly or fortnightly? | Examples of how different households might choose |
+| What will it cost? | How a cleaning quote is worked out | The details that affect the price and where to request a quote |
+| What do I do before Thursday? | Getting ready for your first clean | Access arrangements, pets, belongings and anything you’re asked to provide |
+| Can I book this firm? | The service page | The area covered, the service and a way to enquire |
 
-- **Business goal:** help suitable households request a regular-cleaning quote.
-- **Reader:** a homeowner considering professional cleaning for the first time.
-- **Pillar category:** Regular home cleaning, aligned with the service of the same name.
-- **Subjects to include:** inclusions, frequency, quote factors and first-visit preparation.
-- **Subjects to leave out:** office cleaning, holiday-rental changeovers and detailed end-of-tenancy advice. Those serve different situations and may need their own collections if the business offers them.
-- **Where to enquire:** the regular-cleaning service page and quote form.
+That’s one guide and four articles in our category. Yours may have two or twenty. The number depends on how many genuinely different answers you have.
 
-“Everything about cleaning” gives you no useful limit. “Why weekly cleaning is good” is an article subject within it. The category should cover related questions while leaving room for other subjects elsewhere on the website.
+## Read what’s already there
 
-Gather actual customer enquiries, existing pages and input from the people delivering the service. Reliable Search Console data can add questions and landing pages to investigate. It describes searches where your site appeared, rather than every question your market might ask.
+Open the articles labelled ‘What’s included in a weekly clean?’ and ‘What does regular cleaning cover?’ If you swapped the headings, would anybody notice?
 
-## 3. Decide which questions each article should answer
+Before commissioning a third, put the two addresses in the workbook. Record which facts are still correct, which paragraphs are worth saving, where links come from and who can confirm the details.
 
-**Search intent** means what someone is trying to accomplish: learn, compare, prepare or buy, for example. Similar wording can hide different tasks. Different wording can describe the same task.
+- **Keep** an accurate article that’s doing its job. You may only need to make it easier to find.
+- **Update** a useful answer when a detail has changed or an important exception is missing.
+- **Combine** two articles if they really do answer the same question. Choose the address to keep and bring across the useful bits from both.
+- **Write** a new piece when you have a question with nowhere suitable to send the reader.
 
-Review customer questions and current search results for representative phrases. Note the date, location and kinds of pages you see. Use results to test assumptions, rather than copying competitors' headings.
+If you combine pages, ask your website team to redirect the old address to the finished article, update the links and try the old address afterwards. [Google’s guidance on choosing a preferred URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) deals with duplicate or very similar pages. You still need to decide what’s worth keeping.
 
-For each question, choose an existing article or decide whether a new one is needed. Record the facts to check and what the reader should be able to do next.
+A page with very few visitors might be answering a question for people who’ve already booked. I’d be rather sorry to lose our Wednesday evening article simply because it seldom produced a new enquiry.
 
-| What the reader needs | Where to answer it | What to explain and link to |
-|---|---|---|
-| Understand how to choose a provider | Guide within the category: choosing regular home cleaning | Explain scope, options, quotes and preparation; signpost detailed answers. |
-| Check tasks and exclusions | What's included in a regular clean? | Give the verified task list and exclusions; return to the guide or view the service. |
-| Decide visit frequency | Weekly or fortnightly cleaning? | Compare household needs and trade-offs; link to inclusions where useful. |
-| Understand a quote | What affects the price of home cleaning? | Explain genuine quote factors and required details; link to the quote request. |
-| Prepare for a booked visit | How to prepare for your first clean | Give practical access and preparation instructions. |
-| Choose this business and enquire | Regular home-cleaning service | State the actual offer, service area, proof, process and contact route. |
+## Give the writer the awkward little details
 
-These are suggested titles, not measured search demand. Four supporting pages fit this example; there is no minimum cluster size.
+Imagine the brief says ‘Explain how to prepare for a clean’. A writer could make a fair start on that. What they can’t know is whether this particular firm brings a vacuum cleaner, collects a key or minds a friendly Labrador helping with the dusting.
 
-**Do not create one page per keyword variation.** “What's included in a weekly clean?” and “What does regular cleaning cover?” may need the same answer. A price explainer and a booking page can share language while serving different purposes.
+Ask the team for the actual arrangements. Then give the writer the customer’s question, the facts you’ve checked, the person who can answer anything outstanding and the next page the reader might need. There’s a [brief you can follow here](/blog/content-briefs-search-intent-internal-links/).
 
-## 4. Review existing articles and remove unnecessary repetition
+Put the answer near the beginning. If the cleaner brings the equipment, say so. If a customer needs to supply something, tell them what. Once you’ve written the piece, [Google’s helpful content questions](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) are useful for spotting advice that still leaves a reader hunting for the answer.
 
-Record each relevant page's address, purpose, accuracy, useful material, known incoming links, owner and proposed action. Choose:
+## Join the pages where the questions arise
 
-- **Keep:** it answers its assigned question accurately. Add missing links or navigation.
-- **Update:** it answers the right question but needs better sources, more detail or a clearer next step.
-- **Combine:** pages substantially answer the same question without a separate purpose. Preserve useful material and plan what happens to the retired address.
-- **Create:** a necessary question has no suitable existing answer.
+A visitor reading about weekly and fortnightly visits will probably want to compare what gets done. Put a link to **what’s included in a regular clean** beside that explanation. On the price page, offer a link to the quote form just after you’ve explained which details the firm will need.
 
-Two pages mentioning the same phrase is not proof of a problem. Look for competing purposes, unnecessary duplication or customers reaching the wrong answer. A month with few visits is not enough reason to delete an article.
+![The category links to the articles. Each article links back to its category and service, with a route between related questions.](/media/content-hub/link-plan.svg)
 
-For a combination, choose the destination, preserve useful content, arrange a relevant redirect for the retired address and update internal links. Have your website team verify it. A canonical tag does not give two overlapping articles distinct purposes; Google's [canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) concerns duplicate or very similar URLs.
+The category should reach all its articles. Give each article a route back to the category and to the service. On the service page, offer a little reading for anyone who still has questions. Make sure someone starting at the main menu can find the category in the first place.
 
-The workbook has space for the old address, action and replacement. Do not approve a “merge” with no destination recorded.
+On your linking sheet, write down the page you’re starting from, the words you’ll make clickable and the page you expect to reach. Then open the website and follow each link. It’s astonishing how well links behave in a spreadsheet.
 
-## 5. Build the category hub and useful articles inside it
+Your website team can use [Google’s link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) and [SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) to check the practical details. You can usually organise the articles without changing all their addresses.
 
-The category hub should introduce the main topic, explain its relationship to your service or collection, and make its articles easy to find. A bare chronological list gives the customer little help choosing where to start.
+## Have a look round our own blog
 
-Organise the posts by task: understanding the service, comparing options, planning the budget and getting ready. Give each link a useful description. If a comprehensive introductory guide would help, publish it within the category and link to it from the category page.
+You’re reading an article in our [SEO category](/blog/category/seo/). The [SEO service page](/services/seo/) explains what we do for clients. Our [guide to the four parts of SEO](/blog/four-pillars-of-seo-operators-view/) explains the work itself. You can come in through any one of those pages and find the others.
 
-For the cleaning example, the category hub offers routes to the choosing guide, inclusions, frequency, quote factors and first-visit preparation. The choosing guide gives a substantial answer to its own broad question, summarises the relevant decisions and links to detailed posts. It should still be useful without opening every link.
+If you’re sitting with a list of possible titles, try [turning an expert’s examples into separate articles](/blog/turn-subject-expertise-into-an-article-cluster/). If you already have most of the answers, [review the older pieces](/blog/content-refresh-review/), [check the service page](/blog/service-page-content-checklist/) and [follow the links](/blog/internal-link-audit/).
 
-Answer the main question near the start. Use clear headings, relevant examples and reliable sources. Explain what the reader can do next. There is no word-count quota. Include what completes the answer.
+Sometimes a useful answer lives in a neighbouring category. Our [AI search articles](/blog/category/ai-search-optimization/) include a guide to [making your content easier to understand](/blog/ai-search-content-strategy/) and another on [what to put in the editorial diary](/blog/what-ai-discovery-changes-editorial-plan/). Both might help you plan your blog. Neither needs a second copy under SEO.
 
-Write supporting pages from focused briefs: the question, what the category overview or another guide already covers, facts to check and the useful next page. Our [content brief guide](/blog/content-briefs-search-intent-internal-links/) shows what to include before writing.
+## Try it on somebody who hasn’t seen the plan
 
-The inclusions page needs the real exclusions; the price page needs the genuine quote factors. Neither needs an invented national average. Google's [helpful-content questions](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) offer a useful editorial check for originality, completeness and trust.
+Hand them a phone, open the homepage and tell them they’ve booked their first clean for Thursday. Ask them to find out what they need to do before the cleaner arrives. Sit on your hands if you must. The moment you start pointing, you’re testing your directions.
 
-## 6. Specify the links and navigation
+Where did they look first? Which words did they expect to see? Could they answer the question when they found the article? Now ask them to find out whether the company works in their area and how to get a quote.
 
-A list of URLs in a spreadsheet does not create the connections on your website. Name where each link belongs and why a reader would use it.
+Use the workbook’s 24 checks to record what happened. Mark **Pass**, **Fix** or **Not applicable** and add a reason or an example. Leave anything you haven’t tried open. In particular, check these five things together.
 
-![The category hub links to its articles, which offer a route back to the category. Related articles link to one another where useful, and readers can visit the separate service page to enquire.](/media/content-hub/link-plan.svg)
+1. **The plan.** Every page has a purpose, an address and a sensible next step. You’ve checked for overlaps and agreed what belongs elsewhere.
+2. **The answers.** Somebody who knows the work has checked the service details, prices, exclusions and examples. Titles, summaries and bylines match what’s on the page.
+3. **The routes.** The menu, category, articles and service connect. Your website team has checked old links, preferred addresses, indexing settings, the sitemap and any structured information supplied to search engines.
+4. **The practical bits.** Try the links and forms on a phone and with a keyboard. Read the tables, check the image descriptions and open the downloads. With permission, send a test enquiry and have the recipient confirm it arrived.
+5. **The follow-up.** Put a name and a date beside each repair. Record the figures you’re starting with and agree when you’ll look at them again.
 
-*The category helps readers find articles. The comparison helps them choose, and the quote link lets them enquire. Every page does not need to link to every other page.*
+There are [scalable copies of the category map](/media/content-hub/pillar-map.svg) and [the linking plan](/media/content-hub/link-plan.svg) if you’d like to use them in your working document.
 
-For the example:
+## What would you like to be different afterwards?
 
-- The category hub links to every article in the category, including the frequency comparison.
-- Every article links directly to its assigned category overview and service. The comparison also links to inclusions where readers need to check what they are comparing.
-- The price article links to the quote request after explaining the information required.
-- The service page links back to its pillar and selected explanatory articles for customers who are not ready to enquire.
-- Relevant navigation or existing content links to the category hub so the articles can be found.
+For the choosing guide, you might look at which searches bring people in and how many suitable quote requests follow. Compare similar periods and keep a note of promotions, seasonal changes and the size of the sample. [Google’s advice on AI search](https://developers.google.com/search/docs/appearance/ai-features) is worth reading before anyone promises a particular arrangement will earn you a citation.
 
-Use link wording such as **what's included in a regular clean**. Google's [link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) explains crawlable links and meaningful wording. Ask your website team to verify that links work on a phone and reach the intended addresses.
+For our first-visit article, I’d ask the person who answers the phone whether new customers are still ringing on Wednesday to ask what to do. Keep a record of the questions alongside the number of first visits. If everyone’s still asking about the vacuum cleaner, we know exactly which paragraph to revisit.
 
-You do not need to move every URL into a new folder. Keep useful addresses unless there is a sound reason to change them. Breadcrumbs or a visible category label can explain which category a post belongs to, but do not replace useful contextual links. Avoid rigid silos that hide relevant answers elsewhere on the site.
-
-## 7. See how this article fits ZINC's SEO pillar
-
-This article belongs to the [SEO blog category](/blog/category/seo/), aligned with our [SEO service](/services/seo/). That category groups the articles about SEO, including content planning, technical search work and measurement. It is the pillar; this how-to is one article within it.
-
-Within that SEO category, these articles address content planning:
-
-- [Write a content brief](/blog/content-briefs-search-intent-internal-links/) to assign the question, evidence and links.
-- [Turn an expert’s examples into article assignments](/blog/turn-subject-expertise-into-an-article-cluster/) when several titles seem to answer the same question.
-- [Audit internal links](/blog/internal-link-audit/) to check whether the planned routes exist.
-- [Check a service page](/blog/service-page-content-checklist/) to explain the offer clearly.
-- [Review existing content](/blog/content-refresh-review/) to decide what needs keeping, updating or combining.
-
-Useful cross-pillar reading belongs to the separate [AI search collection](/blog/category/ai-search-optimization/):
-
-- [Plan content for AI discovery](/blog/ai-search-content-strategy/) to review answer quality and evidence.
-- [Decide what AI discovery changes in your editorial plan](/blog/what-ai-discovery-changes-editorial-plan/) before writing another article.
-
-The [SEO framework](/blog/four-pillars-of-seo-operators-view/) explains technical SEO, content, authority and experience as disciplines. Its “four pillars” title describes those disciplines; it does not define four blog categories. Keep the category structure tied to the business's services and collections.
-
-## 8. Complete the launch checklist
-
-Use **Pass / Fix / Not applicable**, record evidence and name the person responsible for fixing each unresolved issue. The workbook contains the same checks, with status boxes and a review record. “Looks fine” is not particularly useful to the next person.
-
-**Purpose and planning**
-
-- Reader, business goal, one primary service, matching pillar URL and excluded subjects are recorded.
-- Every article, category and service page has a clear purpose, an address and a useful next step.
-- Similar questions have been reviewed together; unnecessary duplicates are resolved.
-- Existing articles have been checked before new ones are planned.
-
-**Content and evidence**
-
-- The category hub introduces the topic and lists the relevant articles; each guide answers its own question in substance.
-- Articles within the category add distinct answers rather than repeating one another.
-- Service details, prices, exclusions and procedures match the current offer.
-- Claims have suitable sources or a factual reviewer; examples are labelled.
-- Each page has a useful title, headings, descriptive search summary and accurate author or reviewer identity.
-
-**Links and technical delivery**
-
-- Each article links to its pillar and primary service; both link back to relevant articles.
-- Contextual links connect related answers where helpful, without compulsory links to everything.
-- Relevant navigation or content reaches the category hub; no required page is isolated.
-- Links reach correct live destinations; redirects and replacement links are verified.
-- The website team has checked successful responses, indexing access and preferred addresses; intended public pages have no accidental draft blocking.
-- The sitemap includes the intended public pages; structured data, if used, matches visible content. Neither guarantees indexing or ranking.
-
-**Customer use and downloads**
-
-- Someone who did not write the guide can find the answer and complete the intended task.
-- Mobile headings, diagrams, tables and links are usable; keyboard users can reach actions.
-- Images have useful alternatives; important information is also explained in the text.
-- Downloads open, contain the promised pages and have descriptive names; workbook fields can be used or printed.
-- The form, checkout or booking route works, including confirmation and delivery to the right person.
-
-**Responsibilities and results**
-
-- Named people check the facts, publish the pages and keep them current.
-- The team has recorded the collection's pages and measures it can reliably use.
-- Existing performance is recorded with dates and known limitations.
-- A review date and triggers are assigned: changed services, questions, links or instructions.
-
-Fix failures that prevent an accurate answer or a completed task before publishing the changes. Mark not applicable only with a reason. An unanswered check is not a pass.
-
-## 9. Review the results and improve the articles
-
-Review the pillar category and its articles as a group as well as individually. Search Console can help compare relevant queries and pages. Website analytics may show movement between pages and completed enquiries where those events work correctly.
-
-Choose measures suited to the purpose: visibility for relevant questions, visits to useful answers, quote requests and questions still reaching your team. A preparation guide can help an already-booked customer even if it rarely starts an enquiry.
-
-Record the starting results, comparable review dates, changes and the person responsible for following up. Allow for low volumes, seasonality and other campaigns. Enquiry growth alone does not prove the hub caused it. A workbook download shows interest, but does not tell you whether someone completed it or improved their blog.
-
-If the articles attract the wrong readers, reconsider the subjects and advice. If readers cannot find the next answer, improve the links. When the offer changes, update the affected pages together. Use our [content refresh process](/blog/content-refresh-review/) for the maintenance work.
-
-Google's [AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) does not prescribe a special category format or promise inclusion. Treat citations as something to observe, not something a diagram can guarantee.
-
-## Download the planning pack
-
-- [Six-page blog planning workbook — fillable PDF](/downloads/content-hub-workbook.pdf): worked example, planning brief, questions and pages, review and linking plan, complete checklist and results record.
-- [Two-page guide to categories, articles and links — PDF](/downloads/content-hub-architecture.pdf): both illustrations with explanations.
-- [Category and article map — SVG](/media/content-hub/pillar-map.svg) and [linking illustration — SVG](/media/content-hub/link-plan.svg): scalable copies for working documents.
-
-Print the workbook or fill its fields in a PDF reader that supports forms. Keep a copy with your article brief so the writer and website team work from the same plan.
-
-Start with a subject that matters to your customers and relates to what you offer. Give each article a real purpose, then check that readers can find the answer and take the next step. Our [SEO service](/services/seo/) covers the connected content and technical work when you need help.`,
+And if our reader can put the vacuum cleaner away and sit down with a cup of tea, that particular article has done a very good evening’s work.`,
 }, {
   "id": 94003,
   "slug": "what-can-you-afford-to-spend-on-an-order",
@@ -452,153 +463,131 @@ Start with a subject that matters to your customers and relates to what you offe
     "business-intelligence"
   ],
   "dateGmt": "2026-11-02T15:13:34Z",
-  markdown: `A sale can look great in the ad account and leave very little in the bank.
+  modifiedGmt: '2026-12-12T14:10:00Z',
+  markdown: `You sold a $100 item. Can you spend $25 on ads to get another order just like it?
 
-Before you raise the budget, work out what one order leaves after the product, delivery, discounts, refunds and the cost of getting it out the door. Then decide how much of that money you can spend to win it.
+I’d love to say yes. In the little store we’re about to run together, $25 is seven dollars too much. And we haven’t done anything particularly wild. We gave the customer a discount, shipped a box and had a few returns.
 
-This is a first-order spending limit, not a lifetime-value forecast. You can build it with your store records, fulfilment bills and advertising costs. No dashboard overhaul required.
+Let’s find your number while there’s still time to change the offer.
 
-**Use the tools:** [Download the order economics calculator (Excel)](/downloads/order-acquisition-calculator.xlsx) for the worked example, editable inputs and a downside test. [Download the illustrated worksheet and sign-off checklist (PDF)](/downloads/order-acquisition-worksheet.pdf) for your next budget conversation. The spreadsheet calculates; the PDF is fillable and printable. Neither needs an email address.
+## Pull a group of first orders
 
-## 1. Pick the orders you are actually measuring
+Open the [order calculator in Excel](/downloads/order-acquisition-calculator.xlsx). You can try the example first, then replace the inputs with your own figures. The [fillable worksheet and checklist](/downloads/order-acquisition-worksheet.pdf) gives you a place to record where each number came from and who checked it. You can print it, too.
 
-Start with a group of first orders placed by new customers in one period. Choose a currency, a timezone and a date when you will check their refunds again. Keep one row per order and a separate customer identifier so you can distinguish an order from a person.
+Choose first orders from new customers over a period old enough for the usual returns and refunds to have come through. Keep one row per order with its order ID and a separate customer identifier. Use a consistent currency and time zone. Ask your bookkeeper for the product costs, carrier bills, packing expenses, fees and return costs for those orders.
 
-You need:
+Keep test orders and duplicates out. Decide together how to treat unpaid orders, cancellations, replacements, exchanges and chargebacks. A canceled order can still leave a processing fee on the bill.
 
-- Order-level product charges, discounts, refunds, shipping collected and tax.
-- Product costs, outbound delivery, packing, fulfilment, payment fees and return costs.
-- Advertising spend plus the other acquisition costs you intend to include, such as campaign creative and agency fees.
-- A sensible amount to retain for overhead and profit, agreed with whoever owns the finances.
+We’ll use **100 paid first orders from 100 different new customers**. I made up these US dollar amounts for the exercise. ZINC and client financials stay private. A fully refunded order remains in the original 100, and the refund comes out of revenue. Dropping it would make our next promotion look much more affordable than it is.
 
-Use an older group of orders whose normal return window and processing lag have passed. For a new offer, use a clearly labelled estimate based on similar products, then replace it with actual results. A week with no refunds yet is not evidence that refunds cost nothing.
+## What happened to the $100?
 
-Exclude test and duplicate orders. Record how you handle unpaid orders, cancellations, exchanges, chargebacks and replacements. A canceled order can still leave a fee or fulfilment cost; do not erase the cost because the sale disappeared.
+Take the totals for those 100 orders and divide each by 100. That way the handful of orders that came back have their fair share in the average.
 
-This guide uses **100 paid first orders from 100 distinct new customers**. All dollar amounts below are invented USD examples, not ZINC or client results. A fully refunded order remains in that original group of 100.
-
-## 2. Find the money those orders keep
-
-For this worksheet, retained revenue means product sales after discounts and product refunds, plus shipping income after shipping refunds. It excludes sales tax and duties collected for others. Keep all the inputs on that same basis.
-
-| Per original first order | Illustrative amount |
-|---|---:|
+| Money in and out | Average per first order |
+| --- | ---: |
 | Product price before discounts | $100 |
-| Less discounts | −$10 |
-| Less product refunds and other product revenue reversals | −$8 |
-| Add shipping collected, after shipping refunds | $4 |
-| **Retained revenue** | **$86** |
+| Discount | −$10 |
+| Product refunds and other sales reversals | −$8 |
+| Shipping collected after shipping refunds | $4 |
+| **Revenue we keep** | **$86** |
 
-Across 100 orders, that is $8,600. Do not subtract the $8 again if your starting export already includes those refunds.
+That gives us $8,600 for the group. We’ve excluded sales tax and duties collected for others. [Shopify’s sales report definitions](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) explain what’s in net sales and total sales. If your starting figure already reflects the refund, please don’t give it another $8 on the way out.
 
-Shopify's [sales report definitions](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) distinguish net sales from total sales, which also includes items such as tax and shipping. They also explain why a reversal can land on a later date. For this calculation, match later adjustments back to the original order group rather than comparing an order month with an unrelated refund month.
+Match later refunds to the original order IDs. Otherwise, a busy return week in January can make a lovely December promotion look better than it was.
 
-An ad platform's purchase value may use a different basis. Write down what it includes before comparing it with your worksheet. Our [ecommerce event validation guide](/blog/ga4-ecommerce-event-validation/) helps you check what the website sends.
+Now check what you paid to get those orders to customers and handle the ones that came back.
 
-## 3. Subtract the cost of serving the order
-
-Revenue does not tell you what is available for marketing. Subtract the costs that rise with these orders.
-
-| Per original first order | Illustrative cost |
-|---|---:|
-| Product cost, net of verified recovery on returned stock | $32 |
-| Outbound delivery paid by the store | $8 |
-| Packaging, picking and fulfilment | $4 |
-| Payment and transaction fees actually retained by providers | $3 |
+| Bill | Average per first order |
+| --- | ---: |
+| Product cost after verified recovery on returned stock | $32 |
+| Delivery paid by the store | $8 |
+| Packaging, picking and fulfillment | $4 |
+| Payment and transaction fees the providers kept | $3 |
 | Return labels, inspection and handling | $3 |
-| **Total order costs** | **$50** |
+| **Order costs** | **$50** |
 
-**$86 retained revenue − $50 order costs = $36 before acquisition spending.** That $36 is the order's contribution: the money left to help pay marketing, overhead and profit. It is not net profit.
+The customer paid us $4 for shipping and the carrier charged us $8. Both amounts belong in the calculation. Offering free shipping would remove the first one. The carrier is unlikely to share our enthusiasm.
 
-Count shipping income and delivery cost separately. “Free shipping” removes the customer's charge; it does not remove your carrier bill. Keep refunded product value in the revenue section and return labels or handling in the cost section.
+[Shopify’s profit reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/profit-reports) depend on having a cost recorded when the item sold. Check for missing costs. Only credit returned inventory you can actually sell again, and make sure a write-off or chargeback loss hasn’t already come out of revenue. Include any separate fees once.
 
-If returned stock is genuinely sellable again, use a documented cost recovery. Do not assume every return recovers its full cost, or count a write-off twice. Include chargeback losses and fees where applicable without also subtracting a loss already included in revenue reversals. Ask your bookkeeper to confirm the treatment.
+## Here’s where the ad budget comes from
 
-Shopify's [profit report guidance](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/profit-reports) notes that product profit reporting depends on cost information recorded at the time of sale. Check missing costs before trusting the margin. For this budget decision, add the other order costs above rather than treating product gross profit as the full answer.
+Our $86 of revenue less $50 of order costs leaves **$36**. That’s the contribution before we pay to acquire the customer. We still have bills.
 
-![Illustrative first-order spending bridge: $86 retained revenue less $50 order costs leaves $36; less $6 other acquisition cost and $12 retained for overhead and profit leaves an $18 media ceiling.](/media/order-economics/spending-bridge.svg)
+For this example we’d like to keep $12 per first order for overhead and profit. That leaves $24 for the cost of winning the new customer. We’ve already committed $6 of that to campaign creative and agency fees.
 
-*All amounts are per original first order in the same example. The $12 is a chosen business allowance, not an industry benchmark.*
+**$86 − $50 − $6 − $12 = $18 available for ads.**
 
-## 4. Give the remaining money a job
+![From $86 in retained revenue, subtract $50 in order costs, $6 for other acquisition costs and $12 for the business to leave $18 for media.](/media/order-economics/spending-bridge.svg)
 
-You could spend the whole $36 acquiring the customer and leave nothing from that first order for rent, salaries or profit. That is a break-even limit before overhead, not a comfortable budget.
+If we spend the $25 we were considering, we’ll have $5 left for the business instead of $12. Multiply that $7 gap by 100 orders and you’re $700 short of the amount you meant to keep.
 
-In this example, the business wants to retain **$12 per first order** for overhead and profit. That leaves **$24 for total acquisition costs**.
+Choose your own allowance with the person responsible for the finances. Allocate shared creative and agency fees once, and write down how you divided them among campaigns. Keep anything you’ve already counted out of the overhead allowance.
 
-It also allocates **$6 per first order** to campaign creative and agency fees. Those costs are outside the media budget, so the remaining **media ceiling is $18 per first order**.
+If there’s nothing left for ads, take another look at the offer, the basket or delivery costs before raising the budget.
 
-> Media ceiling per first order = retained revenue − order costs − other acquisition costs − amount retained for overhead and profit.
+## Check the customer count
 
-Here, **$86 − $50 − $6 − $12 = $18**.
+A returning shopper who buys three times is still one person. That matters when you work out customer acquisition cost, usually shortened to CAC.
 
-Allocate shared creative and agency costs once, using a written rule. Do not charge the same fee to every channel and then add the channels together. Fixed overhead belongs in the business allowance unless you have deliberately allocated it elsewhere; avoid counting it twice.
+In our example there are 100 first orders and 100 new customers. Here’s how the whole group adds up if we spend right up to the limit.
 
-If the answer is zero or negative, the first order cannot fund paid media while meeting your chosen allowance. Review the offer, costs or allowance before buying more traffic. Do not turn a negative answer into a positive target by dropping an inconvenient cost.
+| What you want to know | Calculation | Answer |
+| --- | --- | ---: |
+| Ad spend per first order | $1,800 divided by 100 first orders | $18 |
+| Other acquisition costs per new customer | $600 divided by 100 customers | $6 |
+| Total acquisition cost per new customer | $2,400 divided by 100 customers | $24 |
+| Money left for overhead and profit | $8,600 less $5,000, $1,800 and $600 | $1,200 |
 
-## 5. Keep cost per order and customer acquisition cost separate
+Check $1,200 against the $12 you wanted to keep on each of 100 orders. If your own totals don’t match, go back to the export before changing a campaign.
 
-**Media cost per first order** is advertising spend divided by the first orders in the group. **Fully loaded customer acquisition cost**, or CAC, is the acquisition spending you have defined divided by distinct new customers. A repeat order is not another new customer.
+Use the store’s order and customer records for the counts. Two ad platforms can both take credit for one sale. If you can’t reliably split spending between new and returning customers, label your result as a storewide average. It won’t tell you which channel brought in each new customer or how many sales would have happened anyway.
 
-Our example happens to have 100 first orders and 100 new customers, so the denominators match:
+## Why two perfectly good reports can disagree
 
-- Media spend: $1,800 ÷ 100 first orders = **$18 per first order**.
-- Other acquisition costs: $600 ÷ 100 new customers = **$6 per new customer**.
-- Fully loaded CAC: ($1,800 + $600) ÷ 100 new customers = **$24**.
-- Money retained: $8,600 − $5,000 − $1,800 − $600 = **$1,200**, or **$12 per original first order**, before overhead and profit are paid.
+Return on ad spend, or ROAS, divides the purchase value you’re measuring by what you spent on ads. On our retained revenue basis, $86 divided by $18 is about **4.78 times**, or **478%**.
 
-In a real business, advertising spend may also support repeat orders and people who do not buy. Explain the allocation and call an unallocated storewide number a blended measure. Do not label it a channel's proven CAC.
+If your account received the original $100 as purchase value, that same $18 would show about 5.56 times. Same order. Same advertising bill. Which number did the store send?
 
-Two ad platforms can both claim the same sale. Adding those reported purchases does not produce a count of unique new customers. Use store order and customer records for that count, and state that attribution cannot prove how many sales the advertising caused.
+Use the [purchase event walkthrough](/blog/ga4-ecommerce-event-validation/) to follow a test order and compare the recorded value with the receipt. Check how shipping, tax, discounts and later refunds are treated. [Google’s Target ROAS guidance](https://support.google.com/google-ads/answer/6268637?hl=en) explains how that value affects bidding. I wouldn’t copy our 478% into a campaign without matching the numbers first.
 
-## 6. Translate the ceiling into a useful ROAS check
+Could you go lower? Give up the entire $12 allowance and the media limit becomes $30. That’s about **2.87 times** on $86. You’ve covered the $50 order cost and $6 in other acquisition expenses. There’s now nothing left from that order toward rent, salaries or profit.
 
-Return on ad spend, or ROAS, divides the purchase value being measured by media spend. Google explains that relationship in its [Target ROAS guidance](https://support.google.com/google-ads/answer/6268637?hl=en). The value you send is part of what determines the number you see.
+## Try the promotion before you pay for it
 
-On **this worksheet's retained-revenue basis**, $86 ÷ $18 gives about **4.78× ROAS**, or **478%**. That is the illustrative media ceiling translated into a revenue ratio. It is not a target to copy into an ad account that reports gross sales, tax, different refunds or a different customer mix.
+Open the downside example in the [calculator](/downloads/order-acquisition-calculator.xlsx). Leave the other inputs alone and try these changes one at a time.
 
-With the same $6 of other acquisition cost but **no $12 allowance**, the media-only break-even ceiling would be $30. That is $86 ÷ $30, or about **2.87× ROAS**, before overhead and profit. You can hit that ratio and still have no money left for the business.
+| What you change | New limit for ads |
+| --- | ---: |
+| Keep the original basket | $18 |
+| Give another $5 off | $13 |
+| Add $4 in refunds and $1 in return handling | $13 |
+| Give another $5 off and pay $2 more for delivery | $11 |
 
-Use ROAS as a cross-check on a defined calculation. It cannot replace the order costs, and a bidding target does not guarantee an achieved result.
+Now try the basket you expect people to buy. Maybe your bundle changes the product mix or pushes the box into a different shipping rate. If you’re launching a [Shopping campaign](/services/shopping-ads/), use the [Shopify launch checks](/blog/shopify-seo-launch-checklist/) to confirm that the price, product and checkout agree with the offer you just worked through.
 
-Before changing a [Shopping campaign](/services/shopping-ads/), check the product mix and feed as well. Our [Shopify launch guide](/blog/shopify-seo-launch-checklist/) covers the store and product-data foundations; an affordable order still needs a working checkout.
+## A twelve-point check before you raise the budget
 
-## 7. Test the offer before you scale it
+Bring the [worksheet](/downloads/order-acquisition-worksheet.pdf) to the meeting. Mark each line as you work through it. If something needs fixing, write down who’ll come back with the answer.
 
-The calculator includes a downside scenario. Keep the allowance and other acquisition costs visible while changing the parts of the offer that move.
+1. **Scope.** Which dates, currency, time zone, orders and customers are in the calculation?
+2. **Order quality.** Did you remove tests and duplicates, and account for cancellations, unpaid orders and their costs?
+3. **Revenue.** Did you count discounts and refunds once, exclude tax and duties and include only the shipping income you kept?
+4. **Returns.** Have you matched refunds to the original purchases and allowed enough time for returns?
+5. **Costs.** Can you find the product, packing, delivery, payment, return and chargeback costs on a bill or in a record?
+6. **Recovery.** Which returned items can you sell again? Have you counted each recovery and loss just once?
+7. **Acquisition.** Where did you allocate shared creative and agency fees?
+8. **Denominators.** Did you count first orders and distinct new customers separately, using the store records?
+9. **Allowance.** Is the amount left for the business enough to cover the overhead and profit you agreed on?
+10. **Reconciliation.** Do the per-order figures multiply back to the totals?
+11. **Downside.** Does the offer still work if delivery or returns cost more? When would you stop?
+12. **Ownership.** Who checks the numbers each week and again after returns close?
 
-| Change from the example | Revised media ceiling |
-|---|---:|
-| No change | $18 |
-| Another $5 discount, with other inputs unchanged | $13 |
-| Another $4 in product refunds plus $1 in return handling | $13 |
-| Another $5 discount and $2 in outbound delivery | $11 |
+Start below the limit. If a new offer has you estimating a few numbers, mark them on the sheet and choose a date to swap them for the actual bills and refunds.
 
-These are simple sensitivity tests, not forecasts. A promotion can change conversion rate, order value and product mix as well. Calculate from the expected basket, then check the actual orders.
+If you’re happy to lose money on a first order because customers come back, bring the repeat orders, their costs and the time it took to earn the money back. Agree on the cash you’re willing to risk and how long you’ll wait.
 
-Do not fund today's budget with repeat purchases you have not demonstrated. If the business deliberately accepts a first-order loss, agree the cash limit, payback deadline and evidence for repeat-order contribution. Revenue alone is not payback.
-
-## Sign off the number, then review the orders
-
-Before using the ceiling, complete these checks. The downloadable PDF gives you a place to record the evidence and the person responsible.
-
-1. **Scope:** the dates, currency, timezone and original order/customer counts are written down.
-2. **Order quality:** duplicates, tests, unpaid orders and cancellations have a stated treatment; their real costs are not silently lost.
-3. **Revenue:** discounts and refunds are included once; tax and duties are excluded; shipping income is net of shipping refunds.
-4. **Returns:** later refunds are matched to original orders, with a stated return-maturity date or clearly labelled estimate.
-5. **Costs:** product, delivery, fulfilment, fees, returns and applicable chargeback losses are covered; missing costs remain visible.
-6. **Recovery:** returned inventory recovery is supported and no refund, fee or write-off is counted twice.
-7. **Acquisition:** media and other acquisition costs are separate, with shared-cost allocation documented.
-8. **Denominators:** first orders and distinct new customers are counted separately; platform attribution totals are not added together.
-9. **Allowance:** finance has agreed what must remain for overhead and profit, and checked that it is sufficient for the business.
-10. **Reconciliation:** the per-order figures multiplied by the original order count match the group totals; differences have explanations.
-11. **Downside:** the offer still works under a realistic discount, delivery and return scenario, or has an explicit stop condition.
-12. **Ownership:** someone owns the weekly check and the review after the return window; any planned loss has a cash limit and payback deadline.
-
-Start with a controlled budget below the ceiling, not an automatic instruction to spend up to it. Review the actual retained revenue, costs and customer mix each week. Recheck after returns mature and after a meaningful change to price, delivery or the offer.
-
-If the totals do not reconcile, hold the increase and fix the inputs. If the economics no longer work, the answer may be a better basket, a delivery change or a different promotion. More advertising is only one option.
-
-Bring the [calculator](/downloads/order-acquisition-calculator.xlsx) and [worksheet](/downloads/order-acquisition-worksheet.pdf) to that conversation. A clear spending limit gives your store team, finance lead and agency something useful to agree on before the next campaign goes live.`,
+Otherwise, give your ad manager the number that works on the first box you ship. In our little store, I’d bring the $18 limit and the proposed $25 spend to the same meeting. We’ve got seven dollars to find before we order more boxes.`,
 }
 ];
