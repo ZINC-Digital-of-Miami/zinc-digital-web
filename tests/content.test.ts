@@ -42,3 +42,11 @@ test('page modification comes from its actual saved snapshot rather than bulk pu
  assert.equal(result.routes[0].modified,'2026-10-10T12:00:00Z');
  assert.equal(publishedContent([route],[],[{live:{path:'/'},live_at:'2026-10-16T12:00:00Z'}],[]).routes[0].modified,undefined);
 });
+
+test('A stale published snapshot cannot restore a removed article or its route',()=>{
+ const slug='turn-subject-expertise-into-an-article-cluster';
+ const live={slug,origin:'admin',status:'published',primary_service:'seo',layer:'Demand',title:'Retired',published_at:'2026-11-06T15:00:00Z'};
+ const {posts,routes}=publishedContent([],[],[],[{live}]);
+ assert.deepEqual(posts,[]);
+ assert.deepEqual(routes,[]);
+});

@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { retiredArticlePaths } from './src/data/retired-articles.ts';
 import { redirects, retiredPaths } from './src/data/redirects.ts';
 import { adminThemeHash } from './src/lib/admin-theme.ts';
 import {analyticsEnabled, googleTagScript, clarityScript} from './src/lib/analytics.ts';
@@ -58,7 +59,7 @@ const vercelRedirects = { name: 'zinc-vercel-redirects', hooks: {
     const rest = cfg.routes.filter((r) => !isRedirect(r));
     const at = rest.findIndex((r) => r.status === 308);
     const escape = (path) => path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const gone = retiredPaths.map((path) => ({src: '^' + escape(path.replace(/\/$/, '')) + '/?$', dest: '/404.html', status: 410, headers: {'X-Robots-Tag':'noindex, nofollow'}}));
+    const gone = [...retiredArticlePaths, ...retiredPaths].map((path) => ({src: '^' + escape(path.replace(/\/$/, '')) + '/?$', dest: '/404.html', status: 410, headers: {'X-Robots-Tag':'noindex, nofollow'}}));
     rest.splice(at < 0 ? 0 : at, 0, ...redirects, ...gone, ...markdownRoutes(publicAgentPaths));
     await writeFile(file, JSON.stringify({ ...cfg, routes: rest }, null, 2));
   },
