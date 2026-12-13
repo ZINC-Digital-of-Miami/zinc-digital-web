@@ -1,9 +1,12 @@
+import {retiredArticleSlug} from '../data/retired-articles.ts';
 import {proposalPillar} from './proposal-pillar.ts';
 import type {Post,Route,Layer} from '../data/site';
 type Snapshot={live:Record<string,any>|null;live_at?:string|null};
 export function publishedContent(repoRoutes:Route[],repoPosts:Post[],pages:Snapshot[],rows:Snapshot[]) {
   const pageMap=new Map(pages.filter(x=>x.live).map(x=>[x.live!.path,x.live!]));
   const postMap=new Map<string,Record<string,any>>(rows.filter(x=>x.live).map(x=>[x.live!.slug,{...x.live!,live_at:x.live_at}]));
+  // A published admin snapshot can outlive the article removed from the site.
+  postMap.delete(retiredArticleSlug);
   const posts:Post[]=repoPosts.filter(p=>postMap.get(p.slug)?.status!=='draft').map(p=>{
     const live=postMap.get(p.slug);if(!live)return p;
     const modified=live.updated_at&&Number.isFinite(Date.parse(live.updated_at))&&Date.parse(live.updated_at)>Date.parse(p.modifiedGmt||p.dateGmt)?live.updated_at:p.modifiedGmt;

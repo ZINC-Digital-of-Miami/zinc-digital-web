@@ -5,7 +5,6 @@ import type { ArticleIllustration } from './article-illustrations.ts';
 
 const topicArtwork: Record<string, ArticleIllustration> = {
   'scope-first-business-app-workflow': {asset:'article-service-visit',alt:'A tablet shows visit V-101 still assigned at a locked gate. The worksheet shows how the technician can return it to dispatch.'},
-  "turn-subject-expertise-into-an-article-cluster": {asset:"article-expertise-cluster",alt:"Pale and smoked oak samples beside a tablet showing guides to comparing finishes and approving a sample, with a blank sign-off slip."},
   "what-ai-discovery-changes-editorial-plan": {"asset": "article-ai-editorial-planning", "alt": "An open black editorial folio, clipped source notes and a paper calendar beside a laptop on a light studio desk."},
   "what-can-you-afford-to-spend-on-an-order": {asset:"article-order-economics",alt:"Light studio still life with a packed ecommerce order, black laptop, calculator and label printer beside an order-cost worksheet."},
   "build-a-content-hub-people-can-use": {asset:"article-content-hub",alt:"Studio view of a tablet displaying a customer guide, surrounded by editorial planning cards, a black notebook and a white mug."},

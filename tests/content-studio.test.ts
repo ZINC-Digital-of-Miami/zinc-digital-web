@@ -14,10 +14,10 @@ test('previous-only queries remain visible as unavailable current observations',
 test('large rank inventory produces bounded relevant model context',()=>{const inventory=Array.from({length:200},(_,i)=>({slug:'article-'+i,title:'Article '+i,service:'seo'}));const ranks=inventory.map(p=>({key:'content_studio:ranks:'+p.slug,value:{slug:p.slug,rows:Array.from({length:1000},(_,i)=>({query:'query '+i,impressions:i,position:5}))}}));const evidence=modelEvidence(ranks,inventory,'seo','article-199');assert.equal(evidence.ranks.length,8);assert.equal(evidence.ranks[0].slug,'article-199');assert.ok(JSON.stringify(evidence).length<50000);});
 
 import {assertHandoff} from '../src/lib/content-studio/model.ts';
-test('Wendy hold blocks even a fully documented review and incomplete manuscripts cannot be handed off',()=>{
+test('Removed articles and incomplete manuscripts cannot be handed off even after review',()=>{
  const d=emptyDraft('turn-subject-expertise-into-an-article-cluster');d.title='Reviewed';d.body='Complete manuscript';
  for(const check of Object.values(d.checks)){check.status='pass';check.evidence='Reviewed exact version';}
- assert.throws(()=>assertHandoff(d),/separate owner approval hold/);
+ assert.throws(()=>assertHandoff(d),/permanently removed/);
  d.slug='another-article';assert.doesNotThrow(()=>assertHandoff(d));
  d.checks.voice.status='fail';assert.throws(()=>assertHandoff(d),/Complete every review/);
  d.checks.voice.status='pass';d.body=' ';assert.throws(()=>assertHandoff(d),/manuscript/);
