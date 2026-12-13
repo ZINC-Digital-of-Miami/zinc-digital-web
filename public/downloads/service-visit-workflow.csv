@@ -1,10 +1,16 @@
 Record,Visit ID,Starting state,Role,Action,Information needed,Expected result,Observed result,Next owner
 Example,V-101,New,Dispatcher,Log request,Site and work and time window,One requested visit,,Dispatcher
-Example,V-101,Requested,Dispatcher,Assign technician,Available technician,One visit on the assigned schedule,,Technician
-Example,V-101,Assigned,Technician,Return to dispatch,Locked gate,Open request with the reason and no completion,,Dispatcher
-Example,V-101,Requested,Dispatcher,Assign again,New time window,Same ID and earlier attempt visible,,Technician
-Example,V-101,Assigned,Technician,Tap Complete twice,Work performed,One completion with technician and time,,Office
-Example,V-102,Reassigned,Former technician,Attempt an edit from the old screen,Updated assignee,Change refused and new assignment intact,,New technician
+Example,V-101,Requested,Dispatcher,Assign technician A,Available technician,One visit on A’s schedule,,Technician A
+Example,V-101,Assigned,Technician A,Return to dispatch,Locked gate,One open request with the reason and no completion,,Dispatcher
+Example,V-101,Returned,Office,Check billing queue,Same visit ID,Nothing ready to bill,,Dispatcher
+Example,V-101,Returned,Dispatcher,Rebook with technician A,New time window,Same ID and earlier attempt visible,,Technician A
+Example,V-101,Assigned,Technician A,Tap Complete twice,Work performed,One completion with technician and time,,Office
+Example,V-101,Completed,Office,Refresh billing queue,Completion and visit history,One billable visit and one earlier attempt,,Office
+Example,V-102,Requested,Dispatcher,Assign technician A,New visit ID,A sees the new visit,,Technician A
+Example,V-102,Assigned to A,Technician A,Leave the visit open,Visit details on the phone,Original screen remains open,,Dispatcher
+Example,V-102,Assigned to A,Dispatcher,Reassign to technician B,Second technician,B now owns the visit,,Technician B
+Example,V-102,Reassigned,Technician A,Save from the old screen,Earlier assignment,Change refused,,Technician B
+Example,V-102,Reassigned,Technician B,Refresh the schedule,Reassigned visit,Visit assigned to B without the old edit,,Technician B
 Your test,,,,,,,,
 Your test,,,,,,,,
 Your test,,,,,,,,

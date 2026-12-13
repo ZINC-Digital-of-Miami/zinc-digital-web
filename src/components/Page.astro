@@ -1,8 +1,11 @@
 ---
+import CasePagePairs from './CasePagePairs.astro';
 import SubscriptionSignup from './SubscriptionSignup.astro';
 import BeforeAfter from './BeforeAfter.astro';
 import DeviceComposition from './DeviceComposition.astro';
 import ClientMaterialCase from './ClientMaterialCase.astro';
+import CarlaCase from './CarlaCase.astro';
+import SearchCase from './SearchCase.astro';
 import PageRail from "./PageRail.astro";
 import {serviceEditorial,serviceLayerIntroductions} from '../data/service-editorial';
 import ServicesVisual from "./ServicesVisual.astro";
@@ -67,6 +70,7 @@ const serviceScene = svc ? ({'web-design':'build-uos', apps:'intelligence-uos', 
 const serviceCaseHref = serviceCase ? '/work/' + serviceCase.slug + '/' + (svc?.slug === 'apps' ? '#operations-app' : svc?.slug === 'web-design' ? '#website' : svc?.layer === 'Demand' && serviceCase.slug === 'summit-marine-development' ? '#work-demand' : '') : '';
 const laneScenes: Record<string,string> = {Build:'build-uos', Demand:'demand-summit', Intelligence:'intelligence-fusion'};
 const study = t === 'case' ? caseBy(route.slug!) : null;
+const searchCase = study && ['meade-tractor','general-shale'].includes(study.slug);
 const profile = t === 'author' ? authors.find(a=>a.id===route.slug)! : null;
 const authorPosts = profile ? posts.filter(p=>authorFor(p.author.name)?.id===profile.id) : [];
 const post = t === 'article' ? posts.find((p) => p.slug === route.slug)! : null;
@@ -238,7 +242,9 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
 
 {study && <><CaseStudyHero study={study} /><PageRail path={route.path} title={route.title} /><div id="case-story" class="case-story-anchor"></div></>}
 
-{study && ['carla-funk-photography','ballad-health','meade-tractor','general-shale'].includes(study.slug) && <ClientMaterialCase study={study} />}
+{study && searchCase && <SearchCase study={study} />}
+{study?.slug === 'carla-funk-photography' && <CarlaCase study={study} />}
+{study?.slug === 'ballad-health' && <ClientMaterialCase study={study} />}
 {study?.slug === 'felon-motorwerk' && <FelonCase />}
 {study?.slug === 'miami-tactical' && <MiamiTacticalCase />}
 {study?.slug === 'las-vegas-safety' && <LasVegasSafetyCase />}
@@ -259,7 +265,10 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
   </div></section>}
   {study.slug === 'us-oil-solutions' && <section class="p-band thin c-original-website" id="original-website" aria-labelledby="originalWebsiteTitle"><div class="wrap p-split"><div class="rv"><span class="kick">Public website / First build</span><h2 class="disp p-sec" id="originalWebsiteTitle">The first website.</h2></div><div class="rv"><p class="p-body">Service pages for fryer-oil management, filtration, fresh-oil delivery and used-oil pickup, supported by Las Vegas search content and inquiry paths.</p><p class="lab">First website · ZINC Digital</p><a class="arrow" href="https://web.archive.org/web/20220930171133/https://www.usoilsolutions.com/" target="_blank" rel="noopener noreferrer">View the historical website archive </a></div></div></section>}
   {study.slug === 'us-oil-solutions' && <section class="p-band thin studio-dark" id="operations-app"><div class="wrap"><span class="kick">Build + Intelligence / Standalone operations app</span><h2 class="disp p-sec">The field operation.</h2><p class="p-body">A dedicated application for technicians and supervisors: restaurant assignments, scheduled visits, fryer-service history and operational reporting.</p><CaseScene name="intelligence-uos" alt="U.S. Oil Solutions standalone operations app on mobile and tablet devices; identifying details removed" caption="Operations app / Technician and supervisor workflows. This is separate from the public website." /></div></section>}
-  {study.slug === 'summit-marine-development' && <section class="p-band thin" data-case-pages="summit-marine-development"><div class="wrap"><span class="kick">Website / ZINC engagement</span><h2 class="disp p-sec">The ZINC-built website.</h2><p class="p-body">Retained artwork from the website ZINC built for Summit Marine Development. This past engagement also included its brand identity, service content and advertising.</p><CaseImage k="smd-hero" alt="Retained Summit Marine Development website presentation from the ZINC engagement" sizes="(max-width:760px) 92vw, 1100px" quality={95} /><p class="p-muted">The business’s later website is outside this engagement and is not presented here as ZINC’s work.</p></div></section>}
+  {study.slug === 'summit-marine-development' && <section class="p-band thin" data-case-pages="summit-marine-development"><div class="wrap"><span class="kick">Website / ZINC engagement</span><h2 class="disp p-sec">The ZINC-built website.</h2><p class="p-body">Retained artwork from the website ZINC built for Summit Marine Development. This past engagement also included its brand identity, service content and advertising.</p><div class="summit-site-images" data-gallery-group>
+      <figure><CaseImage k="smd-hero" alt="Summit Marine Development website presentation from the ZINC engagement" sizes="(max-width:760px) 92vw, 50vw" quality={95} /><figcaption class="lab">Summit Marine / Website presentation</figcaption></figure>
+      <figure><CaseImage k="smd-cover" alt="ZINC’s waterfront construction homepage for Summit Marine Development on a laptop" sizes="(max-width:760px) 92vw, 34vw" quality={95} /><figcaption class="lab">Homepage / Laptop view</figcaption></figure>
+    </div><p class="p-muted">The business’s later website is outside this engagement and is not presented here as ZINC’s work.</p></div></section>}
   {study.slug === 'us-oil-solutions' && <section class="p-band thin"><div class="wrap"><span class="kick">Website / Existing and next</span><h2 class="disp p-sec">From the first site to the next.</h2><p class="p-body">The first website covers the individual services. The second, still in development, explains the complete program from fresh-oil delivery through collection.</p><BeforeAfter before="uos-existing-comparison" after="uos-upgrade-comparison" beforeName="Existing" afterName="Upgrade" beforeLabel="Existing · Live site" afterLabel="Upgrade · In progress" beforeAlt="U.S. Oil Solutions website built by ZINC" afterAlt="New U.S. Oil Solutions website in development">Captured from the <a href="https://www.usoilsolutions.com/" target="_blank" rel="noopener noreferrer">live website </a> and the <a href="https://usos-website-blush.vercel.app/" target="_blank" rel="noopener noreferrer">upgrade preview </a>.</BeforeAfter></div></section>}
   {study.slug === 'the-lampstand-va' && <section class="p-band thin" id="website-upgrade"><div class="wrap"><span class="kick">Website / Existing and next</span><h2 class="disp p-sec">Four years of support. A new design.</h2><p class="p-body">We continue to support the existing site while The Lampstand reviews an updated design for its programs and community resources.</p><BeforeAfter before="case-lampstand-home-desktop" after="lampstand-upgrade-concept" beforeName="Existing" afterName="Concept" beforeLabel="Existing website" afterLabel="Warm editorial · Concept" beforeAlt="The Lampstand website built by ZINC" afterAlt="Warm editorial desktop concept for The Lampstand website upgrade" aspectRatio="1440 / 1000" afterCrop={{left:32,top:38,width:1034}}>Existing website compared with the warm editorial design concept. <a href="https://lampstand-design-review.zincdigital.chatgpt.site/#warm-editorial" target="_blank" rel="noopener noreferrer">Explore the upgrade design review </a>. The upgrade is in progress.</BeforeAfter></div></section>}
   <CasePresentations slug={study.slug} />
@@ -270,7 +279,13 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
   {websiteImages.length > 0 && <section class="p-band c-new-website" id="website" aria-labelledby="newWebsiteTitle"><div class="wrap">
     <div class="p-split"><div class="rv"><span class="kick">Public website / Second build · In progress</span><h2 class="disp p-sec" id="newWebsiteTitle">The new website.</h2></div><div class="rv"><p class="p-body">A second public website is being built around the complete oil-management program: filtration, top-offs, fresh-oil delivery, oil changes and used-oil collection.</p><p class="p-body p-muted">These desktop and mobile designs show the website in development. The technician and supervisor app is a separate product.</p><a class="arrow" href="https://usos-website-blush.vercel.app/" target="_blank" rel="noopener noreferrer">Preview the website in development </a></div></div>
     <CaseScene name="build-uos" alt="U.S. Oil Solutions new public website on laptop and phone screens" caption="Public website / Second build in development. Desktop and mobile website views." />
-    <CaseScreens presentation={caseScreens[study.slug]} projectName={study.title} /><details class="case-archive"><summary>Additional website captures</summary><div class="c-website-screens">{websiteImages.map(k => <figure class:list={['c-website-screen rv', { phone: isPhone(k) }]}><div class="c-shot-status">New website <span>In progress</span></div><div class="c-website-view"><Img k={k} alt={study.title + ' — ' + cap(k)} sizes={isPhone(k) ? '(max-width: 600px) 70vw, 300px' : '(max-width: 900px) 90vw, 900px'} /></div><figcaption class="lab">{cap(k)}</figcaption></figure>)}</div></details>
+    <CaseScreens presentation={caseScreens[study.slug]} projectName={study.title} />
+    <CasePagePairs title="From fresh oil delivery to used oil pickup." pages={[
+      ['uos-program','The complete program','https://usos-website-blush.vercel.app/services/total-oil-management/','U.S. Oil Solutions’ fryer oil management program'],
+      ['uos-delivery','Fresh oil delivery','https://usos-website-blush.vercel.app/services/oil-delivery/','Fresh oil delivery page for commercial kitchens'],
+      ['uos-recycling','Used oil pickup','https://usos-website-blush.vercel.app/services/used-oil-recycling/','Used cooking oil pickup and recycling page'],
+    ]}/>
+    <details class="case-archive"><summary>Additional website captures</summary><div class="c-website-screens">{websiteImages.map(k => <figure class:list={['c-website-screen rv', { phone: isPhone(k) }]}><div class="c-shot-status">New website <span>In progress</span></div><div class="c-website-view"><Img k={k} alt={study.title + ' — ' + cap(k)} sizes={isPhone(k) ? '(max-width: 600px) 70vw, 300px' : '(max-width: 900px) 90vw, 900px'} /></div><figcaption class="lab">{cap(k)}</figcaption></figure>)}</div></details>
   </div></section>}
   {study.slug === 'bear-claw-usa' && <BearClawSystems number={sec.systems} />}
   {study.slug === 'summit-marine-development' && <SummitBrand />}
@@ -279,7 +294,7 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
   {study.quote && <section class="p-band thin"><div class="wrap p-split"><div class="rv"><span class="kick">{sec.quote} / In their words</span><h2 class="disp p-sec">{study.quote.who}</h2><p class="lab" style="margin:10px 0 0">{study.quote.org}</p></div><div class="rv"><blockquote class="p-body c-quote" style="margin:0">“{study.quote.text}”</blockquote></div></div></section>}
 </>)}
 
-{study && <section class="p-band thin"><div class="wrap"><span class="kick">Plan a similar project</span><p>Explore the services behind this work: {(study.services.length ? study.services : ['web-design']).map((slug, i) => <>{i > 0 && ', '}<a href={'/services/'+slug+'/'}>{svcBy(slug).title}</a></>)}.</p><p><a class="arrow" href={link('/contact/', {service: study.services[0] || 'web-design'})}>Request a proposal for your project</a></p></div></section>}
+{study && !searchCase && <section class="p-band thin"><div class="wrap"><span class="kick">Plan a similar project</span><p>Explore the services behind this work: {(study.services.length ? study.services : ['web-design']).map((slug, i) => <>{i > 0 && ', '}<a href={'/services/'+slug+'/'}>{svcBy(slug).title}</a></>)}.</p><p><a class="arrow" href={link('/contact/', {service: study.services[0] || 'web-design'})}>Request a proposal for your project</a></p></div></section>}
 {study && <CaseStudyFooter study={study} />}
 
 {t === 'about' && (<>
@@ -340,4 +355,10 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
 
 <style is:global>
 .p-art{position:relative}.p-art h2 a::after,.p-art h3 a::after{content:"";position:absolute;inset:0}.p-art:focus-within{outline:2px solid var(--ink);outline-offset:6px}
+  .summit-site-images{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,65px);margin-block:30px}
+  .summit-site-images figure{margin:0;min-width:0}
+  .summit-site-images .case-image{display:grid;place-items:center;aspect-ratio:1.22;background:white;padding:3%}
+  .summit-site-images img{width:100%;height:100%;object-fit:contain}
+  .summit-site-images figcaption{margin-top:14px}
+  @media(max-width:760px){.summit-site-images{grid-template-columns:1fr}}
 </style>

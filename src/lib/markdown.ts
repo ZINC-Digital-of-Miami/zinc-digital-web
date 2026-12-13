@@ -14,10 +14,19 @@ export function renderMarkdown(body:string):string { return markdown.parse(body)
 export function renderArticleMarkdown(body:string) {
   const sections: {id:string;label:string}[] = [];
   const text = (node:DefaultTreeAdapterMap['node']):string => node.nodeName === '#text' ? (node as DefaultTreeAdapterMap['textNode']).value : 'childNodes' in node ? node.childNodes.map(text).join('') : '';
-  const html = renderMarkdown(body).replace(/<table>/g, '<table tabindex="0" aria-label="Article table; scroll horizontally for additional columns">').replace(/<h([2-6])>([\s\S]*?)<\/h\1>/g, (_,level,inner) => {
+  const plain = (html:string) => text(parseFragment(html)).replace(/\s+/g,' ').trim();
+  let tableCount = 0;
+  const html = renderMarkdown(body).replace(/<h([2-6])>([\s\S]*?)<\/h\1>|<table>([\s\S]*?)<\/table>/g, (element,level,inner,rows:string|undefined) => {
+    if (rows !== undefined) {
+      const id = 'article-table-'+(++tableCount);
+      const columns = [...rows.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map(match=>plain(match[1])).filter(Boolean);
+      const name = [sections.at(-1)?.label,columns.join(', ')].filter(Boolean).join(' — ') || 'Table '+tableCount;
+      const cells = rows.replace(/<th\b/g,'<th scope="col"');
+      return `<table id="${id}" tabindex="0" aria-label="${escape(name)}" aria-description="Scroll horizontally to see additional columns on narrow screens.">${cells}</table>`;
+    }
     const id='article-section-'+sections.length;
-    const label=text(parseFragment(inner)).trim();
-    if (!label) return `<h${level}>${inner}</h${level}>`;
+    const label=plain(inner);
+    if (!label) return element;
     sections.push({id,label});
     return `<h${level} id="${id}">${inner}</h${level}>`;
   });

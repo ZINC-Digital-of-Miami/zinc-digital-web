@@ -1,0 +1,294 @@
+---
+import CasePagePairs from './CasePagePairs.astro';
+import BeforeAfter from './BeforeAfter.astro';
+import CaseNumber from './CaseNumber.astro';
+import LVSImage from './LVSImage.astro';
+import type { Case } from '../data/site';
+
+interface Props { study: Case }
+const { study } = Astro.props;
+const studio = [
+  ['galleries', 'Choose a gallery', 'Carla opens Family. Each gallery has its own cover and collection, so she can see where the photographs will appear.'],
+  ['library', 'Keep a photo library', 'She can upload a batch once, then look up a photograph by its filename when she needs it again.'],
+  ['picker', 'Add an existing photograph', 'The library opens over the gallery. Carla can pick the photographs she wants without leaving her draft.'],
+  ['edit', 'Decide which frame leads', 'She can drag a photograph into place, set the cover, adjust the focus and write a description for someone using a screen reader.'],
+];
+const publicPages = [
+  ['portfolio-live','The portfolio','Photographs from different collections with the category filters above them'],
+  ['about-live','Meet Carla','Carla introduces herself with a portrait of her holding a camera'],
+  ['services-live','The experience','Photography sessions and services on Carla’s website'],
+  ['christmas-sessions-live','Christmas sessions','A seasonal session page with a portrait beside the Christmas tree'],
+];
+const galleries = [
+  ['family','Family'], ['wedding','Wedding'], ['children','Children'], ['couples','Couples'],
+  ['maternity','Maternity'], ['senior','Senior'], ['christmas','Christmas'], ['pets','Pets'],
+  ['formal-events','Formal Events'], ['specialty','Specialty'], ['band-group','Band / Group'],
+];
+const directions = [
+  ['heirloom','Heirloom'], ['modern-muse','Modern Muse'], ['blue-ridge','Blue Ridge'],
+];
+const studies = [
+  ['brand-study','Typography, color and marks'], ['portfolio-experience','Portfolio and collections'],
+  ['meet-connect','Meet Carla and get in touch'], ['portfolio-manager','Early Portfolio Studio design'],
+];
+const prints = [
+  {
+    landscapes: [
+      ["0895","A family of four together in a field with hills in the distance"],
+      ["0290","Two newborns tucked together in a white blanket"],
+      ["4806","A young child holding two hands on a brick path"],
+      ["3804","A shepherd dog beneath autumn leaves"],
+    ],
+    portraits: [
+      ["0461","A woman in a lavender dress walking through wildflowers"],
+      ["0942","A girl jumping above a hillside meadow"],
+      ["2525","A family of three on a tree-lined path"],
+    ],
+  },
+  {
+    portraits: [
+      ["5425","A bride on a staircase with her veil trailing down the steps"],
+      ["2406","A woman with a clear umbrella in a flower garden"],
+      ["2219","Studio portrait of a woman adjusting her glasses"],
+    ],
+    landscapes: [
+      ["0269","A couple smiling at one another against autumn trees"],
+      ["1714","A couple overlooking the mountains at sunset"],
+      ["9196","A couple beside the water in soft evening light"],
+      ["4143","A couple in a meadow with a long blue maternity gown spread across the grass"],
+    ],
+  },
+];
+const marks = [
+  ['brand-signature-dark','Website signature'], ['logo-white','White signature with a heart'],
+  ['logo','Original pink wordmark'], ['logo-heart','Camera and heart'],
+  ['brand-carla-funk-logo','Full name'], ['brand-carla-signature','First name'],
+  ['shutter','Shutter and heart'], ['brand-round-mark','Initials in a circle'],
+];
+const third = '(max-width: 700px) 90vw, (min-width: 1540px) 455px, 29vw';
+const half = '(max-width: 700px) 90vw, (min-width: 1540px) 700px, 44vw';
+---
+<article class="carla" data-case-pages={study.slug}>
+  <div class="wrap">
+    <section id="image-manager" aria-labelledby="studio-title" data-gallery-group>
+      <div class="lead">
+        <div>
+          <p class="label"><CaseNumber value={1}/> Custom admin / Portfolio Studio</p>
+          <h2 id="studio-title">Straight into the Family gallery.</h2>
+          <p>{study.situation}</p>
+          <p>In Portfolio Studio, Carla can open <strong>Family</strong> and upload photographs straight into that gallery. She decides which portrait leads and when the public sees it.</p>
+          <a class="visit" href={study.url+'portfolio/'}>Visit Carla’s portfolio <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <LVSImage k="carla-studio-upload" alt="Carla’s Portfolio Studio with the Family collection selected and the upload area inside the gallery" sizes="(max-width: 960px) 91vw, (min-width: 1540px) 865px, 54vw" />
+          <figcaption>Family / Upload and add to this gallery</figcaption>
+        </figure>
+      </div>
+      <p class="note">These Studio screens demonstrate the private editor with public photographs and sample filenames. Select a screen to enlarge it.</p>
+      <div class="pair">
+        {studio.map(([key,title,copy]) => <figure>
+          <LVSImage k={'carla-studio-'+key} alt={'Portfolio Studio — '+title} sizes={half}/>
+          <figcaption><h3>{title}</h3><p>{copy}</p></figcaption>
+        </figure>)}
+      </div>
+      <div class="review">
+        <div>
+          <h3>See the set together before it goes live.</h3>
+          <p>The first portrait may look right on its own. Put it beside the next four and Carla might choose a different opener. She can save the draft, preview the sequence and change the order before she publishes the gallery.</p>
+        </div>
+        <figure>
+          <LVSImage k="carla-studio-preview" alt="Family gallery draft showing five portraits together in the private preview" sizes={half}/>
+          <figcaption>Desktop / Preview draft</figcaption>
+        </figure>
+        <figure>
+          <LVSImage k="carla-studio-phone" alt="Family gallery settings and the collection field on a phone" sizes="(max-width: 700px) 42vw, 17vw" widths={[320,480]}/>
+          <figcaption>Mobile / Gallery</figcaption>
+        </figure>
+        <figure>
+          <LVSImage k="carla-studio-phone-edit" alt="Carla’s mobile controls for moving a family portrait, choosing the cover and editing its description" sizes="(max-width: 700px) 42vw, 17vw" widths={[320,480]}/>
+          <figcaption>Mobile / Photo</figcaption>
+        </figure>
+      </div>
+      <CasePagePairs title="From the Family gallery to an inquiry." pages={[
+        ['carla-family-page','See the published Family gallery',study.url+'family/','The Family gallery with the portraits from the Studio preview'],
+        ['carla-contact-page','See the inquiry form',study.url+'contact/','Carla’s session inquiry form with space for a family to describe their plans'],
+      ]}/>
+    </section>
+    <section id="website" aria-labelledby="site-title">
+      <div class="intro">
+        <div><p class="label"><CaseNumber value={2}/> Website / 2025 to 2026</p>
+        <h2 id="site-title">What her clients see.</h2></div>
+        <div><p>In November 2026 we launched the new website with eleven collections. A family looking for a photographer can go straight to family portraits, meet Carla and see what a session involves.</p>
+        <a class="visit" href={study.url}>Visit Carla Funk Photography <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <BeforeAfter before="carla-home-desktop" after="carla-home-live-desktop" beforeName="2025" afterName="2026"
+        beforeLabel="2025" afterLabel="2026" beforeAlt="Carla Funk Photography’s 2025 homepage with a wedding party outdoors"
+        afterAlt="The November 2026 homepage with a family portrait beside the introduction" aspectRatio="1440 / 1000" />
+      <div class="pair public" data-gallery-group>
+        {publicPages.map(([key,name,alt]) => <figure>
+          <LVSImage k={'carla-'+key} alt={alt} sizes={half}/><figcaption>{name}</figcaption>
+        </figure>)}
+      </div>
+      <details>
+        <summary>Explore all 11 portfolio collections</summary>
+        <div class="thirds" data-gallery-group>
+          {galleries.map(([key,name]) => <figure>
+            <LVSImage k={'carla-portfolio-'+key} alt={name+' collection selected in Carla Funk Photography’s public portfolio'} sizes={third} widths={[480,960]}/>
+            <figcaption>{name}</figcaption>
+          </figure>)}
+        </div>
+      </details>
+      <details>
+        <summary>Compare the tablet and phone layouts</summary>
+        <div class="devices" data-gallery-group>
+          {['tablet','mobile'].map(device => <div class="pair">
+            {['2025','2026'].map(year => <figure>
+              <LVSImage k={'carla-home-'+(year==='2026'?'live-':'')+device} alt={'Carla’s '+year+' homepage on '+(device==='tablet'?'a tablet':'a phone')} sizes="(max-width: 700px) 42vw, 25vw" widths={[390,640]}/>
+              <figcaption>{year} / {device === 'tablet' ? 'Tablet' : 'Phone'}</figcaption>
+            </figure>)}
+          </div>)}
+        </div>
+      </details>
+    </section>
+    <section id="upgrade" aria-labelledby="design-title" data-gallery-group>
+      <div class="intro"><div>
+        <p class="label"><CaseNumber value={3}/> Design review</p>
+        <h2 id="design-title">Three ways to frame the same work.</h2>
+      </div><div>
+        <p>Heirloom puts a single portrait beside a quiet introduction. Modern Muse leads with a wide photograph. Blue Ridge sets the words over the landscape. Showing the desktop and phone together gave Carla a way to judge how much of the photograph each layout kept in view.</p>
+        <a class="visit" href="https://carla-funk-design-review.zinc160262.chatgpt.site/">Open the original design review <span aria-hidden="true">↗</span></a>
+      </div></div>
+      <div class="thirds">
+        {directions.map(([key,name]) => <figure>
+          <LVSImage k={'carla-upgrade-'+key} alt={name+' homepage concept for desktop and mobile'} sizes={third} />
+          <figcaption>{name} / Concept</figcaption>
+        </figure>)}
+      </div>
+      <div class="four">
+        {studies.map(([key,name]) => <figure>
+          <LVSImage k={'carla-upgrade-'+key} alt={'Design study for Carla Funk Photography — '+name} sizes="(max-width: 700px) 90vw, 22vw" widths={[480,960]}/>
+          <figcaption>{name}</figcaption>
+        </figure>)}
+      </div>
+      <div class="photo-set" id="photographs">
+        <div class="print-intro">
+          <h3>Fourteen photographs from the design review.</h3>
+          <p>The family of four needs room on either side. The bride’s veil runs all the way down the stairs. Showing Carla’s photographs at their own proportions keeps both details in view.</p>
+        </div>
+        {prints.map(group => <div class="print-row">
+          {Object.entries(group).map(([shape, frames]) => <div class={shape}>
+            {frames.map(([key,alt]) => <LVSImage k={'carla-print-'+key} alt={alt} widths={[240,480,680]} sizes={shape==='landscapes'?'(max-width: 700px) 44vw, 20vw':'(max-width: 700px) 29vw, 17vw'}/>)}
+          </div>)}
+        </div>)}
+        <p class="credit">Photographs by <a href={study.url}>Carla Funk Photography</a></p>
+      </div>
+    </section>
+    <section id="identity" aria-labelledby="identity-title" data-gallery-group>
+      <div class="identity">
+        <figure>
+          <LVSImage k="carla-portrait" alt="Carla Funk holding her camera" sizes={third}/>
+          <figcaption>Carla Funk / Photographer</figcaption>
+        </figure>
+        <div>
+          <p class="label"><CaseNumber value={4}/> Identity</p>
+          <h2 id="identity-title">Carla’s signature.</h2>
+          <p>Carla’s name sits above the photographs. The lettering carries through from the original pink wordmark to the black signature on the new site.</p>
+          <div class="marks">
+            {marks.map(([key,label]) => <figure>
+              <div class:list={['mark',{reverse:key==='logo-white' || key==='brand-round-mark',shutter:key==='shutter'}]}>
+                <LVSImage k={'carla-'+key} alt={'Carla Funk Photography — '+label} sizes="(max-width: 700px) 42vw, 23vw" widths={[390,780]}/>
+              </div>
+              <figcaption>{label}</figcaption>
+            </figure>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</article>
+<style>
+  .carla{--case-accent:#e8b2ba;--case-number-size:42px;--gap:clamp(20px,2.5vw,44px);color:var(--ink);background:var(--bg)}
+  section{padding-block:clamp(56px,6.8vw,112px);scroll-margin-top:76px}
+  section+section,.review,details{border-top:1px solid var(--line)}
+  .lead,.intro,.identity,.pair,.review,.thirds,.four,.marks,.devices{display:grid;gap:var(--gap);align-items:start}
+  .lead{grid-template-columns:minmax(0, .78fr) minmax(0,1.24fr);align-items:center;gap:clamp(36px,5vw,88px)}
+  .intro{grid-template-columns:1fr 1fr;align-items:end;margin-bottom:clamp(28px,4vw,66px)}
+  .intro h2{margin-bottom:0}
+  .label,figcaption,.note,.visit{font:400 13px/1.55 var(--fm);letter-spacing:.01em}
+  .label{display:flex;align-items:center;gap:14px;margin:0;text-transform:uppercase;letter-spacing:.055em;font-size:12px}
+  h2,h3{font-family:var(--fd);color:inherit;text-transform:none;text-wrap:balance}
+  h2{font-size:clamp(40px,4.3vw,76px);font-weight:600;letter-spacing:-.054em;line-height:1.04;margin:26px 0 23px;max-width:18ch}
+  h3{font-size:clamp(23px,2.1vw,34px);font-weight:550;line-height:1.12;letter-spacing:-.035em;margin:6px 0 10px}
+  p,figcaption p{font:400 clamp(17px,1.25vw,20px)/1.62 var(--fb);max-width:56ch;margin:0}
+  p+p{margin-top:1em}
+  .visit{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:10px 0;border-bottom:2px solid currentColor;min-height:44px;color:inherit;text-decoration:none}
+  .visit span{font-size:18px}
+  .visit:hover{border-color:var(--case-accent)}
+  .visit:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+  figure{min-width:0;margin:0}
+  figure :global(a.original-image){background:white;border:1px solid var(--line);transition:border-color .2s}
+  figure :global(a.original-image:hover){border-color:currentColor}
+  figcaption{margin:12px 0 0;color:var(--muted)}
+  figcaption h3{color:var(--ink)}
+  figcaption p{font-size:clamp(16px,1.2vw,18px);letter-spacing:0}
+  .note{max-width:none;margin:34px 0;padding-top:22px;border-top:1px solid var(--line);color:var(--muted)}
+  .pair,.marks{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(30px,4vw,64px)}
+  .review{grid-template-columns:minmax(0,3.16fr) repeat(2,minmax(0,1fr));gap:20px;padding-top:clamp(36px,5vw,78px);margin-top:clamp(34px,4.8vw,75px)}
+  .review>div{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:18px}
+  .review h3{font-size:clamp(30px,3vw,48px);margin:0;max-width:22ch}
+  .public{margin:var(--gap) 0 clamp(36px,5vw,76px);row-gap:var(--gap)}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:22px;cursor:pointer;font:500 clamp(18px,1.8vw,25px)/1.35 var(--fb);min-height:72px;padding:18px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';font:400 26px/1 var(--fb)}
+  details[open] summary::after{content:'−'}
+  details[open] summary{margin-bottom:12px}
+  details[open]{padding-bottom:32px}
+  .devices{grid-template-columns:1.6fr 1fr}
+  .devices .pair{gap:16px;align-items:end}
+  .thirds{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px}
+  .photo-set{margin-top:clamp(45px,6vw,90px);padding-top:clamp(36px,5vw,76px);border-top:1px solid var(--line);--gutter:clamp(8px,1.1vw,18px)}
+  .print-intro{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:var(--gap)}
+  .print-intro h3{font-size:clamp(30px,3vw,48px);max-width:20ch;margin:0}
+  .print-row,.landscapes,.portraits{display:grid;align-items:center;gap:var(--gutter)}
+  /* Align two rows of 3:2 photographs with one row of 2:3 portraits, including the gaps. */
+  .print-row{--landscape-width:calc((300% - 11 * var(--gutter)) / 7);grid-template-columns:var(--landscape-width) minmax(0,1fr)}
+  .print-row+.print-row{grid-template-columns:minmax(0,1fr) var(--landscape-width);margin-top:var(--gutter)}
+  .landscapes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portraits{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .print-row :global(a.original-image){overflow:hidden;min-width:0;cursor:zoom-in}
+  .photo-set .credit{font:400 13px/1.6 var(--fm);margin-top:20px;color:var(--muted)}
+  .credit a{color:inherit;border-bottom:1px solid currentColor}
+  .identity{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(24px,6vw,110px)}
+  .marks{gap:24px;margin-top:30px}
+  .mark{background:#fff;border:1px solid var(--line)}
+  .mark.reverse{background:#141518}
+  .mark.shutter{background:#eadadd}
+  .mark :global(a.original-image){padding:12px 18px;background:transparent;border:0}
+  .mark :global(a.original-image img){height:clamp(98px,8vw,155px);object-fit:contain}
+  @media(max-width:960px){
+    .lead,.intro{grid-template-columns:1fr;gap:24px}
+    .review{gap:16px}
+    .identity{grid-template-columns:.65fr 1.35fr}
+    .label,.note,figcaption{font-size:12px}
+    .marks{gap:18px}
+    .four{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:700px){
+    section{scroll-margin-top:66px;padding-block:42px}
+    .print-row,.print-row+.print-row,.print-intro,.pair,.thirds,.four,.identity,.devices,.review>div{grid-template-columns:minmax(0,1fr)}
+    .devices .pair,.review{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .review>figure:first-of-type{grid-column:1/-1}
+    .review>div{gap:15px;margin:0}
+    .review,.marks{gap:18px 12px}
+    h2{font-size:clamp(34px,9.8vw,52px);margin:20px 0 18px}
+    .label{letter-spacing:.035em;font-size:11px;gap:10px}
+    .note{margin:24px 0}
+    .identity>figure{max-width:230px}
+    .four{margin-top:22px}
+    .mark :global(a.original-image){padding:8px}
+    .mark :global(a.original-image img){height:80px}
+    .marks figcaption{font-size:11px;margin-top:6px}
+  }
+</style>

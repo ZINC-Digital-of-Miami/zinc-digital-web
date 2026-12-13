@@ -67,7 +67,30 @@ for (const slug of ['las-vegas-safety','carla-funk-photography','us-oil-solution
   check(html.includes('data-compare') && html.includes('type="range"') && html.includes('data-compare-to="100"') && html.includes('data-compare-to="0"'), slug + ' lacks before/after controls');
 }
 const carla = pages.find(p => p.rel === 'work/carla-funk-photography/index.html')?.html || '';
-check(carla.includes('Admin image uploader') && carla.includes('In progress') && carla.includes('2025'), 'Carla must distinguish the existing website from the upgrade and admin uploader');
+check(['2025','2026','Portfolio Studio','carla-home-live-desktop.','carla-studio-upload.','carla-studio-edit.','carla-studio-preview.','carla-studio-phone-edit.'].every(s=>carla.includes(s)), 'Carla needs the launch comparison, gallery upload, editing, mobile and preview screens');
+check(!/in progress|in development/i.test(carla.split('data-case-pages="carla-funk-photography"')[1]?.split('</article>')[0] || ''), 'Carla’s published site still reads as a proposed upgrade');
+check(['heirloom','modern-muse','blue-ridge','brand-study','portfolio-experience','meet-connect','portfolio-manager'].every(name=>carla.includes('upgrade-'+name+'.')), 'Carla needs the full original design review');
+check(['family','wedding','children','couples','maternity','senior','christmas','pets','formal-events','specialty','band-group'].every(name=>carla.includes('carla-portfolio-'+name+'.')), 'Carla needs all eleven public portfolio collections');
+const designPhotos = new Set([...carla.matchAll(/href="\/_astro\/carla-print-(\d+)\./g)].map(m=>m[1]));
+check(designPhotos.size === 14, 'Carla’s design studies need fourteen distinct full-size photo links');
+for(const [slug,images] of Object.entries({
+  'meade-tractor':['meade-directory','meade-abingdon','meade-johnson-city'],
+  'general-shale':['shale-collection','shale-sample','shale-finishes','shale-applications'],
+  'ballad-health':['ballad-announcement','ballad-about'],
+})){
+  const body=pages.find(p=>p.rel==='work/'+slug+'/index.html')?.html||'';
+  check(images.every(key=>body.includes('/_astro/'+key+'.')) && body.includes('December 2026'),slug+' lacks its dated public reference images');
+}
+for (const [slug, pairs] of Object.entries({
+  'carla-funk-photography': ['carla-family-page','carla-contact-page'],
+  'bear-claw-usa': ['bear-concrete','bear-asphalt','bear-tools'],
+  'us-oil-solutions': ['uos-program','uos-delivery','uos-recycling'],
+})) {
+  const body = pages.find(p => p.rel === 'work/' + slug + '/index.html')?.html || '';
+  for (const key of pairs) for (const device of ['desktop','mobile']) {
+    check(body.includes('href="/_astro/' + key + '-' + device + '.'), slug + ' needs an enlargable ' + device + ' view of ' + key);
+  }
+}
 const ballad = pages.find(p => p.rel === 'work/ballad-health/index.html')?.html || '';
 check(ballad.includes('Enterprise SEO') && ballad.includes('2018') && ballad.includes('thousands of pages') && ballad.includes('SEO technician'), 'Ballad must retain its 2018 enterprise SEO role and scale');
 // Owner, 20 Oct 2026: Once Upon a Book Club is removed from the public site, with every image of it.
@@ -155,6 +178,10 @@ for (const { rel, html } of pages) {
     const primary=(a?.isPartOf?.[0]?.['@id']||'').match(/\/blog\/category\/([a-z-]+)\/#webpage$/)?.[1];
     check(SERVICE_SLUGS.includes(primary) && a.isPartOf.filter(part=>/\/blog\/category\//.test(part['@id']||'')).length === 1 && a.isPartOf.some(part=>part['@id']===SITE+'/blog/#publication'), rel+' must have one primary-service pillar');
     check(html.includes('href="/services/'+primary+'/"') && html.includes('href="/blog/category/'+primary+'/"'), rel+' must link its assigned service and pillar');
+    const tableIds = [...html.matchAll(/<table\b[^>]*id="(article-table-\d+)"/g)].map(match=>match[1]);
+    const tableParts = (a?.hasPart || []).filter(part=>part['@type']==='Table');
+    check(tableIds.length>0 && tableParts.length===tableIds.length && tableIds.every((id,i)=>tableParts[i].url===a.url+'#'+id && tableParts[i].name),rel+' article tables must match visible table anchors and names');
+    check(/href="\/downloads\/[^"]+\.(csv|xlsx|pdf)"/.test(html),rel+' needs a reader worksheet or workbook');
     const htmlService=html.match(/<html[^>]*data-service-slug="([a-z-]+)"/)?.[1];
     const proposalService=html.match(/<aside[^>]*data-proposal-bar[^>]*data-service-slug="([a-z-]+)"/)?.[1];
     check(htmlService===primary && proposalService===primary, rel+' analytics/proposal service must match article ownership');
@@ -170,7 +197,7 @@ for (const { rel, html } of pages) {
   check(/\btype="button"/.test(themeToggle) && /\baria-label="[^"]+"/.test(themeToggle) && /class="ic"[^>]*aria-hidden="true"/.test(themeToggle), rel + ' is missing the accessible icon-only appearance toggle');
   check(themeToggle.replace(/<[^>]+>/g, '').trim() === '' && !themeToggle.includes('data-theme-label'), rel + ' appearance toggle must not render a visible text label');
   check(!/mix-blend-mode:\s*difference/.test(html), rel + ' cursor still uses mix-blend-mode difference');
-  check(html.includes('id="zsCur"') && html.includes('class="zs-grain"'), rel + ' is missing the shell cursor/grain');
+  check(!html.includes('id="zsCur"') && html.includes('class="zs-grain"'), rel + ' must retain grain and use the native cursor');
   check(html.includes('href="/contact/#message-jaymie"'), rel + ' is missing the private Jaymie message link');
   check(!html.includes('href="/admin/"'), rel+' exposes the admin link in public HTML');
   check(!/href="(?:tel:|sms:)|"telephone"/.test(html), rel + ' exposes a phone contact');
@@ -269,6 +296,8 @@ for (const s of CASE_SLUGS) {
     for (const id of ['website','upgrade','image-manager','identity']) check(p.html.includes('id="'+id+'"'), 'Carla lacks '+id);
   } else if (['meade-tractor','general-shale'].includes(s)) {
     check(p.html.includes(s+'-logo.'), s+' lacks its supplied logo');
+    const art=s==='meade-tractor'?'meade-local-search':'shale-thin-brick-launch';
+    check(p.html.includes('data-gallery-image') && p.html.includes(art+'.') && p.html.includes('property="og:image" content="'+SITE+'/_astro/'+art+'.'), s+' lacks the approved full-size illustration or social image');
     if(s==='meade-tractor') check(['23 dealerships','Google Maps','local SEO','meade-tractor-network.svg','Big Dealer Report'].every(k=>p.html.includes(k)), 'Meade needs the 23-location search and Maps story and historic map reference');
     else check(['Thin Brick','publication marketing','technical SEO','KPI reporting','The Foundry','thin-brick-illustration.'].every(k=>p.html.includes(k)), 'General Shale needs the launch work, reporting, product illustration and publication example');
     check(!p.html.includes('data-device-composition'), s+' SEO case must not imply website design work');
@@ -403,6 +432,10 @@ for (const { rel, html } of pages) {
 const overview = pages.find(p => p.rel === 'work/index.html')?.html || '';
 const listedClients = [...overview.matchAll(/data-client="([^"]+)"/g)].map(m => m[1]);
 check(JSON.stringify(listedClients) === JSON.stringify(clientOrder), 'Work must list each current client once, in portfolio order');
+for (const [i, [slug, image]] of [['meade-tractor','meade-local-search'],['general-shale','shale-thin-brick-launch']].entries()) {
+  const card = overview.split('data-client="'+slug+'"')[1]?.split('</article>')[0];
+  check(listedClients[i] === slug && card?.includes(image + '.') && card.includes('href="/work/'+slug+'/"'), 'Work needs '+slug+' with its case illustration in position '+(i+1));
+}
 for (const slug of clientOrder) {
   const page = pages.find(p => p.rel === 'work/'+slug+'/index.html')?.html || '';
   check(page.includes('data-case-number'), slug+' lacks the approved large numbered-circle treatment');

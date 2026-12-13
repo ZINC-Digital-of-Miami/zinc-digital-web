@@ -1,8 +1,12 @@
+---
+import logo from '../assets/zinc-white.webp?inline';
+---
 <noscript><p class="privacy-nojs">Optional tracking is off without JavaScript. <a href="/privacy/">Privacy Policy</a>.</p></noscript>
 <section class="consent-bar" aria-label="Privacy settings" data-consent-bar>
  <div class="consent-copy">
-  <h2>Your privacy choices</h2>
-  <p>Analytics, click and scroll recording, and advertising stay off until you allow them. <a href="/privacy/">Privacy Policy</a></p>
+  <div class="privacy-mast"><img src={logo} width="934" height="234" alt="ZINC" /><a href="/privacy/">Privacy policy <span aria-hidden="true">↗</span></a></div>
+  <h2>Your privacy<span aria-hidden="true">.</span></h2>
+  <p>You decide whether we can measure visits, record clicks and scrolling, or use data for advertising. All three are off until you opt in.</p>
   <p data-privacy-status role="status" hidden></p>
  </div>
  <div class="consent-actions">
@@ -13,7 +17,7 @@
  </div>
  <div id="privacy-options" class="consent-options" hidden>
   <p>Essential functions, including forms and staff sign-in, are always available.</p>
-  <label><input type="checkbox" data-privacy-choice="analytics" /><span><strong>Measure website visits</strong><small>Google Analytics measures page visits, traffic sources and form use.</small></span></label>
+  <label><input type="checkbox" data-privacy-choice="analytics" /><span><strong>Measure website visits</strong><small>Google Analytics and Vercel Web Analytics measure visits and traffic sources. Google Analytics also measures form use.</small></span></label>
   <label><input type="checkbox" data-privacy-choice="recordings" /><span><strong>Record clicks and scrolling</strong><small>Microsoft Clarity records page activity so we can see how people use the site. Form fields are masked.</small></span></label>
   <label><input type="checkbox" data-privacy-choice="advertising" /><span><strong>Advertising</strong><small>Allow Google advertising measurement and personalization, and Microsoft advertising use when activity recording is also on.</small></span></label>
   <p class="consent-note">Your choice applies to this browser for 180 days. Changing active tracking settings may reload the page. Turning tracking off does not erase data already sent or existing provider cookies.</p>
@@ -23,27 +27,64 @@
 <style>
  :global(.privacy-open){font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:44px;margin:8px 0;cursor:pointer}
  .privacy-nojs{font-size:14px}
- .consent-bar{position:relative;background:var(--bg,#f5f6f7);color:var(--ink,#16181b);border-bottom:1px solid var(--line);padding:14px max(24px,calc((100vw - 1320px)/2));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;text-align:left;font-family:var(--font-body,sans-serif)}
+ .consent-bar{
+  position:fixed;z-index:10000;right:clamp(12px,2vw,32px);bottom:max(clamp(12px,2vw,32px),env(safe-area-inset-bottom));
+  width:min(440px,100% - 24px);max-height:85dvh;overflow:auto;overscroll-behavior:contain;
+  background:#111112;color:#f5f6f7;border:1px solid #454547;border-top:3px solid var(--mag);
+  padding:clamp(18px,3vw,28px);box-shadow:0 12px 40px #0003;text-align:left;font-family:var(--fb)
+ }
  :global(html:not([data-privacy-prompt])) .consent-bar:not([data-preferences]){display:none}
- .consent-bar[data-preferences]{grid-template-columns:1fr;padding:20px 0;scroll-margin-top:90px}
- .consent-bar[hidden],.consent-bar [hidden],:global(.privacy-open[hidden]){display:none!important}
- .consent-bar h2{font:800 17px/1.3 var(--font-display,sans-serif);text-transform:none;letter-spacing:-.02em;margin:0 0 4px;color:inherit}
- .consent-bar p{font-size:14px;line-height:1.55;max-width:740px;margin:0}
- .consent-bar a{text-decoration:none;border-bottom:1px solid currentColor;color:inherit}
- .consent-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
- .consent-bar button{font:600 14px/1.3 var(--font-body,sans-serif);color:inherit;background:transparent;border:1px solid var(--ink,#16181b);border-radius:4px;min-height:44px;padding:11px 15px;cursor:pointer;white-space:nowrap}
- .consent-bar button:hover{background:var(--ink,#16181b);color:var(--bg,#f5f6f7)}
- .consent-bar button:disabled{opacity:.55;cursor:default}
- .consent-bar :focus-visible,:global(.privacy-open:focus-visible){outline:3px solid var(--teal,#0b736c);outline-offset:3px}
- .consent-options{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;max-width:900px}
- .consent-options label{display:flex;gap:12px;align-items:flex-start;margin:16px 0;cursor:pointer}
- .consent-options input{width:20px;height:20px;flex-shrink:0;margin:2px 0;accent-color:var(--teal,#0b736c)}
- .consent-options strong{display:block;font-size:15px;line-height:1.5}
- .consent-options small{display:block;font-size:14px;line-height:1.5}
- .consent-note{margin:18px 0!important}
- [data-privacy-status]{margin-top:10px!important;font-weight:600}
- @media(max-width:960px){.consent-bar{grid-template-columns:1fr;gap:14px;padding:18px 24px}.consent-actions{gap:8px}}
- @media(max-width:480px){.consent-bar{padding:16px}.consent-actions button{flex:1;padding-inline:10px}.consent-actions [data-privacy-settings]{flex-basis:100%}.consent-bar h2{font-size:18px}}
+ .consent-bar[hidden],.consent-bar [hidden],:global(.privacy-open)[hidden]{display:none!important}
+ .privacy-mast,.consent-actions{display:flex;align-items:center;justify-content:space-between}
+ .privacy-mast img{width:76px;height:auto}
+ .privacy-mast a,.consent-bar button{font:400 13px/1.25 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:inherit}
+ .privacy-mast a{text-decoration:none;padding:12px 0}
+ .privacy-mast a span,.consent-bar h2 span,.privacy-mast a:hover{color:var(--teal)}
+ .consent-bar h2{font:800 clamp(27px,8vw,42px)/1 var(--fd);letter-spacing:-.045em;text-transform:uppercase;margin:16px 0 12px}
+ .consent-bar p,.consent-options small{font:400 15px/1.5 var(--fb);color:#d5d7da;margin:0}
+ .consent-actions{gap:4px 10px;flex-wrap:wrap;margin-top:20px}
+ .consent-bar button{background:transparent;border:1px solid #efefeb;border-radius:12px;min-height:46px;padding:10px 6px;cursor:pointer;flex:1}
+ .consent-bar [data-privacy-settings],.consent-bar [data-privacy-close]{border:0;color:var(--teal)}
+ .consent-bar [data-privacy-settings]{flex-basis:100%}
+ .consent-actions [aria-expanded=true]{flex-basis:50%}
+ .consent-actions [data-privacy-reject],.consent-actions [data-privacy-accept]{flex-basis:calc(50% - 5px)}
+ .consent-bar [data-privacy-save]{width:100%;background:#f5f6f7;color:#111112}
+ .consent-bar button:hover:not(:disabled){background:var(--teal);color:#0a0a0b;border-color:var(--teal)}
+ .consent-bar button:disabled{opacity:.6;cursor:default}
+ .consent-bar :focus-visible,:global(.privacy-open):focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+ .consent-options{border-top:1px solid #454547;margin-top:18px;padding-top:18px}
+ .consent-options label{display:flex;gap:12px;align-items:flex-start;margin:18px 0;cursor:pointer}
+ .consent-options input{width:20px;height:20px;flex-shrink:0;margin:2px 0;accent-color:var(--teal)}
+ .consent-options strong{display:block;font:800 16px/1.5 var(--fd);margin-bottom:4px}
+ .consent-options small{display:block}
+ .consent-bar .consent-note{margin:18px 0;font-size:14px}
+ .consent-bar [data-privacy-status]{margin-top:10px;color:white;font-weight:600}
+ /* Reserve space for the first decision. Reopened settings stay within reach of the footer control. */
+ .consent-bar:not([data-preferences]){
+   position:relative;inset:auto;width:100%;max-height:none;border:0;border-bottom:1px solid #3d4042;
+   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 32px;
+   padding:18px max(24px,calc((100vw - 1350px)/2));box-shadow:none;z-index:3
+ }
+ .consent-bar:not([data-preferences]) .consent-copy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 20px;align-items:center}
+ .consent-bar:not([data-preferences]) h2{font-size:23px;grid-row:1;margin:0}
+ .consent-bar:not([data-preferences]) .privacy-mast{grid-row:1;grid-column:2;justify-content:flex-start}
+ .consent-bar:not([data-preferences]) .privacy-mast img{display:none}
+ .consent-bar:not([data-preferences]) .privacy-mast a{font-size:11px;padding:6px 0}
+ .consent-bar:not([data-preferences]) .consent-copy p{grid-column:1/-1;max-width:75ch;font-size:14px}
+ .consent-bar:not([data-preferences]) .consent-actions{margin:0;gap:8px}
+ .consent-bar:not([data-preferences]) .consent-actions button{flex:0 1 auto;padding:12px 16px}
+ .consent-bar:not([data-preferences]) .consent-options{grid-column:1/-1;margin:0;padding:8px 0 0;max-width:760px}
+ @media(max-width:1020px){
+  .consent-bar:not([data-preferences]){grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 5vw}
+  .consent-bar:not([data-preferences]) .consent-actions{justify-content:flex-start}
+ }
+ @media(max-width:560px){
+  .consent-bar:not([data-preferences]) .consent-copy{gap:6px 12px}
+  .consent-bar:not([data-preferences]) h2{font-size:20px}
+  .consent-bar:not([data-preferences]) .consent-actions{gap:4px 8px}
+  .consent-bar:not([data-preferences]) .consent-actions button{flex:1 0 calc(50% - 4px);padding:9px 5px;font-size:12px}
+  .consent-bar:not([data-preferences]) .consent-actions [data-privacy-settings]{flex-basis:100%}
+ }
 </style>
 <script>
  import '../scripts/tracking-privacy';

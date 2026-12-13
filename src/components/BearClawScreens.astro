@@ -1,4 +1,5 @@
 ---
+import CasePagePairs from './CasePagePairs.astro';
 import CaseScreens from './CaseScreens.astro';
 const pages=[
  {key:'product',title:'Choose the supply size',path:'/product',detail:'The product page compares the 5-gallon pail, 55-gallon drum and 275-gallon IBC tote before the quote request.'},
@@ -9,4 +10,11 @@ const pages=[
 ---
 <CaseScreens projectName="Bear Claw USA" presentation={{slug:'bear-claw-usa',title:'From the job to the quote.',intro:'The updated website connects product sizes, applications and company information with a dedicated quote request. Actual desktop and mobile captures, November 2026.',pages:pages.map(p=>({...p,url:'https://www.bearclawusa.com'+p.path,images:{desktop:`bear-claw-${p.key}-desktop`,mobile:`bear-claw-${p.key}-mobile`,tablet:`bear-claw-${p.key}-tablet`}}))}}/>
 
+<div class="wrap" id="applications">
+  <CasePagePairs title="Concrete forms, asphalt beds and tools." pages={[
+    ['bear-concrete','Concrete forms','https://www.bearclawusa.com/applications/concrete-form-release','Bear Claw’s concrete form release page showing a form being prepared'],
+    ['bear-asphalt','Asphalt beds','https://www.bearclawusa.com/applications/asphalt-bed-release','Bear Claw’s asphalt bed release page showing paving equipment'],
+    ['bear-tools','Everyday tools','https://www.bearclawusa.com/applications/tool-release','Bear Claw’s tool release page showing a concrete trowel'],
+  ]}/>
+</div>
 <details class="case-archive wrap"><summary>Explore the homepage layouts</summary><CaseScreens projectName="Bear Claw USA" presentation={{slug:'bear-claw-home',title:'The first impression.',intro:'The homepage introduces the product and leads into applications and quote requests.',pages:[{key:'home',title:'Homepage',detail:'Desktop, tablet and mobile views of the updated homepage.',url:'https://www.bearclawusa.com/',images:{desktop:'bear-claw-home-desktop',tablet:'bear-claw-home-tablet',mobile:'bear-claw-home-mobile'}}]}}/></details>

@@ -11,21 +11,21 @@ export const engagementStories: Record<string,{title:string;intro:string;section
   ],flow:['Two health systems','2018 merger','Thousands of pages'],
  },
  'meade-tractor': {
-  title:'Which dealership should I call?',
-  intro:'Someone in Abingdon, Virginia, and someone in Johnson City, Tennessee, can both search for “John Deere parts near me.” They need different answers.',
+  title:'Same search. Different parts counter.',
+  intro:'Two people type “John Deere parts near me.” One is in Abingdon, Virginia. The other is in Johnson City, Tennessee. They see the same name on the sign. They need different phone numbers, directions and people at the parts counter.',
   sections:[
-   ['Local search visibility','We handled local SEO for all 23 Meade Tractor dealerships. The work had to account for how customers search in each market, from the name of a town to the type of equipment they need.'],
-   ['The view from Google Maps','We optimized the network’s presence on Google Maps. For a driver already on the road, the useful result is the nearby dealership with a direct way to call or get directions.'],
-   ['The parts counter','A search for a particular part often ends with a phone call. Reaching the right counter means the customer can check stock before loading a trailer or making the drive.'],
+   ['Start with the town','ZINC managed local SEO for 23 Meade Tractor dealerships. A customer searching for a dealer by name and another looking for tractor service in a particular town both needed to find the individual store.'],
+   ['Put the dealership on the map','We optimized Meade’s presence on Google Maps across the network. For someone standing beside a broken tractor, the useful details fit on a phone screen. Where is the dealership, and how do I call it?'],
+   ['Give the customer a reason to call','Equipment, parts and service each start a different conversation. A parts customer may have a model number in hand. Someone arranging service needs to know where to take the machine. The local search work had to account for both.'],
   ],
  },
  'general-shale': {
-  title:'From a finished wall to a product name.',
-  intro:'A homeowner might save a photograph of a brick kitchen wall. A designer needs to know which product created that look. General Shale’s Thin Brick offered a traditional brick face in a much slimmer profile.',
+  title:'One brick. Three different looks.',
+  intro:'At The Foundry Cinema and Bowl in Colorado, the builders used General Shale’s Peppermill thin brick with gray, white and black mortar. Look at the finished building and you might think they ordered three different bricks. That’s the kind of detail a product name alone can’t convey.',
   sections:[
-   ['Articles and publications','Articles and publication marketing gave General Shale room to explain how Thin Brick could be used. The example linked here shows the material on a completed building.'],
-   ['Technical SEO','We handled technical SEO for General Shale’s enterprise website. A reader looking up a product by name needed to be able to find its details on the manufacturer’s site.'],
-   ['KPI reporting','We reported on key performance indicators for the launch. Two questions matter when reviewing work like this. Are people finding the product in search? Are they following through to the product page?'],
+   ['Show the material in use','We helped General Shale introduce Thin Brick through articles and publication marketing. A photograph shows the finished wall. The article can tell a reader which product to ask for and how the architect achieved the look.'],
+   ['Make the product easy to find','ZINC handled technical SEO for General Shale’s enterprise website. The search challenge extended beyond the brand name. Someone who remembered only “thin brick” still needed a way into the right part of a national product catalog.'],
+   ['Report on the launch','Our KPI reporting helped General Shale review the launch. Consider a search for “Peppermill thin brick.” An appearance in search tells you the listing was shown. A visit to the product page tells you someone took a closer look. Neither tells you how much brick they ordered.'],
   ],
  },
 };

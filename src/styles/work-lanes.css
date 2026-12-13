@@ -52,3 +52,5 @@
 
 /* Keep complete client names together in the wide featured compositions. */
 @media(min-width:1001px){.wl-feature-grid{grid-template-columns:36% 64%}.wl-project-copy h2{font-size:clamp(38px,3.8vw,60px);overflow-wrap:normal}}
+.work-lane .wl-card-studio{padding:0;aspect-ratio:3/2}
+.work-lane .wl-card-studio img{max-height:none}

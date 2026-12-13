@@ -85,10 +85,6 @@ html.js .hero:not(.in) .hit:before{transform:scaleX(0)}
 .grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:1000;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite;mix-blend-mode:multiply}
 [data-theme="dark"] .grain{mix-blend-mode:screen;opacity:.07}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(2%,2%)}}
-.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:2147483000;transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s;background:var(--ink);border:1.5px solid var(--ink);box-sizing:border-box;display:none}
-@media(pointer:fine){.cur{display:block}}
-.cur.on{transform:translate(-50%,-50%) scale(1)}.cur.big{transform:translate(-50%,-50%) scale(3.6);background:transparent}
-html[data-theme="dark"] .cur{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1.5px rgba(10,10,11,.9)}html[data-theme="dark"] .cur.big{background:rgba(245,246,247,.12);border-color:var(--ink);box-shadow:none}
 .sprog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--teal);transform-origin:left;transform:scaleX(0);z-index:2}
 .btn{will-change:transform}
 .fbig{display:flex;flex-wrap:wrap;gap:0 .25em;font-family:var(--fd);font-weight:800;text-transform:uppercase;line-height:.86;font-size:clamp(56px,13.5vw,220px);padding-top:56px;color:transparent;-webkit-text-stroke:1.5px var(--ink);user-select:none}
@@ -145,4 +141,4 @@ html.js .rv.in{opacity:1;transform:none}
 .fgrid{gap:28px;padding-top:40px}.fbot{margin-top:40px}
 }
 
-@media(prefers-reduced-motion:reduce){.zs-grain,.zs-cur,.grain,.cur{display:none!important}.rv,.rv-stag>*{opacity:1!important;transform:none!important}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){.zs-grain,.grain{display:none!important}.rv,.rv-stag>*{opacity:1!important;transform:none!important}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -192,7 +192,7 @@ picture>source{display:none}
 .p-prose{max-width:64ch;min-width:0;font-size:19px;line-height:1.65;overflow-wrap:break-word}
 .p-prose p{margin:0 0 1.1em}
 .p-prose .first{font-size:clamp(22px,2vw,28px);line-height:1.45}
-.p-article-hero{margin:32px 0 0;max-width:768px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff}
+.p-article-hero{margin:32px 0 0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff}
 .p-article-hero img{display:block;width:100%;height:auto}
 .p-art-image{display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--pn)}
 .p-art-image img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
@@ -373,16 +373,12 @@ html.js .c-hz-track{flex-wrap:nowrap;align-items:center;will-change:transform}
 .person-n{font-size:20px}.team{gap:20px 14px}
 }
 
-/* shell: grain, cursor, progress (SiteLayout) */
+/* shell: grain, progress (SiteLayout) */
 .zs-grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147482999;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:zsgrain 1.2s steps(4) infinite;mix-blend-mode:multiply}
 html[data-theme="dark"] .zs-grain{mix-blend-mode:screen;opacity:.07}
 /* Move the tiled noise by the same offsets inside its fixed box, without shifting the overlay. */
 @keyframes zsgrain{0%{background-position:-50vw -50vh}25%{background-position:-54vw -48vh}50%{background-position:-48vw -54vh}75%{background-position:-52vw -52vh}100%{background-position:-46vw -46vh}}
-.zs-cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:2147483000;transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s;background:var(--ink);border:1.5px solid var(--ink);box-sizing:border-box;display:none}
-@media(pointer:fine){.zs-cur{display:block}}
-.zs-cur.on{transform:translate(-50%,-50%) scale(1)}.zs-cur.big{transform:translate(-50%,-50%) scale(3.6);background:transparent;border-color:var(--ink)}.zs-cur.hide{transform:translate(-50%,-50%) scale(0)}
-html[data-theme="dark"] .zs-cur{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1.5px rgba(10,10,11,.9)}html[data-theme="dark"] .zs-cur.big{background:rgba(245,246,247,.12);border-color:var(--ink);box-shadow:none}
-@media(prefers-reduced-motion:reduce){.zs-grain,.zs-cur,.grain,.cur{display:none!important}.rv,.rv-stag>*{opacity:1!important;transform:none!important}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){.zs-grain,.grain{display:none!important}.rv,.rv-stag>*{opacity:1!important;transform:none!important}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:2000;background:var(--ink);color:var(--bg);padding:10px 14px;font-family:var(--fm);text-decoration:none}.skip-link:focus{left:8px}
 
 /* Mobile navigation: one modal drawer, using the site's type and neutral palette. */
@@ -534,7 +530,7 @@ html[data-theme="dark"] .c-open-app .c-open-img{box-shadow:none}
 .p-article-sources li{padding:12px 0;border-top:1px solid var(--line);margin:0}
 .p-article-sources a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;line-height:1.45}
 .p-source-provider{display:block;font-family:var(--fm);font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-.p-prose table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2em 0;font-size:15px;line-height:1.5}
+.p-prose table{scroll-margin-top:100px;display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2em 0;font-size:15px;line-height:1.5}
 .p-prose th,.p-prose td{padding:12px;text-align:left;vertical-align:top;border:1px solid var(--line);min-width:100px}
 .p-prose th{background:var(--pn);font-weight:600}
 .p-prose table:focus-visible{outline:2px solid var(--tealt);outline-offset:4px}

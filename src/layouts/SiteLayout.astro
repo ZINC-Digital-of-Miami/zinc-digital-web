@@ -16,6 +16,7 @@ import "../styles/site-direction.css";
 import Img from '../components/Img.astro';
 
 
+import Analytics from '@vercel/analytics/astro';
 import {analyticsEnabled, googleTagScript, clarityScript} from '../lib/analytics';
 import {trackingPrivacyScript} from '../lib/tracking-privacy';
 import PrivacyControls from '../components/PrivacyControls.astro';
@@ -26,7 +27,7 @@ import type { ImageMetadata } from 'astro';
 import { articleCardSizes, articleHeroSizes, articleHeroWidths, articleImageQuality } from '../data/article-illustrations';
 import { articleImages } from '../data/article-images';
 import { articleEditorial } from '../data/article-editorial';
-import {publicImageEntities} from '../lib/public-images';
+import {publicPageEntities} from '../lib/public-images';
 import {brandTitle,pageEntity,serializeSchema} from '../lib/public-seo';
 import { authors, authorFor, authorPath } from '../data/authors';
 import '../styles/tokens.css';
@@ -96,14 +97,14 @@ const heroFormat = path === '/' ? 'webp' : 'avif';
 const heroPreload = heroFile ? await getImage({ src: heroFile, widths: (demandHero ? [480,960,1440,1920,demandHero.width] : lvsHero ? [...new Set([768,1100,1536,1920,2560,lvsHero.width])] : approvedHero ? path === '/work/' ? [480, 640, 768, 1100, 1536] : [480, 768, 1100, 1536, ...(path === '/' ? [approvedHero.width] : [])] : route.blogCategory ? [480, 640, 720, 960, 1280, heroFile.width] : [...articleHeroWidths, heroFile.width]).filter(width => width <= heroFile.width), format: heroFormat, ...(demandHero || lvsHero ? {quality:95} : approvedHero ? {quality:path === "/" ? 100 : 90} : heroArtwork ? {quality:articleImageQuality} : {}) }) : undefined;
 const heroSizes = demandHero ? '(max-width: 700px) 100vw, 65vw' : lvsHero ? '(min-width:1600px) 1456px, 92vw' : approvedHero ? path === '/' ? '(max-width: 760px) 142vw, 84vw' : path === '/work/' ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 92vw, (min-width: 1440px) 720px, calc(50.6vw - 11px)' : '(max-width: 700px) 100vw, 65vw' : route.blogCategory ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 90vw, 600px' : t === 'blog' ? articleCardSizes : articleHeroSizes;
 const caseHero = t === 'case' ? caseHeroes[route.slug!] : undefined;
-const caseImageKey = caseHero?.montage || caseHero?.desktop;
+const caseImageKey = caseHero?.studio || caseHero?.montage || caseHero?.desktop;
 const caseImage = caseImageKey ? imageFiles['../assets' + asset(caseImageKey).src]?.default : undefined;
 const localImage = t === 'location' ? imageFiles['../assets' + asset(route.slug === 'miami' ? 'felon-web-mockup' : 'smd-brand-book').src]?.default : undefined;
 const homeSocialImage = path === '/' ? imageFiles['../assets/brand/zinc-badge.png']?.default : undefined;
 const socialSource = homeSocialImage || imageFile || caseImage || demandHero || approvedHero || localImage;
-const socialImage = socialSource ? await getImage({ src: socialSource, width: homeSocialImage ? 1024 : 1200, height: homeSocialImage ? 1024 : 630, fit: caseHero?.montage ? 'contain' : 'cover', format: 'webp', quality: 82 }) : undefined;
+const socialImage = socialSource ? await getImage({ src: socialSource, width: homeSocialImage ? 1024 : 1200, height: homeSocialImage ? 1024 : 630, fit: caseHero?.montage || caseHero?.studio ? 'contain' : 'cover', format: 'webp', quality: 82 }) : undefined;
 // Astro maps contain to an inside resize: report the actual uncropped dimensions.
-const socialScale = socialSource && caseHero?.montage ? Math.min(1200 / socialSource.width, 630 / socialSource.height) : undefined;
+const socialScale = socialSource && (caseHero?.montage || caseHero?.studio) ? Math.min(1200 / socialSource.width, 630 / socialSource.height) : undefined;
 const socialWidth = homeSocialImage ? 1024 : socialScale && socialSource ? Math.round(socialSource.width * socialScale) : 1200;
 const socialHeight = homeSocialImage ? 1024 : socialScale && socialSource ? Math.round(socialSource.height * socialScale) : 630;
 const ogImg = SITE + (socialImage?.src || '/og/' + (caseHero?.identity ? route.slug : ogKind(route)) + '.png');
@@ -114,13 +115,13 @@ const fallbackSocialAlt: Record<string, string> = {
   intelligence: 'ZINC Digital — Intelligence. Reporting and systems that support the next decision.',
   article: 'ZINC Digital — Ideas behind the work. Research, practice and perspective from ZINC.',
 };
-const socialAlt = articleImage?.alt || (caseHero ? caseBy(route.slug!).title + ' — ' + caseHero.note : path === '/' ? 'ZINC Digital machine-head icon.' : !socialImage && fallbackSocialAlt[ogKind(route)] || 'ZINC Digital — ' + route.title);
+const socialAlt = articleImage?.alt || (caseHero?.studio ? caseHero.imageDescription : caseHero ? caseBy(route.slug!).title + ' — ' + caseHero.note : path === '/' ? 'ZINC Digital machine-head icon.' : !socialImage && fallbackSocialAlt[ogKind(route)] || 'ZINC Digital — ' + route.title);
 const noindex = route.noindex || noindexPaths.has(path);
 const wordmark = asset('wordmark-black');
 
 // Render the public slot once: supporting images and machine readers use this same published body.
 const publicBody = await Astro.slots.render('default');
-const supportingImages = publicImageEntities(publicBody,canonical);
+const {images:supportingImages,tables:articleTables} = publicPageEntities(publicBody,canonical);
 
 // ---- JSON-LD ----
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'ZINC Digital', description:'ZINC Digital is a digital marketing agency connecting AI search optimization, websites and applications, branding, paid campaigns and business intelligence. Based in Panama City and serving Miami and businesses across the United States.',hasOfferCatalog:{'@type':'OfferCatalog',name:'ZINC Digital services',itemListElement:services.map(service=>({'@type':'Offer',itemOffered:{'@type':'Service','@id':SITE+'/services/'+service.slug+'/#service',name:service.title,url:SITE+'/services/'+service.slug+'/',provider:{'@id':SITE+'/#org'}}}))}, url: SITE + '/', logo: SITE + wordmark.src, email: EMAIL, sameAs: SOCIAL.map(([, u]) => u),location:STUDIOS.map(studio=>({'@id':SITE+'/#'+studio.id})),areaServed:{'@type':'Country',name:'United States'} };
@@ -141,7 +142,7 @@ if (t === 'article') {
   const byline = author ? personNode(author) : {'@type':p.author.name==='Team ZINC'?'Organization':'Person', name:p.author.name, ...(p.author.name==='Team ZINC'?{url:SITE+'/about/'}:{})};
   const stamp = (value:string) => /Z$|[+-]\d\d:\d\d$/.test(value)?value:value+'Z';
   const {articleSources}=await import('../data/article-sources');
-  graph.push({'@type':'BlogPosting', '@id':canonical+'#article',url:canonical, headline:p.title, description:desc, datePublished:stamp(p.dateGmt), dateModified:stamp(p.modifiedGmt), image:{'@id':canonical+'#primaryimage'},inLanguage:author?.id==='wendy-funnell'?'en-GB':'en-US', keywords:articleEditorial[p.slug]?.keywords, articleSection:services.filter(s=>s.slug===p.primaryService).map(s=>s.title), author:byline, publisher:{'@id':SITE+'/#org'}, mainEntityOfPage:{'@id':canonical+'#webpage'},citation:articleSources(p).map(source=>({'@type':'CreativeWork',name:source.title,url:source.url})),isPartOf:[{'@id':SITE+'/blog/category/'+p.primaryService+'/#webpage'},{'@id':SITE+'/blog/#publication'}]});
+  graph.push({'@type':'BlogPosting', '@id':canonical+'#article',url:canonical, headline:p.title, description:desc, datePublished:stamp(p.dateGmt), dateModified:stamp(p.modifiedGmt), image:{'@id':canonical+'#primaryimage'},inLanguage:author?.id==='wendy-funnell'?'en-GB':'en-US', keywords:articleEditorial[p.slug]?.keywords, articleSection:services.filter(s=>s.slug===p.primaryService).map(s=>s.title), author:byline, publisher:{'@id':SITE+'/#org'}, mainEntityOfPage:{'@id':canonical+'#webpage'},...(articleTables.length ? {hasPart:articleTables} : {}),citation:articleSources(p).map(source=>({'@type':'CreativeWork',name:source.title,url:source.url})),isPartOf:[{'@id':SITE+'/blog/category/'+p.primaryService+'/#webpage'},{'@id':SITE+'/blog/#publication'}]});
 }
 if(t==='article'||t==='blog')graph.push({'@type':'Blog','@id':SITE+'/blog/#publication',name:'ZINC Digital Insights',url:SITE+'/blog/',inLanguage:'en',publisher:{'@id':SITE+'/#org'},isPartOf:{'@id':SITE+'/#site'},...(t==='blog'&&!route.blogCategory?{blogPost:allPosts.map(post=>({'@id':SITE+'/blog/'+post.slug+'/#article'}))}:{})});
 if(t==='blog'&&!route.blogCategory)webpage.mainEntity={'@id':SITE+'/blog/#publication'};
@@ -212,7 +213,6 @@ const showCta = false;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="zs-grain" aria-hidden="true"></div>
-    <div class="zs-cur" id="zsCur" aria-hidden="true"></div>
     {/* #zsRoot scopes the Design's inner-page rules in site.css; its homepage has no such root. */}
     <div class="zb" id={t === 'home' ? undefined : 'zsRoot'} data-layer={route.layer || ''} data-template={t}>
       <header class="nav">
@@ -272,7 +272,7 @@ const showCta = false;
             {STUDIOS.map((s) => <div><h2><a href={'/locations/'+s.id+'/'}>{s.name}</a></h2><div class="fmeta">{('streetLabel' in s && s.streetLabel) || s.street}<br />{s.city}, FL {s.zip}</div></div>)}
             <div><h2>Contact</h2><div class="fmeta"><a href={'mailto:' + EMAIL} style="text-decoration:underline;text-decoration-color:var(--line)">{EMAIL}</a><br /><a href="/contact/#message-jaymie" data-message-open="message">Message Jaymie </a><br /><a href="/subscribe/">Subscribe to how-tos</a></div><div class="socs">{SOCIAL.map(([n, u]) => <a href={u} rel="noopener">{n} </a>)}</div></div>
           </div>
-          <p class="fmeta p-legal-notice" style="font-size:14px">You choose whether Google Analytics and Microsoft Clarity can measure your visit. <a href="/privacy/">Privacy and choices</a>.</p>
+          <p class="fmeta p-legal-notice" style="font-size:14px">You choose whether Google Analytics, Vercel Web Analytics and Microsoft Clarity can measure your visit. <a href="/privacy/">Privacy and choices</a>.</p>
           <button class="privacy-open" type="button" data-privacy-open hidden>Privacy settings</button>
           <div class="fbot">
             <a href="/" aria-label="ZINC home"><img src={wordmark.src} alt="ZINC" width={wordmark.width} height={wordmark.height} loading="lazy" /></a>
@@ -285,11 +285,28 @@ const showCta = false;
 
     {t !== 'contact' && <MessageDialogs sourcePath={path} />}
     {t === 'case' && <CaseGalleryViewer originalHref={caseImage?.src || ogImg} />}
+    {analytics && <template id="vercel-measurement"><Analytics /></template>}
     <script>
       import { initShell } from '../scripts/shell';
       import {initPageTracking} from '../scripts/analytics';
       initShell();
       initPageTracking();
+
+      // Keep the component inert until the visitor allows website measurement.
+      const measurement = document.querySelector<HTMLTemplateElement>('#vercel-measurement');
+      if (measurement && ['www.zincdigital.co', 'zincdigital.co'].includes(location.hostname) &&
+          new URL(location.href).searchParams.get('zinc_qa') !== '1') {
+        const startMeasurement = () => {
+          if (!window.zincConsent?.analytics || !measurement.isConnected) return;
+          window.webAnalyticsBeforeSend = (event) => {
+            const url = new URL(event.url);
+            return {...event, url: url.origin + url.pathname};
+          };
+          measurement.replaceWith(measurement.content);
+        };
+        if (window.zincConsent?.analytics) startMeasurement();
+        else window.addEventListener('zinc:consent', startMeasurement, {once:true});
+      }
     </script>
   </body>
 </html>

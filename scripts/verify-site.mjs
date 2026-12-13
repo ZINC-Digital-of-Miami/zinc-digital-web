@@ -6,8 +6,8 @@
 // preview-era assertions replaced by the redesign's invariants:
 //   - current public routes plus 404, real SEO head, noindex ONLY on /thanks/ + 404
 //   - light default (no OS drift), header toggle → dark, accessible label and pressed state, persists across reload
-//   - cursor dot never uses mix-blend-mode:difference (no mauve tint over dark)
-//   - shell on every page (cursor/grain/progress), reduced motion honoured, mobile drawer at 375
+//   - native cursor only
+//   - shell on every page (grain/progress), reduced motion honoured, mobile drawer at 375
 //   - blog layer + topic filters, 3-step contact form (steps and validation; the final send is not exercised)
 //   - keyboard: skip link, toggle via Enter, FAQ via Space; axe wcag2a/aa/21aa/22aa clean
 //   - reduced motion and no-JS at 375 and 1440: pinned scenes in flow, every screenshot/panel/stamp/loop link
@@ -105,7 +105,7 @@ const observe = () => driver.executeScript(function () {
     bg: getComputedStyle(document.body).backgroundColor, theme: document.documentElement.getAttribute('data-theme'),
     toggleLabel: document.querySelector('#themeToggle')?.getAttribute('aria-label'),
     togglePressed: document.querySelector('#themeToggle')?.getAttribute('aria-pressed'),
-    cursorBlend: cur ? getComputedStyle(cur).mixBlendMode : null, hasGrain: !!document.querySelector('.zs-grain'), hasProg: !!document.getElementById('zsProg'),
+    hasCursorDot: !!cur, hasGrain: !!document.querySelector('.zs-grain'), hasProg: !!document.getElementById('zsProg'),
     mnavVisible: !!document.querySelector('.mnav') && getComputedStyle(document.querySelector('.mnav')).display !== 'none',
     menuToggleVisible: !!document.getElementById('mobileMenuToggle') && vis(document.getElementById('mobileMenuToggle')),
     nlinksVisible: !!document.querySelector('.nlinks') && getComputedStyle(document.querySelector('.nlinks')).display !== 'none',
@@ -188,7 +188,7 @@ try {
     await load(route, w); const o = await observe();
     check(o.h1 && !o.overflow, route + '@' + w + ' overflow/h1'); check(o.underlines === 0, route + '@' + w + ' underlines ' + o.underlines);
     check(o.bg === SNOW && o.theme === 'light' && o.toggleLabel === 'Switch to dark appearance' && o.togglePressed === 'false', route + '@' + w + ' default theme/label: ' + o.theme + ' / ' + o.toggleLabel);
-    check(o.cursorBlend !== 'difference' && o.hasGrain && o.hasProg, route + '@' + w + ' shell (cursor blend=' + o.cursorBlend + ')');
+    check(!o.hasCursorDot && o.hasGrain && o.hasProg, route + '@' + w + ' shell (cursor dot=' + o.hasCursorDot + ')');
     check(w < 900 ? o.menuToggleVisible && !o.mnavVisible && !o.nlinksVisible : !o.menuToggleVisible && !o.mnavVisible && o.nlinksVisible, route + '@' + w + ' navigation');
     check(o.images.every((i) => i.ok && i.reserved), route + '@' + w + ' images: ' + JSON.stringify(o.images.filter((i) => !i.ok || !i.reserved).map((i) => i.src)));
     if(template === 'article') {
@@ -345,6 +345,26 @@ try {
   await driver.wait(()=>driver.executeScript('return document.querySelector(".gallery-viewer[open] .viewer-stage img")?.naturalWidth > 0'),2500);
   await driver.actions().sendKeys(Key.ESCAPE).perform();
   await driver.wait(()=>driver.executeScript('return document.activeElement === arguments[0] && !document.querySelector(".gallery-viewer[open]")',report),1500);
+  // Gallery navigation must still work after zoom and when an end control becomes disabled.
+  await load('/work/carla-funk-photography/', 390);
+  const upload = await driver.findElement(By.css('#image-manager .lead a.original-image'));
+  await driver.executeScript('arguments[0].focus()', upload);
+  await driver.actions().sendKeys(Key.ENTER).perform();
+  const galleryImage = () => driver.executeScript('return document.querySelector(".gallery-viewer[open] .viewer-stage img")?.src');
+  const firstImage = await driver.wait(galleryImage, 3000);
+  const zoom = await driver.findElement(By.css('[data-viewer-zoom]'));
+  await zoom.click(); await zoom.click();
+  await driver.actions().sendKeys(Key.ARROW_RIGHT).perform();
+  await driver.wait(async () => { const source = await galleryImage(); return source && source !== firstImage; }, 3000);
+  const galleryFocus = () => driver.executeScript('return document.querySelector(".gallery-viewer[open]").contains(document.activeElement)');
+  check(await galleryFocus(), 'gallery retains keyboard focus when an image changes after zoom');
+  await driver.actions().sendKeys(Key.ARROW_LEFT).perform();
+  await driver.wait(async () => (await galleryImage()) === firstImage, 3000);
+  await driver.findElement(By.css('[data-viewer-next]')).click();
+  await driver.findElement(By.css('[data-viewer-prev]')).click();
+  check(await galleryFocus(), 'gallery retains keyboard focus when Previous becomes disabled');
+  await driver.actions().sendKeys(Key.ESCAPE).perform();
+  await driver.wait(() => driver.executeScript('return document.activeElement === arguments[0]',upload),1500);
   // INP from Event Timing: trusted clicks and keys on the main controls. Entries under the 16 ms observer floor are
   // not reported, so performance.interactionCount proves the interactions happened; the slowest must stay < 100 ms.
   const INP = `return new Promise((done) => { const seen = []; new PerformanceObserver((l) => seen.push(...l.getEntries())).observe({ type: 'event', buffered: true, durationThreshold: 16 });

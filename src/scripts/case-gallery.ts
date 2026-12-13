@@ -46,6 +46,11 @@ export function initCaseGallery() {
     const label = source?.alt || item.getAttribute('aria-label') || 'Project image';
     const token = ++request;
     resetZoom(); title.textContent = label; count.textContent = `${index+1} / ${items.length}`;
+    // A disabled control drops keyboard focus, which would strand the arrow keys outside the dialog.
+    const active = document.activeElement;
+    if (active === zoom || (active === previous && index === 0) || (active === next && index === items.length - 1)) {
+      stage.focus({ preventScroll: true });
+    }
     original.href = item.href; previous.disabled = index === 0; next.disabled = index === items.length-1;
     status.textContent = 'Loading image…'; zoom.disabled = true; stage.replaceChildren();
     const image = new Image(); image.alt = label;

@@ -3,12 +3,17 @@ import {parseFragment} from 'parse5';
 type Node={nodeName:string;value?:string;attrs?:{name:string;value:string}[];childNodes?:Node[]};
 const text=(node:Node):string=>node.nodeName==='#text'?node.value||'':['script','style','svg'].includes(node.nodeName)?'':(node.childNodes||[]).map(text).join(' ');
 
-/** Supporting image entities come from the same rendered public markup the visitor receives. */
-export function publicImageEntities(html:string,canonical:string):Record<string,unknown>[] {
+/** Use the exact public markup for both the article tables and supporting images. */
+export function publicPageEntities(html:string,canonical:string) {
+ const tables:{'@type':'Table';'@id':string;name:string;url:string}[]=[];
  const page=new URL(canonical),images=new Map<string,Record<string,unknown>>();
  const walk=(node:Node,ancestors:Node[]=[])=>{
   if(['script','style','template','noscript','form','dialog'].includes(node.nodeName))return;
   const attrs=Object.fromEntries((node.attrs||[]).map(a=>[a.name,a.value]));
+  if (node.nodeName==='table' && /^article-table-\d+$/.test(attrs.id) && attrs['aria-label'] && ancestors.some(n=>n.nodeName==='article' && n.attrs?.some(a=>a.name==='data-source-id'))) {
+   const url=canonical+'#'+attrs.id;
+   tables.push({'@type':'Table','@id':url,name:attrs['aria-label'],url});
+  }
   // An inactive carousel may hide a published photograph from the accessibility tree.
   // Its nonempty description still belongs in the public image graph.
   const decorative=attrs['aria-hidden']==='true'||attrs.role==='presentation';
@@ -28,5 +33,9 @@ export function publicImageEntities(html:string,canonical:string):Record<string,
   }
   for(const child of node.childNodes||[])walk(child,[...ancestors,node]);
  };
- walk(parseFragment(html) as Node);return [...images.values()];
+ walk(parseFragment(html) as Node);return {images:[...images.values()],tables};
+}
+
+export function publicImageEntities(html:string,canonical:string) {
+ return publicPageEntities(html,canonical).images;
 }

@@ -46,8 +46,8 @@
 .home-clients a:hover span{color:var(--color-teal-text)}
 .home-introduction .home-text-link{color:var(--ink)}
 .zn-editorial section.light{padding-block:clamp(46px,6vw,85px);background:#fff}
-.zn-editorial .project .art.brand-art{aspect-ratio:2.5;padding:10%}
-.zn-editorial .project .brand-art picture{width:min(100%,360px);height:100%}
+.zn-editorial .project .art.studio-art{aspect-ratio:3/2}
+.zn-editorial .project .studio-art picture{display:block;width:100%;height:100%}
 .zn-editorial .project .case-scene{width:100%;margin:0}
 .zn-editorial .light .project .meta{display:block}
 .zn-editorial .light .project h3{font:800 clamp(24px,2.35vw,36px)/1.1 var(--fd)}

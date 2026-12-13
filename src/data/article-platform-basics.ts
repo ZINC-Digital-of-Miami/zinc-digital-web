@@ -300,7 +300,7 @@ Business intelligence is the work of turning records into a decision someone can
 
 Suppose a store owner wants to know how much merchandise revenue remained on orders placed during a promotion. The owner is deciding whether to repeat the offer. You’ll need the original orders, discounts and any merchandise refunds tied to those orders.
 
-The orders placed during the promotion are your **cohort**. In this example, use US dollars and the store’s Central time for the start and end of the promotion. Agree on a cutoff for reviewing refunds. Exclude tax and shipping from both sides of the calculation.
+The orders placed during the promotion are your **cohort**. Let’s say the offer ran May 1 through May 7. Count refunds on those orders through May 31. Use Central time for both dates and US dollars throughout. Leave tax and shipping out of both sides of the calculation.
 
 **Net merchandise sales for the cohort = merchandise charged after discounts − merchandise refunded on those same orders by the cutoff.**
 
@@ -315,11 +315,13 @@ Here’s a fictional sample you can check by hand.
 
 The $240 figure tells you what customers originally paid for the merchandise. The $160 figure answers the owner’s question as of the cutoff.
 
-Where could $150 come from? Suppose somebody also deducted a $10 refund processed during the promotion for an order placed the month before. A report that subtracts all refunds processed during the promotion would include it. The promotion cohort excludes it. Check the order ID behind that $10 before you change a formula.
+Where did accounting get $150? Both the $20 and the $60 refunds went through by May 7. So did a $10 refund on an April order. No further refunds came in on these three orders through May 31.
+
+Accounting took the $240 and subtracted all $90 refunded that week. That leaves $150. For the promotion, only $80 belonged to those orders. Follow the $10 back to the April receipt and you can explain the difference without changing a single formula.
 
 ## Make the number reproducible
 
-Download the [metric definition worksheet](/downloads/metric-definition-check.csv). The first row uses those three orders. Give a colleague the original order and refund records, the formula and the dates. Have them calculate the result independently and enter what they got beside the expected $160.
+Download the [metric definition worksheet](/downloads/metric-definition-check.csv). The first example follows the three orders. The second shows what accounting counted that week. Give a colleague the original order and refund records, the formula and the dates. Have them calculate the result independently and enter what they got beside the expected $160.
 
 For your own report, give each measure a row and settle four questions.
 

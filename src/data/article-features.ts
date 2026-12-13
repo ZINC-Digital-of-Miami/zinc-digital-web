@@ -12,7 +12,7 @@ export const articleFeatures: AddedArticle[] = [{
   authorId: 1,
   layer: 'Build',
   related: ['apps', 'business-intelligence'],
-  dateGmt: '2026-12-12T14:08:26Z',
+  dateGmt: '2026-12-13T01:24:31Z',
   markdown: `The technician taps **Complete**. The visit disappears from the schedule. The customer calls the next morning to ask when somebody is coming.
 
 The gate was locked.
@@ -50,11 +50,13 @@ The [GOV.UK guide to writing user stories](https://www.gov.uk/service-manual/agi
 
 [Download the service visit worksheet (CSV)](/downloads/service-visit-workflow.csv) and open it in Excel or Google Sheets. The example rows describe the visit above. Copy the blank rows into a fresh sheet along with the headings, then use the language on your own work orders. Leave the observed result blank until somebody tries the task.
 
-Start with two test accounts and a fictional address. Have dispatch assign the job. Give the technician the phone and tell them the gate is locked. Resist the urge to point at a button. The [GOV.UK guide to moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) explains how to give someone a realistic task without walking them through the answer.
+Use a fictional address and four test accounts. You need a dispatcher, two technicians and someone in the office. Have dispatch assign visit **V-101** to the first technician. Hand that person the phone and tell them the gate is locked. Resist the urge to point at a button. The [GOV.UK guide to moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) explains how to give someone a realistic task without walking them through the answer.
 
-Check the result from the dispatcher’s account. Can they find the visit, explain the delay and book another time without calling the technician? Look up the original ID. You should see one open visit with the failed attempt in its history. The office should have nothing ready to bill.
+Ask dispatch to find **V-101** and explain the delay without calling the technician. You should see one open visit with the failed attempt in its history. Have the office look it up, too. Is anything ready to bill? There shouldn’t be.
 
-Now give the technician access to the site. Record the work, tap **Complete** twice and refresh both screens. The office should find one completion for the same ID. Reassign a separate test visit and check that the former assignee can no longer change it, even with the old screen open.
+Have dispatch book another time on **V-101**. This time the gate is open. Record the work, tap **Complete** twice and refresh the office screen. There should be one completed visit ready for billing, with the original attempt still on the record.
+
+Now try the part that tends to get missed in a demo. Assign **V-102** to the first technician and leave it open on the phone. Have dispatch give the job to the second technician. Try saving a change from the first phone. The app should refuse the edit. Check the second technician’s account to make sure the assignment is there and the old edit never got through.
 
 ## Decide what can wait
 

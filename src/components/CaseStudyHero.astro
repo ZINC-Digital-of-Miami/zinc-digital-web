@@ -1,5 +1,6 @@
 ---
 import Img from './Img.astro';
+import type { ImageMetadata } from 'astro';
 import { caseHeroes } from '../data/case-heroes';
 import { asset, type Case } from '../data/site';
 interface Props { study: Case }
@@ -13,7 +14,32 @@ const logoWidth = asset(study.hero).src.endsWith('.svg') ? 500 : Math.min(asset(
 const longTitle = hero.title.some(part => part.length > 12);
 const desktopRatio = hero.desktop && !hero.mobile ? asset(hero.desktop).width + ' / ' + asset(hero.desktop).height : undefined;
 const imageAlt = hero.imageDescription;
+const studioFiles = import.meta.glob<{default: ImageMetadata}>('../assets/work/case-material/*.png', { eager: true });
+const studioImage = hero.studio ? studioFiles['../assets'+asset(hero.studio).src].default : undefined;
 ---
+{hero.studio && studioImage ? (
+  <header class="search-hero" aria-labelledby={titleId} data-case-hero={study.slug}>
+    <div class="wrap">
+      <div class="case-topline"><p>ZINC / Selected work</p><p>{hero.scope}</p></div>
+      <div class="feature">
+        <div class="story">
+          <p class="client">{study.title}</p>
+          <h1 id={titleId}>{hero.title[0]} <span>{hero.title[1]}</span></h1>
+          <p class="intro">{hero.deck}</p>
+          <a class="read" href="#case-story">Explore the project <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure data-case-mockup={study.slug}>
+          <a data-gallery-image href={studioImage.src} aria-label={'Enlarge '+study.title+' illustration'}>
+            <Img k={hero.studio} alt={imageAlt} loading="eager" fetchpriority="high"
+              sizes="(max-width:600px) calc(100vw - 48px), (max-width:950px) 92vw, (min-width:1440px) 740px, 51vw"
+              widths={[480,720,960,1280]} quality={95} />
+          </a>
+          <figcaption>{hero.note} <span>Illustration</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+) : (
 <header class:list={['case-hero', { 'long-title':longTitle, 'identity-hero':hero.identity }]} aria-labelledby={titleId} data-case-hero={study.slug} style={'--case-accent:'+hero.accent}>
   <div class="wrap">
     <div class="case-topline"><p>ZINC / Selected work</p><p>{hero.scope}</p><span>{study.location}</span></div>
@@ -38,6 +64,7 @@ const imageAlt = hero.imageDescription;
     <div class="case-caption">{hero.captions.map((caption,i)=><span>0{i+1} / {caption}</span>)}<span>{hero.note}</span></div>
   </div>
 </header>
+)}
 <style>
 .case-hero{position:relative;overflow:hidden;background:#0b0c0d;color:#f5f3ed;--ink:#f5f3ed;--muted:#b7b7b0;--line:#353637;padding:42px 0 44px}
 .case-topline{display:flex;justify-content:space-between;gap:24px;font:10px/1.5 var(--fm);text-transform:uppercase;letter-spacing:.08em;color:#aaa9a3;border-bottom:1px solid #383937;padding-bottom:18px}.case-topline p{margin:0}
@@ -48,4 +75,39 @@ const imageAlt = hero.imageDescription;
 .case-mobile{position:absolute;right:0;bottom:73px;width:18%;padding:6px;background:#151515;border:1px solid #67645c;border-radius:24px;box-shadow:0 14px 28px #0005}.case-mobile-screen{aspect-ratio:390/844;overflow:hidden;border-radius:18px}.case-caption{display:flex;gap:36px;align-items:center;padding:23px 0 0;min-height:56px;font:10px/1.5 var(--fm);color:#aaa9a3;text-transform:uppercase;letter-spacing:.06em}.case-caption span:last-child{margin-left:auto}
 .case-montage{aspect-ratio:var(--montage-ratio,1800 / 760);overflow:hidden}.case-montage :global(picture){margin-top:var(--montage-offset,0);mask-image:var(--device-mask,none);mask-size:100% 100%;mask-repeat:no-repeat}.is-montage .case-accent-field{top:43%}.case-identity{position:relative;min-height:420px;width:91%;background:var(--case-accent);border:1px solid #0003;padding:32px clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;gap:50px;box-shadow:0 14px 32px #0005}.identity-meta{display:flex;justify-content:space-between;gap:20px;font:10px/1.5 var(--fm);color:#242424;text-transform:uppercase}.case-identity :global(picture){max-width:var(--logo-width);margin:auto}.case-identity :global(img){max-width:var(--logo-width);max-height:150px;object-fit:contain;margin:auto}.case-identity figcaption{font:400 clamp(24px,3.4vw,48px)/1.15 var(--fb);max-width:30ch;color:#181a1c;letter-spacing:-.03em}
 @media(max-width:760px){.case-hero{padding:28px 0 30px}.case-topline{font-size:8px;gap:12px}.case-topline>span{display:none}.case-hero h1{font-size:clamp(38px,10vw,68px);margin:28px 0 20px;overflow-wrap:normal}.case-hero h1 span{display:block}.long-title h1{font-size:clamp(29px,7.6vw,52px)}.case-deck{align-items:start;padding-bottom:28px;gap:14px}.case-deck p{font-size:17px;max-width:22ch}.case-deck a{font-size:9px;gap:12px;white-space:nowrap}.case-desktop{width:95%;border-radius:4px}.case-window{height:18px;padding:0 7px;font-size:5px}.case-window>span:first-child{font-size:4px}.case-desktop-screen{aspect-ratio:var(--screen-ratio,1.45)}.case-mobile{width:25%;bottom:70px;right:8px;padding:3px;border-radius:12px}.case-mobile-screen{border-radius:9px}.case-accent-field{top:38%;bottom:58px}.case-caption{padding-top:20px;gap:10px;justify-content:space-between;font-size:8px;flex-wrap:wrap}.case-caption span:last-child{margin:0;width:100%;font-size:8px;color:#aaa9a3}.case-identity{width:95%;min-height:320px;padding:24px;gap:35px}.identity-meta{font-size:8px}.identity-meta span:last-child{display:none}.case-identity figcaption{font-size:25px}.case-identity :global(img){max-height:100px}.identity-hero .case-accent-field{bottom:72px}}
+.search-hero{--ink:#fff;--muted:#c4c6c8;--line:#393c3f;background:#0b0c0d;color:var(--ink);padding:clamp(26px,3vw,48px) 0 clamp(32px,4.4vw,68px)}
+.search-hero .case-topline{font-size:12px;color:#c4c6c8;border-color:var(--line)}
+.search-hero .case-topline p+p{text-align:right}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) 55.5%;align-items:center;gap:4%;padding-top:clamp(38px,4.5vw,68px)}
+.feature p,.feature figure{margin:0}
+.feature .client{display:flex;align-items:center;gap:14px;font:600 clamp(19px,1.6vw,25px)/1.2 var(--fd);letter-spacing:-.025em}
+.client::before{content:"";height:2px;width:36px;background:var(--case-accent)}
+.feature h1{font:800 clamp(40px,4.42vw,64px)/1.045 var(--fd);letter-spacing:-.06em;text-transform:none;margin:25px 0 22px;color:#fff;text-wrap:balance}
+.feature h1 span{display:block;color:var(--case-accent)}
+.feature .intro{max-width:40ch;font:400 clamp(17px,1.43vw,21px)/1.55 var(--fb);letter-spacing:-.012em;color:#d0d2d5}
+.feature .read{display:inline-flex;align-items:center;gap:28px;min-height:46px;margin-top:24px;color:#fff;font:500 14px/1.4 var(--fm);border-bottom:1px solid var(--case-accent)}
+.feature .read span{color:var(--case-accent);font:400 21px/1 var(--fb)}
+.feature .read:hover{color:var(--case-accent)}
+.feature a:focus-visible{outline:3px solid var(--case-accent);outline-offset:5px}
+.feature figure a,.feature :global(picture),.feature :global(img){display:block;width:100%;height:auto}
+.feature figure a{overflow:hidden;border-radius:12px;cursor:zoom-in}
+.feature figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:14px;color:var(--muted);font:400 12px/1.5 var(--fm)}
+.feature figcaption span{letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+@media(max-width:950px){
+  .feature{grid-template-columns:1fr;gap:28px;padding-top:32px}
+  .feature h1{font-size:clamp(34px,9vw,68px);margin:20px 0}
+  .feature .intro{max-width:55ch;font-size:18px}
+  .feature .read{margin-top:14px}
+  .search-hero .case-topline{font-size:11px;gap:20px}
+  .feature figcaption{margin-top:10px}
+}
+@media(max-width:500px){
+  .feature{gap:22px;padding-top:26px}
+  .feature .intro{font-size:17px;line-height:1.5}
+  .feature .client{font-size:18px}
+  .feature h1{font-size:clamp(30px,9.7vw,48px);margin:16px 0}
+  .feature figure a{border-radius:8px}
+  .feature figcaption{font-size:11px}
+  .search-hero .case-topline{font-size:10px}
+}
 </style>

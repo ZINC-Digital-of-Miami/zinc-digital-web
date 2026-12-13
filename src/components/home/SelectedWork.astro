@@ -3,6 +3,7 @@ import ApprovedImage from '../ApprovedImage.astro';
 import Img from '../Img.astro';
 import CaseScene from '../CaseScene.astro';
 import OilSlider from './OilSlider.astro';
+import { caseHeroes } from '../../data/case-heroes';
 import { services, layers, caseBy } from '../../data/site';
 
 const projects = [
@@ -23,12 +24,13 @@ const projects = [
         {projects.map(([slug,summary])=>{
           const study=caseBy(slug);
           const oil=slug==='us-oil-solutions';
+          const hero=caseHeroes[slug];
           return <article class="project">
             {oil ? <OilSlider /> :
-              <a href={'/work/'+slug+'/'} class:list={['art',{'brand-art':slug!=='summit-marine-development'}]} aria-label={'View '+study.title+' case study'}>
+              <a href={'/work/'+slug+'/'} class:list={['art',{'studio-art':hero.studio}]} aria-label={'View '+study.title+' case study'}>
                 {slug==='summit-marine-development' ?
                   <CaseScene name="demand-summit" alt="ZINC’s Summit Marine Development website for Panama City waterfront services" /> :
-                  <Img k={study.hero} alt={study.title} sizes="(max-width: 760px) 65vw, 360px" />}
+                  <Img k={hero.studio!} alt={hero.imageDescription} sizes="(max-width:760px) calc(100vw - 82px), (min-width:1440px) 610px, 43vw" widths={[480,720,960,1280]} />}
               </a>
             }
             <div class="meta">

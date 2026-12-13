@@ -21,7 +21,7 @@ Use the same source, medium and campaign on both links. Put the difference in **
 
 ## Name the report row you want to see
 
-UTM parameters are labels you add to an incoming link. Decide which [marketing channel](/blog/seven-digital-channels-which-to-skip/) and promotion the visit belongs to, then write the labels in a shared [campaign link register](/downloads/campaign-link-register.csv). The sample row is for an email about a reporting workshop.
+UTM parameters are labels you add to an incoming link. Decide which [marketing channel](/blog/seven-digital-channels-which-to-skip/) and promotion the visit belongs to, then write the labels in a shared [campaign link register](/downloads/campaign-link-register.csv). The first two rows show the button and the text link in the same workshop email.
 
 | Parameter | Value for the email button | What it identifies |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ UTM parameters are labels you add to an incoming link. Decide which [marketing c
 | utm_campaign | reporting_workshop | The promotion shared by both links |
 | utm_content | main_button | The particular link inside that email |
 
-For the text link, copy the row and change only the placement and its content label. If your business uses a campaign ID, keep it with the campaign record too. Assign someone to approve new names and keep a list of the existing ones.
+For the text link at the bottom, use **footer_link** for **utm_content**. Leave the other three parameters alone. If your business uses a campaign ID, keep it with the campaign record too. Assign someone to approve new names and keep a list of the existing ones.
 
 Google’s [campaign URL guidance](https://support.google.com/analytics/answer/10917952?hl=en) explains the parameters and the corresponding report fields. The values are case-sensitive. Lowercase with underscores is a workable convention. If your team already has a consistent convention, keep it. Changing the spelling halfway through a promotion splits the comparison you were trying to make.
 
@@ -51,6 +51,8 @@ For a collection check, start a fresh session under the approved consent setting
 Once the data is available, go to **Reports → Acquisition → Traffic acquisition** in that property. Choose dates that include the test. If the report is missing, ask the property editor to locate or restore it.
 
 Choose **Session source / medium** and look for **newsletter / email**. Check **Session campaign** for **reporting_workshop**, adding it as a second dimension where available. Those fields describe the session. A returning customer may have first discovered you through an entirely different source. Google’s [Traffic acquisition guide](https://support.google.com/analytics/answer/12923437?hl=en) explains the difference.
+
+To compare the two links, open a [free-form exploration](https://support.google.com/analytics/answer/9327972?hl=en) for the same dates. Filter **Session campaign** to **reporting_workshop**. Put **Session manual ad content** in Rows and **Sessions** in Values. Google [maps utm_content to that session field](https://support.google.com/analytics/answer/11242870?hl=en). Look for **main_button** and **footer_link**. Those are sessions attributed to each placement. Your email platform can tell you how many clicks it recorded.
 
 Write the processed values and date in the register. If the expected row is missing, compare the sent URL with the final URL, check the property and consent state, and allow for processing. Renaming the campaign won’t recover a parameter that disappeared during a redirect.
 

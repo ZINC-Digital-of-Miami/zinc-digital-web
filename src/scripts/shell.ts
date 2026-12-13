@@ -1,5 +1,5 @@
 // shell.ts — runs on every page. Progressive enhancement only: all content is
-// server-rendered; this adds theme toggling, cursor, progress, reveals,
+// server-rendered; this adds theme toggling, progress, reveals,
 // scroll pins (case opener / before-after / horizontal shots / parallax),
 // magnetic buttons and screenshot tilt. Respects prefers-reduced-motion.
 const q = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -11,7 +11,6 @@ export function initShell() {
   initTheme();
   initMobileMenu();
   initServiceMenus();
-  initCursor();
   initMotion();
   initScroll();
   initTeamShuffle();
@@ -118,21 +117,6 @@ function initTheme() {
     paint();
     dispatchEvent(new CustomEvent('zinc-theme', { detail: t }));
   });
-}
-
-// ---- cursor ----
-function initCursor() {
-  const c = document.getElementById('zsCur');
-  if (!c || !fine() || reduce()) return;
-  let cx = 0, cy = 0, tx = 0, ty = 0, raf = 0;
-  const tick = () => { cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22; c.style.left = cx + 'px'; c.style.top = cy + 'px'; raf = requestAnimationFrame(tick); };
-  addEventListener('pointermove', (e) => {
-    tx = e.clientX; ty = e.clientY; if (!raf) tick(); c.classList.add('on');
-    const el = e.target as Element;
-    c.classList.toggle('big', !!el.closest?.('a,button,.chips li,.logo-c,.toc a,.person,.p-chip,summary,label'));
-    c.classList.toggle('hide', !!el.closest?.('input,select,textarea'));
-  }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', () => c.classList.remove('on'));
 }
 
 // ---- magnetic buttons + tilt ----

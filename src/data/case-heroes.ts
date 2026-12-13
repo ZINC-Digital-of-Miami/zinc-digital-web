@@ -1,7 +1,7 @@
 /** Presentation settings for the shared case-study layout. Source imagery stays project-specific. */
 export type CaseHero = {
   title: [string, string]; accent: string; deck: string; scope: string;
-  desktop?: string; mobile?: string; montage?: string; mask?: string;
+  studio?: string; desktop?: string; mobile?: string; montage?: string; mask?: string;
   identity?: boolean; imageDescription: string; captions: [string, string, string]; note: string;
 };
 export const caseHeroes: Record<string, CaseHero> = {
@@ -13,10 +13,20 @@ export const caseHeroes: Record<string, CaseHero> = {
   'felon-motorwerk': { imageDescription:'Felon Motorwerk motorcycle website creative displayed on desktop, laptop and phone', title:['Felon','Motorwerk.'], accent:'#d3cb55', deck:'From the website to the signs in the shop and the tags on the shirts.', scope:'Website, apparel & brand applications', montage:'felon-motorwerk-presentation', mask:'felon', captions:['Website','Apparel','Brand applications'], note:'Original website creative' },
   'summit-marine-development': { imageDescription:'Retained Summit Marine Development website displayed on desktop, laptop, tablet and phone, featuring waterfront construction', title:['Summit Marine','Development.'], accent:'#5ebec6', deck:'Local search and advertising for seawall repairs and new docks in Panama City.', scope:'Website, identity & campaigns', montage:'smd-devices', captions:['Website','Local search','Campaigns'], note:'Retained ZINC website presentation' },
   'us-oil-solutions': { imageDescription:'U.S. Oil Solutions second website in development, with oil-management services and a filtration-system illustration', title:['U.S. Oil','Solutions.'], accent:'#ebbd38', deck:'The public website and the work behind every restaurant visit.', scope:'Websites & operations application', desktop:'uos-second-site-desktop', mobile:'uos-second-site-mobile', captions:['First website','Operations app','Second website'], note:'Shown: second website · In progress' },
-  'carla-funk-photography': { imageDescription:'Existing Carla Funk Photography homepage with a group portrait on a lawn and portfolio navigation', title:['Carla Funk','Photography.'], accent:'#e8b2ba', deck:'A photography portfolio with a private upload tool in development.', scope:'Website & portfolio management', desktop:'carla-home-desktop', mobile:'carla-home-mobile', captions:['Photography','Website','Portfolio upgrade'], note:'Shown: existing website · Upgrade in progress' },
+  'carla-funk-photography': { imageDescription:'Carla Funk Photography’s published homepage with a family portrait and a link to the collections', title:['Carla Funk','Photography.'], accent:'#e8b2ba', deck:'Eleven collections. One private studio where Carla can take a photograph from her camera to the right gallery.', scope:'Website & portfolio management', desktop:'carla-home-live-desktop', mobile:'carla-home-live-mobile', captions:['Website','11 collections','Portfolio Studio'], note:'Launched November 2026' },
   'ballad-health': { imageDescription:'Ballad Health logo', title:['Ballad','Health.'], accent:'#54b4c5', deck:'Enterprise search through a healthcare merger.', scope:'Enterprise SEO · Merger SEO management', identity:true, captions:['Healthcare merger','Thousands of pages','Enterprise SEO'], note:'2018 merger engagement' },
-  'meade-tractor': { imageDescription:'Meade Tractor and John Deere dealer logos', title:['Meade','Tractor.'], accent:'#e1bd47', deck:'23 dealerships. 23 local markets.', scope:'Multi-location SEO', identity:true, captions:['Local search','Google Maps','Parts & service'], note:'23 locations' },
-  'general-shale': { imageDescription:'General Shale logo with its red building mark', title:['General','Shale.'], accent:'#df8065', deck:'Bringing Thin Brick to market.', scope:'Product launch support', identity:true, captions:['Brand marketing','Technical SEO','KPI reporting'], note:'National search' },
+  'meade-tractor': {
+    studio:'meade-local-search', title:['23 dealerships.','23 local markets.'], accent:'#f3cf52',
+    scope:'Local SEO & Google Maps', deck:'A tractor breaks down. Before the owner loads a trailer or makes the drive, there’s one call to make. Which dealership has the part?',
+    imageDescription:'Illustration of Meade Tractor’s Abingdon and Johnson City listings beside a phone with directions and a call button.',
+    captions:['Local search','Google Maps','Parts & service'], note:'Abingdon, VA and Johnson City, TN',
+  },
+  'general-shale': {
+    studio:'shale-thin-brick-launch', title:['Bringing Thin Brick','to market.'], accent:'#ff9273',
+    scope:'Product launch & enterprise SEO', deck:'An architect spots a wall in a magazine. What’s the name of that brick? We helped General Shale connect the story on the page to the product people could search for.',
+    imageDescription:'Illustration of a General Shale Thin Brick spread comparing gray, white and black mortar beside a search for the product.',
+    captions:['Publication marketing','Technical SEO','KPI reporting'], note:'Thin Brick in print and search',
+  },
   'las-vegas-safety': { imageDescription:'Las Vegas Safety restaurant-supply storefront displayed across desktop, laptop, tablet and phone', title:['Las Vegas','Safety & Supply.'], accent:'#ef6575', deck:'Rebuilding a restaurant supply catalog, one product photo at a time.', scope:'Ecommerce, identity & catalog production', montage:'lvs-case-devices-restaurant', captions:['Storefront','Identity','Catalog'], note:'Delivered restaurant storefront' },
   'zinc-fusion-v16': { imageDescription:'ZINC Fusion v16 in-development market dashboard with a price chart and market indicators; private figures removed', title:['ZINC Fusion','v16.'], accent:'#5fc4bb', deck:'A buyer’s view of the cost of waiting to purchase soybean oil.', scope:'Forecasting platform · In development', desktop:'fusion-v16-dashboard', captions:['Markets','Scenarios','Intelligence'], note:'In development · Private figures removed' },
   'the-lampstand-va': { imageDescription:'The Lampstand website with Hope and Healing messaging and a photograph of a person writing in a notebook', title:['The Lampstand','VA.'], accent:'#daa86e', deck:'Helping families find services and supporters find Night of Hope.', scope:'Website & ongoing pro bono support', desktop:'case-lampstand-home-desktop', mobile:'case-lampstand-home-mobile', captions:['Mission','Programs','Support'], note:'Existing website · Upgrade in progress' },
