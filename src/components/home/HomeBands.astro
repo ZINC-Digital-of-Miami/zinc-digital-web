@@ -1,4 +1,5 @@
 ---
+import Arrow from '../Arrow.astro';
 // Home uses its own hero, featured work and inquiry. The site shell owns the header and footer.
 import Img from '../Img.astro';
 import ApprovedHero from './ApprovedHero.astro';
@@ -45,14 +46,14 @@ const reading = [...new Set([...featured.map(slug=>posts.find(p=>p.slug===slug))
       <span class="kick">ZINC Digital / Panama City &amp; Miami</span>
       <h2 class="disp home-intro-title" id="homeIntroTitle">From search<br/>to <span>sale.</span></h2>
       <p class="intro-lede">A contractor wants a request for an estimate. A retailer wants an order. We plan the website, the campaign and the reporting around the action that matters to your business.</p>
-      <a class="home-text-link" href="/work/">Explore all {cases.length} projects ↗</a>
+      <a class="home-text-link" href="/work/">Explore all {cases.length} projects <Arrow /></a>
     </div>
     <nav class="home-lane-directory rv" id="hz" aria-label="Work by specialty">
       <span class="kick"><span class="mdot"></span> How we work</span>
       <ol>{laneNames.map((lane,i)=><li>
         <a href={workLanes[lane].path}>
           <span class="lab home-lane-number">0{i+1}</span>
-          <div><h3 class="disp">{lane}</h3><p>{lanes[lane]}</p></div><span class="home-lane-arrow" aria-hidden="true">↗</span>
+          <div><h3 class="disp">{lane}</h3><p>{lanes[lane]}</p></div><span class="home-lane-arrow" aria-hidden="true"><Arrow /></span>
         </a>
       </li>)}</ol>
     </nav>
@@ -90,7 +91,7 @@ const reading = [...new Set([...featured.map(slug=>posts.find(p=>p.slug===slug))
     <div class="notes rv">{reading.map(p=><a class="note" href={'/blog/'+p.slug+'/'}>
       <span class="lab">{dateLabel(p.dateGmt)} · {p.layer}</span><h3>{p.title}</h3>
     </a>)}</div>
-    <a class="home-text-link" href="/blog/">Read all articles ↗</a>
+    <a class="home-text-link" href="/blog/">Read all articles <Arrow /></a>
   </div>
 </section>
 

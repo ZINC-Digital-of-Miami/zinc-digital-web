@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 import ContactForm from './ContactForm.astro';
 import {services} from '../data/site';
 import {proposalPillar} from '../lib/proposal-pillar';
@@ -24,7 +25,7 @@ const href='/contact/'+(slug?'?service='+slug:'');
 ---
 <aside class="proposal-bar" aria-label={'Request '+(/^[aeiou]|^SEO/i.test(label)?'an ':'a ')+label+' proposal'} data-proposal-bar data-service-slug={slug}>
   <div class="proposal-bar-copy"><span class="proposal-eyebrow">From insight to a brief</span><strong>{label}</strong><span class="proposal-description">{slug?copy[slug]:'Tell us what you want to achieve.'}</span></div>
-  <a class="proposal-open" href={href} data-proposal-open data-service-slug={slug}>Request a proposal <span aria-hidden="true">↗</span></a>
+  <a class="proposal-open" href={href} data-proposal-open data-service-slug={slug}>Request a proposal <span aria-hidden="true"><Arrow /></span></a>
 </aside>
 <dialog class="proposal-drawer" data-proposal-drawer data-service-slug={slug} aria-labelledby="proposal-title" aria-describedby="proposal-description">
   <div class="proposal-drawer-head"><span class="proposal-eyebrow">ZINC / Request for proposal</span><button type="button" data-proposal-close class="proposal-close" aria-label="Close proposal drawer">Close <span aria-hidden="true">×</span></button></div>

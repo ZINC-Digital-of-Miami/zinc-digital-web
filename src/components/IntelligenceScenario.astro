@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 import type { IntelligenceScenario } from '../data/business-intelligence';
 interface Props { scenario: IntelligenceScenario }
 const { scenario } = Astro.props;
@@ -9,7 +10,7 @@ const { scenario } = Astro.props;
     <h3 id={`scenario-title-${scenario.id}`}>{scenario.title[0]}<br />{scenario.title[1]}</h3>
     <p>{scenario.description}</p>
     <div class="bi-decision-prompt">
-      <span class="bi-small-arrow" aria-hidden="true">↗</span>
+      <span class="bi-small-arrow" aria-hidden="true"><Arrow /></span>
       <div><span class="bi-eyebrow">The decision it supports</span><p>{scenario.decision}</p></div>
     </div>
   </div>
