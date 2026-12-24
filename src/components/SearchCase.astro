@@ -1,5 +1,4 @@
 ---
-import Arrow from './Arrow.astro';
 import CaseNumber from './CaseNumber.astro';
 import Img from './Img.astro';
 import CaseImage from './CaseImage.astro';
@@ -20,8 +19,8 @@ const story = engagementStories[study.slug];
         <h2>{story.title}</h2>
         <p>{story.intro}</p>
         {meade ?
-          <a class="source" href="https://meadetractor.com/locations/">Explore Meade’s dealership directory <span aria-hidden="true"><Arrow /></span></a> :
-          <a class="source" href="https://generalshale.com/old-brick-originals/">See General Shale’s Thin Brick collection <span aria-hidden="true"><Arrow /></span></a>}
+          <a class="source" href="https://meadetractor.com/locations/">Explore Meade’s dealership directory</a> :
+          <a class="source" href="https://generalshale.com/old-brick-originals/">See General Shale’s Thin Brick collection</a>}
       </div>
       {meade ? <figure>
         <div class="dealer-map">
@@ -92,10 +91,10 @@ const story = engagementStories[study.slug];
       <div>
         <h2 id="project-title">{meade ? 'Can customers find the right location?' : 'Launching a new product?'}</h2>
         <nav aria-label="Services behind this project">
-          {study.services.map(slug=><a href={'/services/'+slug+'/'}>{svcBy(slug).title} <span aria-hidden="true"><Arrow /></span></a>)}
+          {study.services.map(slug=><a href={'/services/'+slug+'/'}>{svcBy(slug).title}</a>)}
         </nav>
       </div>
-      <a class="btn fill" href={'/contact/?service='+study.services[0]}>Request a proposal <span aria-hidden="true"><Arrow /></span></a>
+      <a class="btn fill" href={'/contact/?service='+study.services[0]}>Request a proposal</a>
     </section>
   </div>
 </article>

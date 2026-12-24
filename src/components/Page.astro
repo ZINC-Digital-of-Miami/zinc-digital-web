@@ -230,7 +230,12 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
 
   <section class="p-band thin"><div class="wrap p-split"><div class="rv"><span class="kick">Before the work begins</span><h2 class="disp p-sec">Useful questions.</h2></div><div class="p-faq rv">{svc.questions.map(([qq, a]) => <details><summary>{qq}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div></section>
   {<section class="p-band thin"><div class="wrap"><p><a class="arrow" href={'/blog/category/' + svc.slug + '/'}>Read our {svc.title} articles</a></p>{categoryPosts(svc.slug,allPosts).length > 0 && <ul class="p-links">{categoryPosts(svc.slug,allPosts).slice(0,3).map(p=><li><a href={"/blog/"+p.slug+"/"}>{p.title}</a></li>)}</ul>}</div></section>}
-  <section class="p-band thin"><div class="wrap"><span class="kick rv">Connect the next part</span><h2 class="disp p-sec rv">Start with {svc.title.toLowerCase()}.</h2><div class="p-related rv"><a class="btn fill" href={link('/contact/', { service: svc.slug })}>Request a proposal</a><span class="brk"></span>{svc.related.map((s) => <a href={'/services/' + s + '/'}>{svcBy(s).title} </a>)}{moreCases.length > 0 && <><span class="brk"></span>{moreCases.map((c) => <a href={'/work/' + c.slug + '/'}>{c.title}</a>)}</>}<span class="brk"></span>{STUDIOS.map((s) => <a href={'/locations/' + s.id + '/'}>{s.name}</a>)}</div></div></section>
+  <section class="p-band thin"><div class="wrap"><span class="kick rv">Connect the next part</span><h2 class="disp p-sec rv">Start with {svc.title.toLowerCase()}.</h2><div class="p-related rv"><a class="btn fill" href={link('/contact/', { service: svc.slug })}>Request a proposal</a></div>
+    <div class="link-sets rv">
+      <section><h3>Related services</h3><ul>{svc.related.map((s) => <li><a href={'/services/' + s + '/'}>{svcBy(s).title}</a></li>)}</ul></section>
+      {moreCases.length > 0 && <section class="wide"><h3>Related work</h3><ul>{moreCases.map((c) => <li><a href={'/work/' + c.slug + '/'}>{c.title}</a></li>)}</ul></section>}
+      <section><h3>Locations</h3><ul>{STUDIOS.map((s) => <li><a href={'/locations/' + s.id + '/'}>{s.name}</a></li>)}</ul></section>
+    </div></div></section>
 </>)}
 
 {(t === 'services') && (
@@ -314,7 +319,7 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
     <div class="p-blog-controls rv">
       <div class="p-blog-select" data-blog-filters><label class="lab" for="blog-layer">Layer</label><select id="blog-layer" data-layer-select><option value="All">All layers</option>{layers.map(layer=><option value={layer}>{layer}</option>)}</select></div>
       <div class="p-blog-select" data-blog-topics><label class="lab" for="blog-topic">Topic</label><select id="blog-topic" data-topic-select><option value="All">All topics</option>{layers.map(layer=>topics.some(s=>s.layer===layer) && <optgroup label={layer}>{topics.filter(s=>s.layer===layer).map(s=><option value={s.slug}>{s.title}</option>)}</optgroup>)}</select></div>
-      <div class="p-blog-results"><span class="lab" data-result-count aria-live="polite">{archivePosts.length} {archivePosts.length === 1 ? 'article' : 'articles'}</span><button type="button" data-clear-filter disabled>Reset filters <span aria-hidden="true">↺</span></button></div>
+      <div class="p-blog-results"><span class="lab" data-result-count aria-live="polite">{archivePosts.length} {archivePosts.length === 1 ? 'article' : 'articles'}</span><button type="button" data-clear-filter disabled>Reset filters</button></div>
     </div>
     <div class="p-articles rv-stag" data-blog-list>{archivePosts.map((p,i) => <article class="p-art" data-layer={p.layer} data-topics={p.primaryService}>{articleImages[p.slug] && <div class="p-art-image"><Img k={articleImages[p.slug].asset} alt="" sizes={articleCardSizes} widths={articleHeroWidths} quality={articleImageQuality} loading={!feat && i===0 ? 'eager' : 'lazy'} fetchpriority={!feat && i===0 ? 'high' : undefined} /></div>}<span class="lab">{dateLabel(p.dateGmt)} / {p.layer}</span><h2><a href={'/blog/' + p.slug + '/'}>{p.title}</a></h2><p>{excerpt(p)}</p><span class="arrow" aria-hidden="true">Read the full article </span></article>)}</div>
     <div class="p-empty" data-empty hidden><h2 class="disp p-sec">No articles in this view yet.</h2><p class="p-muted">Clear the filters to see the full archive.</p><button class="btn fill" type="button" data-clear-filter>Clear filters</button></div>

@@ -1,5 +1,4 @@
 ---
-import Arrow from '../Arrow.astro';
 import Img from '../Img.astro';
 import CaseScene from '../CaseScene.astro';
 import OilSlider from './OilSlider.astro';
@@ -18,7 +17,7 @@ const projects = [
     <div class="wrap">
       <div class="section-head">
         <h2>Selected<br/>work<span class="pink">.</span></h2>
-        <a class="small-link" href="/work/">All work <Arrow /></a>
+        <a class="small-link" href="/work/">All work</a>
       </div>
       <div class="gallery">
         {projects.map(([slug,summary])=>{
@@ -34,7 +33,7 @@ const projects = [
               </a>
             }
             <div class="meta">
-              <h3><a href={'/work/'+slug+'/'}>{study.title} <span aria-hidden="true"><Arrow /></span></a></h3>
+              <h3><a href={'/work/'+slug+'/'}>{study.title}</a></h3>
               <p>{summary}</p>
             </div>
             {oil && <div class="project-links"><a href="/work/us-oil-solutions/#website">Website in development</a><a href="/work/us-oil-solutions/#operations-app">Operations app</a></div>}
@@ -47,13 +46,13 @@ const projects = [
     <div class="wrap">
       <div class="section-head">
         <h2>Services<span class="pink">.</span></h2>
-        <a class="small-link" href="/services/">All services <Arrow /></a>
+        <a class="small-link" href="/services/">All services</a>
       </div>
       <div class="service-directory">
         {layers.map(layer=><section>
           <h3>{layer}</h3>
           <ul>{services.filter(s=>s.layer===layer).map(s=><li>
-            <a href={'/services/'+s.slug+'/'}>{s.title}<span aria-hidden="true"><Arrow /></span></a>
+            <a href={'/services/'+s.slug+'/'}>{s.title}</a>
           </li>)}</ul>
         </section>)}
       </div>

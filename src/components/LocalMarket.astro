@@ -60,7 +60,7 @@ const otherServices=services.filter((s)=>s.slug!=='ai-search-optimization'&&s.sl
       <a href="/services/business-intelligence/">Explore business intelligence</a>
     </article>
   </div>
-  <div class="wrap"><nav class="p-related" aria-label="More services">{otherServices.map((s)=><a href={'/services/'+s.slug+'/'}>{s.title}</a>)}</nav></div>
+  <div class="wrap"><nav class="link-sets" aria-label="More services"><section class="wide"><h3>More services</h3><ul>{otherServices.map((s)=><li><a href={'/services/'+s.slug+'/'}>{s.title}</a></li>)}</ul></section></nav></div>
 </section>
 <section class="p-band"><div class="wrap local-intro">
   <div><span class="kick">Before the first conversation</span><h2 class="disp p-sec">{miami?'Show us one product.':'Tell us about one job.'}</h2></div>

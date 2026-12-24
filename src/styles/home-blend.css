@@ -40,10 +40,9 @@
 .zn-home-copy :is(.zn-mast,.zn-copy) p{width:auto;max-width:24.5em;font:400 clamp(18px,1.5vw,26px)/1.4 var(--fb);margin:16px 0 0}
 .zn-copy{margin-top:clamp(18px,2vw,32px)}
 .zn-copy h2{font-size:clamp(58px,6.2vw,96px)}
-.zn-stage .zn-inquiry{display:inline-flex;min-inline-size:min(16.5em,100%);align-items:center;justify-content:space-between;gap:24px;padding:0 20px;min-height:48px;background:var(--color-snow);color:var(--color-near-black);text-transform:uppercase;font:14px/1.25 var(--fm);letter-spacing:.03em;margin-top:24px}
-.zn-stage[data-lane=demand] .zn-inquiry{background:#111112;color:#fff}
-.zn-inquiry span{font:22px/1 var(--fb)}
-.zn-stage .zn-inquiry:is(:hover,:focus-visible),.zn-stage[data-lane=demand] .zn-inquiry:is(:hover,:focus-visible){background:#00b7ba;color:#111112}
+.zn-stage .zn-inquiry{display:inline-flex;align-items:center;justify-content:center;padding:0 24px;min-height:48px;border-radius:12px;background:#00b7ba;color:#111112;text-transform:uppercase;font:14px/1.25 var(--fm);letter-spacing:.04em;margin-top:24px;transition:background .25s,color .25s}
+.zn-stage .zn-inquiry:is(:hover,:focus-visible){background:var(--color-snow);color:#111112}
+.zn-stage[data-lane=demand] .zn-inquiry:is(:hover,:focus-visible){background:#111112;color:#fff}
 .zn-inquiry:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .zn-stage[data-lane=demand] .zn-inquiry:focus-visible{outline-color:#111112}
 @media(min-width:761px) and (max-width:1100px){.zn-hero{max-height:830px}.zn-home-copy{width:45%}.zn-stage[data-lane=intelligence] h2{font-size:4vw}}
@@ -57,7 +56,7 @@
  .zn-copy{margin-top:18px}
  .zn-hero .zn-stage .zn-copy h2{font-size:clamp(36px,10vw,50px)}
  .zn-hero .zn-stage[data-lane=intelligence] .zn-copy h2{font-size:clamp(27px,8vw,44px)}
- .zn-stage .zn-inquiry{display:flex;min-height:52px;margin:20px 0 24px;font-size:14px}
+ .zn-stage .zn-inquiry{margin:18px 0 24px}
  .zn-hero-picture{position:relative;inset:auto;flex:1 0 clamp(224px,69vw,385px);overflow:hidden}
  .zn-stage[data-lane] .zn-hero-picture picture{inset:0;width:100%;height:100%}
  .zn-stage[data-lane] .zn-hero-picture img{width:142%;height:100%;max-height:none;right:0;bottom:0;object-fit:contain;object-position:right bottom}
