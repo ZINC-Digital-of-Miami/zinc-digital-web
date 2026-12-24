@@ -546,10 +546,6 @@
   background: #14161a
 }
 
-.bi-platform .bi-analysis-footer span:nth-child(2) {
-  color: var(--magenta)
-}
-
 .bi-platform .bi-intelligence-detail {
   padding: 100px 0 90px
 }

@@ -4,30 +4,12 @@ export const businessIntelligenceLine = 'We build intelligence platforms that co
 export const businessIntelligenceDescription = 'Custom business intelligence platforms that connect your data, uncover hidden patterns and anomalies, and turn findings into decisions. Built by ZINC.';
 
 export const businessIntelligenceQuestions: [string, string][] = [
-  [
-    "How is this different from a dashboard?",
-    "A dashboard is one way to view information. A custom intelligence platform also connects data across systems, investigates relationships, surfaces anomalies, and brings the findings into decisions and workflows. Its dashboard is part of that experience."
-  ],
-  [
-    "What can a custom platform uncover?",
-    "It can help reveal changes in customer behavior, friction in a purchase journey, shifts in demand, emerging cost pressures, or unusual relationships between signals. The analysis is designed around your business questions and the data needed to answer them."
-  ],
-  [
-    "Can it work with our existing systems?",
-    "We investigate the required systems and available connections, including APIs, databases, and approved exports. Data definitions and refresh schedules are agreed for each source so the platform reflects how the business actually operates."
-  ],
-  [
-    "How does AI support the decisions?",
-    "AI helps analyze large datasets, identify relationships, and surface patterns worth investigating. The platform connects its findings to supporting evidence so your team can assess the explanation and decide how to act. A relationship between signals is not, by itself, proof of cause."
-  ],
-  [
-    "What makes the platform custom?",
-    "The data model, analysis, interfaces, and workflows are built around your industry and operating decisions. An ecommerce business and a procurement team need different signals, different questions, and different ways to use the answers."
-  ],
-  [
-    "Who owns the platform and the data?",
-    "You own your business data and the reporting code and metric definitions agreed in the scope. Ownership, access, and third-party dependencies are documented before the build begins."
-  ]
+  ["How is this different from a dashboard?", "A dashboard shows you numbers. This also connects your systems, looks for changes and relationships between them and shows the evidence. You still get a dashboard. It’s the part you look at."],
+  ["What could it show us that we can’t see now?", "It could show where shoppers give up before paying, which products sell well but earn little, or when costs start to creep up. We begin with the decisions you need to make, then find the data that can answer them."],
+  ["Will it connect to the systems we already use?", "Often, yes. We check each system first, because some offer a live connection and others only export files. We also agree on how often each one updates, so you know how old a number is."],
+  ["What does the AI actually do?", "It goes through large amounts of data and points out patterns worth a look. Each finding shows the evidence behind it. Two things moving together doesn’t prove one caused the other, so your team makes the call."],
+  ["Is it built for us, or is it a template?", "It’s built for you. A store and a purchasing team ask different questions, so they need different data, screens and reports."],
+  ["Who owns the platform and the data?", "You own your business data, plus the reporting code and metric definitions agreed in the scope. We write down who has access, and what depends on other companies’ software, before the build begins."]
 ];
 
 export type IntelligenceScenario = {

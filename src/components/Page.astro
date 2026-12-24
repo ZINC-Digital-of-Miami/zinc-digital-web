@@ -79,10 +79,10 @@ const postAuthor = post ? authorFor(post.author.name) : undefined;
 const urlLabel = 'zincdigital.co' + route.path;
 const eyebrow = 'ZINC / ' + (route.layer || ({ '404': '404', case: 'case', location:'Florida' } as Record<string, string>)[t] || t);
 const pageLede = categoryService ? categoryEditorial[categoryService.slug].intro : svc ? svc.line : study ? study.line : t === 'privacy' || t === 'terms' || t === 'article' ? '' : lede[t] || '';
-const meta = post ? dateLabel(post.dateGmt) + ' / ' + post.author.name + ' / ' + post.layer : t === 'work' ? cases.length + ' cases / Build · Demand · Intelligence / Miami · Panama City · Las Vegas' : t === 'services' ? services.length + ' services / 3 layers / one connected system' : '';
+const meta = post ? dateLabel(post.dateGmt) + ' / ' + post.author.name + ' / ' + post.layer : t === 'work' ? cases.length + ' cases / Build · Demand · Intelligence / Miami · Panama City · Las Vegas' : t === 'services' ? services.length + ' services / Build · Demand · Intelligence' : '';
 const titleCls = route.title.length > 34 ? 'long' : '';
 const revealHeader = t !== 'blog' && t !== 'article' && t !== 'author';
-const layerGrid = layers.map((layer, i) => ({ layer, on: svc ? svc.layer === layer : true, label: pad(i) + ' / ' + (svc && svc.layer === layer ? 'Current layer' : 'Connected layer'), services: services.filter((s) => s.layer === layer) }));
+const layerGrid = layers.map((layer, i) => ({ layer, on: svc ? svc.layer === layer : true, label: pad(i) + ' / ' + (svc && svc.layer === layer ? 'Current layer' : 'Layer'), services: services.filter((s) => s.layer === layer) }));
 const dots = Array.from({ length: 144 }, (_, i) => ({ cls: (i * 7) % 13 === 0 ? 't' : '', delay: ((i % 12) * 0.12 + Math.floor(i / 12) * 0.08).toFixed(2) + 's' }));
 // case section numbering counts only rendered sections
 let sec: Record<string, string> = {};
@@ -209,9 +209,9 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
 {t === 'subscribe' && <SubscriptionSignup />}
 
 {svc && (<>
-  {serviceCopy?.fit && <section class="p-band thin"><div class="wrap p-split"><div><span class="kick">Who it is for</span><h2 class="disp p-sec">A clear purpose for the work.</h2><p class="p-body p-muted">{serviceCopy.fit}</p></div><div><h2 class="disp p-sec">Before we start.</h2><p class="p-body p-muted">{serviceCopy.prepare}</p></div></div></section>}
-  <section class="p-band"><div class="wrap"><span class="kick rv">Service specification</span><h2 class="disp p-sec rv">What the work includes.</h2>
-    <dl class="p-spec rv rv-stag"><div><dt class="lab">Deliverables</dt><dd><ul>{svc.deliverables.map((d, i) => <li><i>{pad(i)}</i><span>{d}</span></li>)}</ul></dd></div><div><dt class="lab">Cadence</dt><dd>{svc.cadence}</dd></div><div><dt class="lab">Client owns</dt><dd>{svc.owns}</dd></div><div><dt class="lab">Reported</dt><dd>{svc.reported}</dd></div></dl>
+  {serviceCopy?.fit && <section class="p-band thin"><div class="wrap p-split"><div><span class="kick">Who it is for</span><h2 class="disp p-sec">Is this right for you?</h2><p class="p-body p-muted">{serviceCopy.fit}</p></div><div><h2 class="disp p-sec">What we’ll need from you.</h2><p class="p-body p-muted">{serviceCopy.prepare}</p></div></div></section>}
+  <section class="p-band"><div class="wrap"><span class="kick rv">What you get</span><h2 class="disp p-sec rv">What the work includes.</h2>
+    <dl class="p-spec rv rv-stag"><div><dt class="lab">What we do</dt><dd><ul>{svc.deliverables.map((d, i) => <li><i>{pad(i)}</i><span>{d}</span></li>)}</ul></dd></div><div><dt class="lab">How often</dt><dd>{svc.cadence}</dd></div><div><dt class="lab">What you own</dt><dd>{svc.owns}</dd></div><div><dt class="lab">What we report</dt><dd>{svc.reported}</dd></div></dl>
   </div></section>
   <section class="s-open studio-service-opening"><div class="wrap s-open-in">
     <div class="rv"><span class="kick">{layerMeta[svc.layer].kick}</span><h2 class="disp p-sec">{layerMeta[svc.layer].line}</h2><p class="p-body p-muted" style="margin-top:22px">{layerMeta[svc.layer].body}</p></div>
@@ -230,7 +230,7 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
 
   <section class="p-band thin"><div class="wrap p-split"><div class="rv"><span class="kick">Before the work begins</span><h2 class="disp p-sec">Useful questions.</h2></div><div class="p-faq rv">{svc.questions.map(([qq, a]) => <details><summary>{qq}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div></section>
   {<section class="p-band thin"><div class="wrap"><p><a class="arrow" href={'/blog/category/' + svc.slug + '/'}>Read our {svc.title} articles</a></p>{categoryPosts(svc.slug,allPosts).length > 0 && <ul class="p-links">{categoryPosts(svc.slug,allPosts).slice(0,3).map(p=><li><a href={"/blog/"+p.slug+"/"}>{p.title}</a></li>)}</ul>}</div></section>}
-  <section class="p-band thin"><div class="wrap"><span class="kick rv">Connect the next part</span><h2 class="disp p-sec rv">Start with {svc.title.toLowerCase()}.</h2><div class="p-related rv"><a class="btn fill" href={link('/contact/', { service: svc.slug })}>Request a proposal</a></div>
+  <section class="p-band thin"><div class="wrap"><span class="kick rv">Connect the next part</span><h2 class="disp p-sec rv">Start with {svc.title}.</h2><div class="p-related rv"><a class="btn fill" href={link('/contact/', { service: svc.slug })}>Request a proposal</a></div>
     <div class="link-sets rv">
       <section><h3>Related services</h3><ul>{svc.related.map((s) => <li><a href={'/services/' + s + '/'}>{svcBy(s).title}</a></li>)}</ul></section>
       {moreCases.length > 0 && <section class="wide"><h3>Related work</h3><ul>{moreCases.map((c) => <li><a href={'/work/' + c.slug + '/'}>{c.title}</a></li>)}</ul></section>}
@@ -239,7 +239,7 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
 </>)}
 
 {(t === 'services') && (
-  <section class="p-band studio-lanes" id="service-directory"><div class="wrap"><span class="kick rv">The connected system</span><h2 class="disp p-sec rv">Build. Demand. Intelligence.</h2>
+  <section class="p-band studio-lanes" id="service-directory"><div class="wrap"><span class="kick rv">How they fit together</span><h2 class="disp p-sec rv">Build. Demand. Intelligence.</h2>
     <div class="p-layers rv rv-stag">{layerGrid.map((l) => <div id={l.layer.toLowerCase()} class:list={['p-layer', 'studio-lane-card', { on: l.on }]}><div class="p-layer-mot" aria-hidden="true"><div class="ring rgA"></div><div class="ring rgB"></div><div class="ring rgC"></div><div class="cdot"></div></div><span class="lab">{l.label}</span><h3 class="disp p-layer-h">{l.layer}</h3><p class="p-body p-muted">{serviceLayerIntroductions[l.layer]}</p>{t === 'services' && <div class="studio-lane-image"><CaseScene name={laneScenes[l.layer]} alt={l.layer + ' project mockups'} /></div>}<ul class="p-links">{l.services.map((s) => <li><a class={svc?.slug === s.slug ? 'cur' : ''} href={'/services/' + s.slug + '/'} aria-current={svc?.slug === s.slug ? 'page' : undefined}><span>{s.title}</span></a></li>)}</ul></div>)}</div>
   </div></section>
 )}
@@ -304,10 +304,10 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
 {study && <CaseStudyFooter study={study} />}
 
 {t === 'about' && (<>
-  <section class="p-band"><div class="wrap p-split"><h2 class="disp p-sec rv" style="margin:0">The business sets the work.</h2><div class="rv"><p class="p-body">ZINC brings build, demand and intelligence into one working relationship.</p><p class="p-muted" style="margin:20px 0 0;max-width:52ch">The team’s roles span business strategy, content, ecommerce, applications and code. Responsibilities are made explicit for each engagement.</p></div></div></section>
+  <section class="p-band"><div class="wrap p-split"><h2 class="disp p-sec rv" style="margin:0">We start with your business.</h2><div class="rv"><p class="p-body">One team builds the site, brings people to it and reports what happened.</p><p class="p-muted" style="margin:20px 0 0;max-width:52ch">Between us we cover strategy, content, ecommerce, apps and code. You’ll know who is doing your work.</p></div></div></section>
   <section class="p-band thin"><div class="wrap p-split"><div class="rv"><span class="kick">Pro bono support</span><h2 class="disp p-sec">Straight Street and The Lampstand.</h2></div><div class="rv"><p class="p-body">ZINC supports Straight Street and The Lampstand in Virginia pro bono. The relationship began through Kirk Musick’s lifelong friendship with Keith Farmer.</p><p class="p-muted" style="margin-top:20px">Straight Street provides a Christian community where at-risk youth can build relationships, develop skills and find support. The Lampstand serves people affected by sexual exploitation through prevention education, professional training, wraparound support and residential care.</p><p><a class="arrow" href="/work/straight-street-ministries/">Our support for Straight Street </a></p><p><a class="arrow" href="/work/the-lampstand-va/">Our support for The Lampstand </a></p></div></div></section>
   <section class="p-band thin studio-team"><div class="wrap"><span class="kick rv">The people doing the work</span><div class="team" data-team>{team.map((p) => <div class="person rv"><div class="person-ph"><img src={asset(p.photo).src} alt={p.name} width={asset(p.photo).width} height={asset(p.photo).height} loading="lazy" decoding="async" /></div><div class="person-n">{p.name}</div><div class="lab" style="margin-top:6px">{p.role}</div></div>)}</div></div></section>
-  <section class="p-band thin"><div class="wrap p-split"><div class="rv"><span class="kick">How an engagement runs</span><h2 class="disp p-sec">A clear working sequence.</h2></div><ol class="p-seq rv rv-stag">{sequence.map(([name, body], i) => <li><span class="lab">{pad(i)}</span><div><h3 class="disp">{name}</h3><p>{body}</p></div></li>)}</ol></div></section>
+  <section class="p-band thin"><div class="wrap p-split"><div class="rv"><span class="kick">How an engagement runs</span><h2 class="disp p-sec">What happens after you hire us.</h2></div><ol class="p-seq rv rv-stag">{sequence.map(([name, body], i) => <li><span class="lab">{pad(i)}</span><div><h3 class="disp">{name}</h3><p>{body}</p></div></li>)}</ol></div></section>
 </>)}
 
 {t === 'blog' && (<>
