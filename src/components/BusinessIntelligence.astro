@@ -5,7 +5,7 @@ import IntelligenceHero from './IntelligenceHero.astro';
 import NeuralNetwork from './NeuralNetwork.astro';
 import { businessIntelligenceQuestions, businessIntelligenceScenarios } from '../data/business-intelligence';
 import '../styles/business-intelligence.css';
-import {caseBy} from '../data/site';
+import {STUDIOS,caseBy} from '../data/site';
 import {categoryPosts} from '../data/blog-categories';
 const {posts}=await (await import('../lib/content')).loadPublished();
 const guides=categoryPosts('business-intelligence',posts).slice(0,3);
@@ -93,6 +93,7 @@ const project=caseBy('zinc-fusion-v16');
 <a class="bi-text-link bi-ink-link" href="/blog/category/business-intelligence/">Read our Business Intelligence articles </a>
 <ul>{guides.map(post=><li><a class="bi-text-link bi-ink-link" href={"/blog/"+post.slug+"/"}>{post.title}</a></li>)}</ul>
 {project.services.includes("business-intelligence") && <p>Explore <a class="bi-text-link bi-ink-link" href="/work/zinc-fusion-v16/">ZINC Fusion v16</a>, a commodity forecasting platform in development.</p>}
+<p>{STUDIOS.map((s,i)=><>{i>0&&' / '}<a class="bi-text-link bi-ink-link" href={'/locations/'+s.id+'/'}>{s.name}</a></>)}</p>
 </div>
 <div class="bi-faq-list">{businessIntelligenceQuestions.map(([question, answer]) => (
         <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p>

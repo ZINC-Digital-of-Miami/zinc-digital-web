@@ -50,7 +50,7 @@ import { articleImages } from '../data/article-images';
 import {categoryPosts, categoryEditorial} from '../data/blog-categories';
 import { readingGuides, guideFor, readingPath } from '../data/blog-strategy';
 import type { Inquiry } from '../lib/inquiry';
-import { services, cases, layers, layerMeta, contract, readout, team, sequence, privacy, terms, lede, asset, svcBy, caseBy, pad, link, dateLabel, excerpt, type Route, type Layer } from '../data/site';
+import { STUDIOS, services, cases, layers, layerMeta, contract, readout, team, sequence, privacy, terms, lede, asset, svcBy, caseBy, pad, link, dateLabel, excerpt, type Route, type Layer } from '../data/site';
 import {legalUpdated} from '../data/legal';
 interface Props { route: Route; form?: { values?: Partial<Inquiry>; error?: string } }
 const { route, form } = Astro.props;
@@ -64,6 +64,7 @@ const svc = t === 'service' ? svcBy(route.slug!) : null;
 const serviceCopy=svc ? serviceEditorial[svc.slug] : undefined;
 const pageHeading=serviceCopy?.heading || (t==='services' ? 'Web Design, SEO, Paid Media and Business Intelligence Services' : t==='blog'&&!categoryService ? 'SEO, Ecommerce and Business Intelligence Articles' : route.title);
 const serviceCase = svc?.caseSlug ? caseBy(svc.caseSlug) : null;
+const moreCases = svc ? cases.filter((c) => c.services?.includes(svc.slug) && c.slug !== serviceCase?.slug) : [];
 const serviceProofAssets: Record<string, string> = { apps: 'uos-current-technicians-desktop' };
 const serviceProof = svc && serviceCase ? serviceProofAssets[svc.slug] || serviceCase.hero : null;
 const serviceScene = svc ? ({'web-design':'build-uos', apps:'intelligence-uos', 'business-intelligence':'intelligence-fusion'} as Record<string,string>)[svc.slug] : undefined;
@@ -229,7 +230,7 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
 
   <section class="p-band thin"><div class="wrap p-split"><div class="rv"><span class="kick">Before the work begins</span><h2 class="disp p-sec">Useful questions.</h2></div><div class="p-faq rv">{svc.questions.map(([qq, a]) => <details><summary>{qq}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div></section>
   {<section class="p-band thin"><div class="wrap"><p><a class="arrow" href={'/blog/category/' + svc.slug + '/'}>Read our {svc.title} articles</a></p>{categoryPosts(svc.slug,allPosts).length > 0 && <ul class="p-links">{categoryPosts(svc.slug,allPosts).slice(0,3).map(p=><li><a href={"/blog/"+p.slug+"/"}>{p.title}</a></li>)}</ul>}</div></section>}
-  <section class="p-band thin"><div class="wrap"><span class="kick rv">Connect the next part</span><h2 class="disp p-sec rv">Start with {svc.title.toLowerCase()}.</h2><div class="p-related rv"><a class="btn fill" href={link('/contact/', { service: svc.slug })}>Request a proposal</a><span class="brk"></span>{svc.related.map((s) => <a href={'/services/' + s + '/'}>{svcBy(s).title} </a>)}</div></div></section>
+  <section class="p-band thin"><div class="wrap"><span class="kick rv">Connect the next part</span><h2 class="disp p-sec rv">Start with {svc.title.toLowerCase()}.</h2><div class="p-related rv"><a class="btn fill" href={link('/contact/', { service: svc.slug })}>Request a proposal</a><span class="brk"></span>{svc.related.map((s) => <a href={'/services/' + s + '/'}>{svcBy(s).title} </a>)}{moreCases.length > 0 && <><span class="brk"></span>{moreCases.map((c) => <a href={'/work/' + c.slug + '/'}>{c.title}</a>)}</>}<span class="brk"></span>{STUDIOS.map((s) => <a href={'/locations/' + s.id + '/'}>{s.name}</a>)}</div></div></section>
 </>)}
 
 {(t === 'services') && (
