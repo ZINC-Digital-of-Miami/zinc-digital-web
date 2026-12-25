@@ -35,7 +35,7 @@ const MAX_FRAMES = { 375: 52, 768: 28, 1440: 28 };
 const designUrl = (base, t) => (t[2] ? base + '/' + encodeURIComponent(t[2]) : base + '/' + encodeURIComponent('ZINC Site.dc.html') + '#' + t[1]);
 
 // Interaction states, captured at 375 and 1440 in light: [template, name, steps]. Selectors and labels are the ones
-// the site and the Design share (.p-chip filters, .p-ctrls buttons, .p-faq), so the same steps drive both.
+// the site and the Design share (.p-chip filters, .p-ctrls buttons), so the same steps drive both.
 const NEXT = '.p-ctrls .btn.fill';
 const STATES = [
   ['blog', 'filter-intelligence', [['clickText', '.p-chip:not(.sm)', 'Intelligence'], ['scroll', '.p-chip']]],
@@ -43,7 +43,6 @@ const STATES = [
   ['contact', 'step-1-error', [['scroll', 'form, .p-form'], ['click', NEXT]]],
   ['contact', 'step-2', [['scroll', 'form, .p-form'], ['fill'], ['click', NEXT]]],
   ['contact', 'step-3', [['scroll', 'form, .p-form'], ['fill'], ['click', NEXT], ['select'], ['click', NEXT]]],
-  ['service-demand', 'faq-open', [['scroll', '.p-faq'], ['click', '.p-faq summary']]],
   ['home', 'mobile-nav', [['scroll-top']]],
 ];
 

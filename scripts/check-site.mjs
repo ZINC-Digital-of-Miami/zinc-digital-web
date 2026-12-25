@@ -171,7 +171,7 @@ for (const { rel, html } of pages) {
   const ld = []; for (const b of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { const j = JSON.parse(b[1]); ld.push(...(j['@graph'] || [j])); } catch (e) { fail(rel + ' has JSON-LD that does not parse: ' + e.message); } }
   const types = ld.map((x) => x['@type']);
   check(types.includes('Organization') && types.includes('WebSite') && types.includes('BreadcrumbList') && types.filter((x) => x === 'LocalBusiness').length === 2, rel + ' JSON-LD lacks Organization, the two office locations, WebSite or BreadcrumbList: ' + types.join(', '));
-  if (rel.startsWith('services/') && rel !== 'services/index.html') check(types.includes('Service') && types.includes('FAQPage'), rel + ' JSON-LD lacks Service or FAQPage');
+  if (rel.startsWith('services/') && rel !== 'services/index.html') check(types.includes('Service'), rel + ' JSON-LD lacks Service');
   if (rel.startsWith('blog/category/')) check(types.includes('CollectionPage') && !types.includes('BlogPosting'),rel+' must describe a category collection');
   if (rel.startsWith('blog/') && rel !== 'blog/index.html' && !rel.startsWith('blog/category/')) {
     const a = ld.find((x) => x['@type'] === 'BlogPosting');

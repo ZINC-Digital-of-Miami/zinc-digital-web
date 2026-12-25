@@ -16,7 +16,7 @@ const two = pages.length === 2;
         <CaseImage k={key+'-desktop'} alt={description+' on desktop'} sizes={two ? '(max-width: 900px) 68vw, 35vw' : '(max-width: 980px) 68vw, 23vw'} widths={[390,640,960,1440,1800]} quality={93}/>
         <CaseImage k={key+'-mobile'} alt={description+' on a phone'} sizes={two ? '(max-width: 900px) 21vw, 11vw' : '(max-width: 980px) 21vw, 7vw'} widths={[195,390,780]} quality={93}/>
       </div>
-      <figcaption><a href={href}>{label} <span aria-hidden="true">↗</span></a></figcaption>
+      <figcaption><a href={href}>{label}</a></figcaption>
     </figure>
   )}
 </div>

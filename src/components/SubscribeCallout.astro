@@ -9,7 +9,7 @@ const selected = subscriptionTopic(Astro.props.topic);
     <h2 class="disp">Choose your how-to topics</h2>
     <p>{selected ? 'Start with ' + selected.title + ', then choose any other subjects you want.' : 'Practical guides on the topics you choose.'} Pick one subject or several, and change your interests at any time.</p>
   </div>
-  <a class="btn ghost" href={subscriptionHref(selected?.slug)}>Choose topics <span aria-hidden="true">↗</span></a>
+  <a class="btn ghost" href={subscriptionHref(selected?.slug)}>Choose topics</a>
 </section>
 <style>
  .subscribe-callout{display:flex;align-items:center;justify-content:space-between;gap:32px;border-top:1px solid var(--line);padding:36px 0;margin-top:36px;text-align:left}

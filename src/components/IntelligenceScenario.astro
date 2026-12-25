@@ -9,7 +9,6 @@ const { scenario } = Astro.props;
     <h3 id={`scenario-title-${scenario.id}`}>{scenario.title[0]}<br />{scenario.title[1]}</h3>
     <p>{scenario.description}</p>
     <div class="bi-decision-prompt">
-      <span class="bi-small-arrow" aria-hidden="true">↗</span>
       <div><span class="bi-eyebrow">The decision it supports</span><p>{scenario.decision}</p></div>
     </div>
   </div>
@@ -36,6 +35,6 @@ const { scenario } = Astro.props;
         <p>{scenario.trigger}</p>
       </div>
     </div>
-    <div class="bi-analysis-footer"><span>Follow the evidence</span><span aria-hidden="true">→</span><span>Set the next priority</span></div>
+    <div class="bi-analysis-footer"><span>Follow the evidence</span><span>Set the next priority</span></div>
   </div>
 </section>

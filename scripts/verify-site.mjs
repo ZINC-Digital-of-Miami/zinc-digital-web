@@ -207,11 +207,10 @@ try {
       await driver.findElement(By.id('themeToggle')).click(); check((await observe()).theme === 'light', route + ' toggle → light');
     }
   }
-  // keyboard: skip link + Enter on toggle + Space on FAQ
+  // keyboard: skip link + Enter on toggle
   await load('/services/seo/', 1440);
   await driver.actions().sendKeys(Key.TAB).perform(); check(await driver.executeScript('return document.activeElement.classList.contains("skip-link")'), 'first Tab lands on skip link');
   await driver.executeScript('document.getElementById("themeToggle").focus()'); await driver.actions().sendKeys(Key.ENTER).perform(); check((await observe()).theme === 'dark', 'Enter toggles theme'); await driver.actions().sendKeys(Key.ENTER).perform();
-  await driver.executeScript('document.querySelector(".p-faq summary").focus()'); await driver.actions().sendKeys(Key.SPACE).perform(); check(await driver.executeScript('return document.querySelector(".p-faq details").open'), 'Space opens FAQ');
   const openMenu = async () => { await driver.findElement(By.id('mobileMenuToggle')).click(); await driver.wait(() => driver.executeScript('return document.getElementById("mobileMenu").dataset.visible === "true"'), 1500); await settle(); };
   for (const [route,width] of [['/',375],['/',1440],['/work/',1440],['/work/build/',1440],['/work/demand/',1440],['/work/intelligence/',1440]]) {
     await load(route,width);
@@ -373,7 +372,6 @@ try {
   for (const [route, steps] of [
     ['/', [['click', '#themeToggle'], ['click', '#themeToggle']]],
     ['/blog/', [['select', '[data-layer-select]', 'Build'], ['select', '[data-layer-select]', 'Demand'], ['select', '[data-topic-select]', 'SEO'], ['select', '[data-layer-select]', 'All layers']]],
-    ['/services/seo/', [['click', '.p-faq summary'], ['click', '.p-faq summary']]],
     ['/contact/', [['click', '[data-next]'], ['type', '#inquiry-name']]],
   ]) {
     await load(route, 1440);
