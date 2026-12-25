@@ -3,7 +3,7 @@ import IntelligenceScenario from './IntelligenceScenario.astro';
 import {serviceEditorial} from '../data/service-editorial';
 import IntelligenceHero from './IntelligenceHero.astro';
 import NeuralNetwork from './NeuralNetwork.astro';
-import { businessIntelligenceQuestions, businessIntelligenceScenarios } from '../data/business-intelligence';
+import { businessIntelligenceScenarios } from '../data/business-intelligence';
 import '../styles/business-intelligence.css';
 import {STUDIOS,caseBy} from '../data/site';
 import {categoryPosts} from '../data/blog-categories';
@@ -87,18 +87,12 @@ const project=caseBy('zinc-fusion-v16');
 </div>
 </div>
 </section>
-<section class="bi-faqs bi-light"><div class="bi-shell bi-faq-grid"><div><p class="bi-eyebrow bi-teal">Before we build</p>
-<h2 class="bi-display">A few useful<br />{' '}questions.</h2>
-<p>A platform designed around the way your business works.</p>
-<a class="bi-text-link bi-ink-link" href="/blog/category/business-intelligence/">Read our Business Intelligence articles </a>
+<section class="bi-reading bi-light"><div class="bi-shell bi-reading-grid"><h2 class="bi-display">A platform designed around the way your business works.</h2>
+<div><a class="bi-text-link bi-ink-link" href="/blog/category/business-intelligence/">Read our Business Intelligence articles </a>
 <ul>{guides.map(post=><li><a class="bi-text-link bi-ink-link" href={"/blog/"+post.slug+"/"}>{post.title}</a></li>)}</ul>
 {project.services.includes("business-intelligence") && <p>Explore <a class="bi-text-link bi-ink-link" href="/work/zinc-fusion-v16/">ZINC Fusion v16</a>, a commodity forecasting platform in development.</p>}
 <p>{STUDIOS.map((s,i)=><>{i>0&&' / '}<a class="bi-text-link bi-ink-link" href={'/locations/'+s.id+'/'}>{s.name}</a></>)}</p>
 </div>
-<div class="bi-faq-list">{businessIntelligenceQuestions.map(([question, answer]) => (
-        <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p>
-</details>
-      ))}</div>
 </div>
 </section>
 <section class="bi-closing bi-dark"><div class="bi-shell"><p class="bi-eyebrow">Build + Intelligence</p>

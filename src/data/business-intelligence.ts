@@ -3,15 +3,6 @@
 export const businessIntelligenceLine = 'We build intelligence platforms that connect your data, uncover hidden patterns, and help you decide where to act.';
 export const businessIntelligenceDescription = 'Custom business intelligence platforms that connect your data, uncover hidden patterns and anomalies, and turn findings into decisions. Built by ZINC.';
 
-export const businessIntelligenceQuestions: [string, string][] = [
-  ["Can’t we just do this in a spreadsheet?", "Keep the spreadsheet if one person can update it and everyone trusts it. Look for something else when people argue over whose number is right, or when someone spends every Monday copying and pasting."],
-  ["Why doesn’t any of our software agree on sales?", "Each one counts a different thing at a different moment. Your store counts the order. An ad platform counts a sale it takes credit for. The bank sees the payout after fees and refunds. We write down which number answers which question."],
-  ["What if our data is a mess?", "Pick one decision you need to make and start with the data behind it. We show you what’s missing or counted twice and deal with that part first. You don’t have to clean up everything before you begin."],
-  ["How is this different from a dashboard?", "A dashboard shows you numbers. This also connects your systems, looks for changes and relationships between them and shows the evidence. You still get a dashboard. It’s the part you look at."],
-  ["What does the AI actually do?", "It goes through large amounts of data and points out patterns worth a look. Each finding shows the evidence behind it. Two things moving together doesn’t prove one caused the other, so your team makes the call."],
-  ["Who owns the platform and the data?", "You own your business data, plus the reporting code and metric definitions agreed in the scope. We write down who has access, and what depends on other companies’ software, before the build begins."]
-];
-
 export type IntelligenceScenario = {
   id: string;
   label: string;

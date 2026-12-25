@@ -681,74 +681,21 @@
   margin-top: 8px
 }
 
-.bi-platform .bi-faqs {
+.bi-platform .bi-reading {
   padding: 95px 0 105px
 }
 
-.bi-platform .bi-faq-grid {
+.bi-platform .bi-reading-grid {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
   gap: 85px
 }
 
-.bi-platform .bi-faq-grid .bi-eyebrow {
-  margin-bottom: 23px
-}
-
-.bi-platform .bi-faq-grid>.bi-display {
-  font-size: 60px
-}
-
-.bi-platform .bi-faq-grid>div>p:not(.bi-eyebrow) {
+.bi-platform .bi-reading-grid>div>p:not(.bi-eyebrow) {
   font-size: 14px;
   color: var(--muted);
   max-width: 280px;
   margin-top: 22px
-}
-
-.bi-platform .bi-faq-list details {
-  border-top: 1px solid #c6c9cf
-}
-
-.bi-platform .bi-faq-list details:last-child {
-  border-bottom: 1px solid #c6c9cf
-}
-
-.bi-platform .bi-faq-list summary {
-  list-style: none;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 500;
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  padding: 23px 0
-}
-
-.bi-platform .bi-faq-list summary::-webkit-details-marker {
-  display: none
-}
-
-.bi-platform .bi-faq-list summary:hover {
-  color: var(--teal-ink)
-}
-
-.bi-platform .bi-faq-list summary span {
-  font-size: 22px;
-  line-height: 1.1;
-  font-weight: 400;
-  transition: transform .15s
-}
-
-.bi-platform .bi-faq-list details[open] summary span {
-  transform: rotate(45deg)
-}
-
-.bi-platform .bi-faq-list details p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  padding: 0 40px 25px 0
 }
 
 .bi-platform .bi-closing {
@@ -848,7 +795,7 @@
   gap: 65px
 }
 
-.bi-platform .bi-faq-grid {
+.bi-platform .bi-reading-grid {
   gap: 50px
 }
 
@@ -1081,20 +1028,16 @@
   font-size: 12px
 }
 
-.bi-platform .bi-faq-grid {
+.bi-platform .bi-reading-grid {
   grid-template-columns: 1fr;
   gap: 35px
 }
 
-.bi-platform .bi-faqs {
+.bi-platform .bi-reading {
   padding: 65px 0
 }
 
-.bi-platform .bi-faq-grid h2 br {
-  display: none
-}
-
-.bi-platform .bi-faq-grid>div>p:not(.bi-eyebrow) {
+.bi-platform .bi-reading-grid>div>p:not(.bi-eyebrow) {
   max-width: none
 }
 
@@ -1439,27 +1382,12 @@
   gap: 10px
 }
 
-.bi-platform .bi-faqs {
+.bi-platform .bi-reading {
   padding: 50px 0
 }
 
-.bi-platform .bi-faq-grid h2 {
+.bi-platform .bi-reading-grid h2 {
   font-size: 45px
-}
-
-.bi-platform .bi-faq-grid h2 br {
-  display: block
-}
-
-.bi-platform .bi-faq-list summary {
-  font-size: 13px;
-  padding: 20px 0;
-  gap: 20px
-}
-
-.bi-platform .bi-faq-list details p {
-  font-size: 13px;
-  padding-right: 10px
 }
 
 .bi-platform .bi-closing {
