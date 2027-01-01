@@ -26,14 +26,14 @@ function validAnalytics(query:AnalyticsQuery,data:AnalyticsResult){
   try{new Intl.DateTimeFormat('en-US',{timeZone:metadata.timeZone});}catch{return false;}
  }
  return rows.every(row=>{
-  const values=row?.metricValues,labels=row?.dimensionValues;
+  const values=row?.metricValues,labels=row?.dimensionValues===undefined?[]:row.dimensionValues;
   if(!Array.isArray(values)||values.length!==metrics.length)return false;
-  if(dimensions.length&&(!Array.isArray(labels)||labels.length!==dimensions.length))return false;
+  if(!Array.isArray(labels)||labels.length!==dimensions.length)return false;
   return metrics.every((_,i)=>{
    const v=values[i]?.value;
    return typeof v==='string'&&v.trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0;
   })&&dimensions.every(({name},i)=>{
-   const v=labels?.[i]?.value;
+   const v=labels[i]?.value;
    return typeof v==='string'&&(name!=='date'||/^\d{8}$/.test(v));
   });
  });
@@ -47,8 +47,8 @@ function validSearch(query:SearchQuery,data:SearchResult){
  }
  if(!Array.isArray(rows)||rows.length>rowLimit||(!dimensions.length&&rows.length>1))return false;
  return rows.every(row=>{
-  const keys=row?.keys;
-  if(dimensions.length&&(!Array.isArray(keys)||keys.length!==dimensions.length||keys.some(key=>typeof key!=='string')))return false;
+  const keys=row?.keys===undefined?[]:row.keys;
+  if(!Array.isArray(keys)||keys.length!==dimensions.length||keys.some(key=>typeof key!=='string'))return false;
   return [row?.clicks,row?.impressions].every(n=>Number.isFinite(n)&&n>=0)&&
    [row?.ctr,row?.position].every(n=>n===undefined||(Number.isFinite(n)&&n>=0));
  });

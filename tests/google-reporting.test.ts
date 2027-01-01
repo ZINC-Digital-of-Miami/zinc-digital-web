@@ -2,6 +2,7 @@ import {test, type TestContext} from 'node:test';
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 import {trafficComparisons} from '../src/lib/seo-review-dashboard.ts';
+import {RFP_STEPS} from '../src/lib/rfp-metrics.ts';
 
 const settings={property:'494489814',site:'https://www.zincdigital.co/'};
 const env={GOOGLE_AUTHORIZED_USER_JSON:JSON.stringify({type:'authorized_user',client_id:'test',client_secret:'test',refresh_token:'test'})};
@@ -24,16 +25,16 @@ const bundle=await build({
  }}]
 });
 let instance=0;
-type Kind='auth'|'stream'|'sites'|'property'|'search'|'inspection'|'summary'|'series'|'top';
+type Kind='auth'|'stream'|'sites'|'property'|'search'|'inspection'|'summary'|'series'|'top'|'proposal'|'funnel';
 const ok=(v:unknown)=>Response.json(v);
 const denied=()=>Response.json({error:'private provider message'},{status:403});
 
-async function fixture(t:TestContext){
+async function fixture(t:TestContext,timeZone:string|null='America/Chicago'){
  const api=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64')+'#'+ ++instance);
  const rows=new Map<string,{key:string,value:any,fetched_at:string}>();
  rows.set('google_connection',{key:'google_connection',value:settings,fetched_at:'2026-12-01T08:00:00Z'});
  const calls:Kind[]=[];
- const override:Partial<Record<Kind,()=>Response|Promise<Response>>>={};
+ const override:Partial<Record<Kind,(value:unknown)=>Response|Promise<Response>>>={};
  const db={from:(table:string)=>{
   assert.equal(table,'admin_cache');
   let key='';
@@ -46,7 +47,7 @@ async function fixture(t:TestContext){
  const status=async()=>(await api.status(context())).json();
  const save=(kind:string,role='owner')=>api.save({...context(),role,request:new Request('https://www.zincdigital.co/api/admin/google/',{method:'POST',headers:{origin:'https://www.zincdigital.co','content-type':'application/json'},body:JSON.stringify({...settings,kind})})});
  const entry={siteUrl:settings.site,permissionLevel:'siteOwner'};
- const mock=(k:Kind,value:unknown)=>{calls.push(k);return override[k]?.()??ok(value);};
+ const mock=(k:Kind,value:unknown)=>{calls.push(k);return override[k]?.(value)??ok(value);};
  t.mock.method(globalThis,'fetch',async (url:string,init:RequestInit)=>{
   if(url==='https://oauth2.googleapis.com/token')return mock('auth',{access_token:'test',expires_in:3600});
   if(url.includes('/dataStreams'))return mock('stream',{dataStreams:[{webStreamData:{measurementId:'G-BV43HRVJ18'}}]});
@@ -57,12 +58,16 @@ async function fixture(t:TestContext){
    if(dimension==='device')return mock('top',{responseAggregationType:'byPage',rows:[]});
    return mock('search',{responseAggregationType:dimension?'byPage':'byProperty',rows:dimension?[]:[{clicks:7,impressions:210,ctr:7/210,position:11}]});
   }
-  if(url.endsWith(':runFunnelReport'))return ok({rows:[]});
+  if(url.endsWith(':runFunnelReport'))return mock('funnel',{funnelTable:{
+   metricHeaders:[{name:'activeUsers'}],
+   rows:RFP_STEPS.map(([event],i)=>({dimensionValues:[{value:(i+1)+'. '+event}],metricValues:[{value:String(8-i)}]}))
+  }});
   if(url.endsWith('index:inspect'))return mock('inspection',{inspectionResult:{indexStatusResult:{verdict:'PASS'}}});
   assert.match(url,/:runReport$/);
   const options=JSON.parse(String(init.body)),dim=options.dimensions?.[0]?.name;
-  const headers={metricHeaders:options.metrics,dimensionHeaders:options.dimensions||[],metadata:{timeZone:'America/Chicago'}};
-  if(dim&&dim!=='deviceCategory'&&dim!=='date'&&dim!=='pagePath')return ok({...headers,rows:[]});
+  const headers={metricHeaders:options.metrics,dimensionHeaders:options.dimensions||[],metadata:timeZone?{timeZone}:{}};
+  if(options.metrics[0].name==='eventCount')return mock('proposal',{...headers,rowCount:1,rows:[{dimensionValues:dim?[{value:'Organic Search'}]:[],metricValues:[{value:'3'}]}]});
+  if(dim&&dim!=='deviceCategory'&&dim!=='date'&&dim!=='pagePath')return ok({...headers,rowCount:0,rows:[]});
   const values:Record<string,string>={sessions:dim==='date'?'3':'12',userEngagementDuration:'240',activeUsers:'6',screenPageViews:'9',engagedSessions:'6',engagementRate:'0.5',keyEvents:'2',eventCount:'3'};
   const metricValues=options.metrics.map(({name}:{name:string})=>({value:values[name]}));
   return mock(dim==='date'?'series':dim?'top':'summary',{...headers,rowCount:1,rows:[{metricValues,dimensionValues:dim?[{value:dim==='date'?'20261228':dim==='deviceCategory'?'mobile':'/work/'}]:[]}]});
@@ -151,6 +156,23 @@ test('incomplete envelopes cannot verify access, save settings or cache zeros',a
  assert.equal(rows.get('google_connection')!.fetched_at,'2026-12-01T08:00:00Z');
 });
 const metricHeaders=['sessions','userEngagementDuration','activeUsers'].map(name=>({name}));
+test('a single page or channel cannot verify or populate an aggregate report',async t=>{
+ const {status,read,override,rows}=await fixture(t);
+ override.summary=value=>{
+  const report=value as {rows:{dimensionValues:{value:string}[]}[]};
+  report.rows[0].dimensionValues=[{value:'Organic Search'}];
+  return ok(report);
+ };
+ override.search=()=>ok({responseAggregationType:'byPage',rows:[{keys:['/work/'],clicks:4,impressions:7,ctr:4/7,position:2}]});
+ const checks=await status();
+ assert.equal(checks.ga4.connected,false);
+ assert.equal(checks.gsc.connected,false);
+ const data=await read();
+ assert.equal(data.sessions,null);
+ assert.equal(data.clicks,null);
+ assert.equal(data.series[0].sessions,3);
+ assert.equal(rows.size,1);
+});
 test('zero-row Google responses can omit repeated fields when the report metadata is present',async t=>{
  const {read,override,rows}=await fixture(t);
  override.summary=()=>ok({metricHeaders,metadata:{timeZone:'America/Chicago'}});
@@ -261,6 +283,52 @@ test('weekly failures in device breakdowns preserve comparable totals with expli
  assert.equal(comparison.find(x=>x.label==='Engagement rate')?.current,0.5);
  assert.equal(comparison.find(x=>x.label==='Key events')?.current,2);
  assert.equal(comparison.find(x=>x.label==='Search clicks')?.previous,7);
+});
+test('failed summaries retain the requested calendar dates and timezone without inventing a value',async t=>{
+ const {api,override}=await fixture(t);
+ let first=true;
+ override.summary=value=>{if(first){first=false;return denied();}return ok(value);};
+ const reports=await api.reviewGoogle(settings,new Set(['/']));
+ const sessions=trafficComparisons(reports).find(x=>x.label==='Sessions')!;
+ const [current,previous]=reports[1].periods.map((p:{range:{start:string;end:string}})=>p.range);
+ assert.equal(sessions.current,null);
+ assert.equal(sessions.previous,12);
+ assert.equal(sessions.currentPeriod,current.start+' → '+current.end+' · America/Chicago');
+ assert.equal(sessions.previousPeriod,previous.start+' → '+previous.end+' · America/Chicago');
+});
+test('proposal failures affect traffic coverage even when both ordinary summaries load',async t=>{
+ const {api,override}=await fixture(t);
+ const [healthy]=await api.reviewGoogle(settings,new Set(['/']));
+ assert.equal(healthy.gap,undefined);
+ assert.equal(healthy.rfp.current.count,3);
+ override.proposal=denied;
+ const [ga4,gsc]=await api.reviewGoogle(settings,new Set(['/']));
+ assert.equal(ga4.available,true);
+ assert.match(ga4.gap,/proposal submissions/);
+ assert.match(ga4.gap,/Acquisition channels/);
+ assert.equal(ga4.rfp.current,null);
+ assert.equal(ga4.periods[0].summary.rows[0].sessions,12);
+ assert.equal(gsc.gap,undefined);
+});
+test('missing GA4 timezone prevents proposal queries and keeps the gap visible',async t=>{
+ const {api,calls}=await fixture(t,null);
+ const [ga4]=await api.reviewGoogle(settings,new Set(['/']));
+ assert.equal(ga4.available,true);
+ assert.equal(ga4.rfp,null);
+ assert.match(ga4.gap,/timezone/);
+ assert.ok(!calls.includes('proposal'));
+});
+test('missing native funnel stages stay unavailable and are disclosed in traffic coverage',async t=>{
+ const {api,override}=await fixture(t);
+ override.funnel=value=>{
+  const report=value as {funnelTable:{rows:unknown[]}};
+  report.funnelTable.rows.pop();
+  return ok(report);
+ };
+ const [ga4]=await api.reviewGoogle(settings,new Set(['/']));
+ assert.equal(ga4.rfp.funnel.steps[0].users,8);
+ assert.equal(ga4.rfp.funnel.steps.at(-1).users,null);
+ assert.match(ga4.gap,/funnel stages/);
 });
 test('partial weekly rows cannot invent engagement or key events or hide healthy breakdowns',async t=>{
  const {api,override}=await fixture(t);

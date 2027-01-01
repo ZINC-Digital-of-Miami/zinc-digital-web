@@ -12,7 +12,10 @@ function coverage(){
   try{const data=await reading;received=true;return data;}
   catch(e){gaps.push(name+' unavailable. '+(e instanceof Error?e.message:'Google report failed.'));return null;}
  }
- const status=()=>({available:received,...(gaps.length?{gap:gaps.sort().join(' ')}:{})});
+ const status=(additional:string[]=[])=>{
+  const gap=[...gaps,...additional].sort().join(' ');
+  return {available:received,...(gap?{gap}:{})};
+ };
  return {part,status};
 }
 
@@ -44,20 +47,43 @@ export async function reviewGoogle(c:GoogleSettings,paths:Set<string>){
     part(p.name+' landing pages',read(p.start,p.end,'landingPage')),
     part(p.name+' devices',read(p.start,p.end,'deviceCategory'))
    ]);
-   return {name:p.name,summary,channels,landingPages,devices};
+   return {name:p.name,range:{start:p.start,end:p.end},summary,channels,landingPages,devices};
   }));
   // Run after the eight summary reports to stay within the property's concurrent-request quota.
   const zone=periods.flatMap(p=>[p.summary,p.channels,p.landingPages,p.devices]).find(item=>item?.timeZone)?.timeZone;
-  const day=(back:number)=>{if(!zone)throw new Error('GA4 reporting timezone unavailable.');const now=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const d=new Date(now+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-back);return d.toISOString().slice(0,10);};
   const rfp=await (async()=>{
+   if(!zone)return null;
+   const propertyToday=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+   const day=(back:number)=>range(propertyToday,back);
    const current={startDate:day(28),endDate:day(1)},previous={startDate:day(56),endDate:day(29)};
    const funnelPeriod=rfpFunnelPeriod(current.startDate,current.endDate);
-   const submissions=async(period:typeof current)=>{const data=await request(url,{dateRanges:[period],dimensionFilter:{andGroup:{expressions:[dimensionFilter,{filter:{fieldName:'eventName',stringFilter:{matchType:'EXACT',value:'generate_lead'}}}]}},metrics:[{name:'eventCount'}]});return {period,count:Number(data.rows?.[0]?.metricValues?.[0]?.value||0),metadata:data.metadata};};
-   const results=await Promise.allSettled([submissions(current),submissions(previous),funnelPeriod?request('https://analyticsdata.googleapis.com/v1alpha/properties/'+c.property+':runFunnelReport',rfpFunnelRequest(funnelPeriod.startDate,funnelPeriod.endDate)).then(parseRfpFunnel):Promise.resolve(null),request(url,{dateRanges:[current],dimensionFilter:{andGroup:{expressions:[dimensionFilter,{filter:{fieldName:'eventName',stringFilter:{matchType:'EXACT',value:'generate_lead'}}}]}},dimensions:[{name:'sessionDefaultChannelGroup'}],metrics:[{name:'eventCount'}],orderBys:[{metric:{metricName:'eventCount'},desc:true}],limit:50}).then(data=>({rows:(data.rows||[]).map((r:{dimensionValues:{value:string}[];metricValues:{value:string}[]})=>({channel:r.dimensionValues[0]?.value||'(not set)',count:Number(r.metricValues[0]?.value)})),metadata:data.metadata,rowCount:data.rowCount}))]);
-   const value=(i:number)=>results[i].status==='fulfilled'?(results[i] as PromiseFulfilledResult<unknown>).value:null;
-   return {gaps:results.flatMap((r,i)=>r.status==='rejected'?[["Current proposal submissions could not be loaded.","Previous proposal submissions could not be loaded.","The ordered funnel could not be loaded.","Acquisition channels could not be loaded."][i]]:[]),timeZone:zone,funnelPeriod,funnelStartsOn:RFP_FIRST_FULL_DAY,current:value(0),previous:value(1),funnel:value(2),channels:value(3),period:current,note:'Proposal submissions count generate_lead events, independent of key-event configuration. Funnel stages count active users completing the ordered sequence in the separately stated instrumented period, with intervening events allowed. Tags begin November 4, 2026; earlier steps are unavailable. This is not a session conversion rate, qualified pipeline or revenue. Consent, blockers, source thresholds and sampling can limit coverage.'};
+   const proposalQuery={
+    dimensionFilter:{andGroup:{expressions:[dimensionFilter,{filter:{fieldName:'eventName',stringFilter:{matchType:'EXACT',value:'generate_lead'}}}]}},
+    metrics:[{name:'eventCount'}]
+   };
+   const submissions=async(period:typeof current)=>{
+    const data=await request(url,{...proposalQuery,dateRanges:[period]});
+    return {period,count:data.rows?.length?Number(data.rows[0].metricValues[0].value):0,metadata:data.metadata};
+   };
+   const channels=async()=>{
+    const data=await request(url,{...proposalQuery,dateRanges:[current],dimensions:[{name:'sessionDefaultChannelGroup'}],orderBys:[{metric:{metricName:'eventCount'},desc:true}],limit:50});
+    const rows=(data.rows||[]).map((r:{dimensionValues:{value:string}[];metricValues:{value:string}[]})=>({channel:r.dimensionValues[0].value||'(not set)',count:Number(r.metricValues[0].value)}));
+    return {rows,metadata:data.metadata,rowCount:data.rowCount};
+   };
+   const results=await Promise.allSettled([
+    submissions(current),submissions(previous),
+    funnelPeriod?request('https://analyticsdata.googleapis.com/v1alpha/properties/'+c.property+':runFunnelReport',rfpFunnelRequest(funnelPeriod.startDate,funnelPeriod.endDate)).then(parseRfpFunnel):Promise.resolve(null),
+    channels()
+   ]);
+   const failures=['Current proposal submissions could not be loaded.','Previous proposal submissions could not be loaded.','The ordered funnel could not be loaded.','Acquisition channels could not be loaded.'];
+   const gaps=results.flatMap((r,i)=>r.status==='rejected'?[failures[i]]:[]);
+   const value=<T>(result:PromiseSettledResult<T>)=>result.status==='fulfilled'?result.value:null;
+   const funnel=value(results[2]);
+   if(funnel?.steps.some(step=>step.users===null))gaps.push('Some proposal funnel stages were not reported.');
+   return {gaps,timeZone:zone,funnelPeriod,funnelStartsOn:RFP_FIRST_FULL_DAY,current:value(results[0]),previous:value(results[1]),funnel,channels:value(results[3]),period:current,note:'Proposal submissions count generate_lead events, independent of key-event configuration. Funnel stages count active users completing the ordered sequence in the separately stated instrumented period, with intervening events allowed. Tags begin November 4, 2026; earlier steps are unavailable. This is not a session conversion rate, qualified pipeline or revenue. Consent, blockers, source thresholds and sampling can limit coverage.'};
   })().catch(()=>null);
-  return {id:'ga4',...status(),rfp,source:'Google Analytics Data API',identity,hostFilter:'zincdigital.co and www.zincdigital.co',periods,note:'Aggregate sessions/engagement/key events use the same calendar dates as Search Console; GA4 uses its property timezone and Search Console uses Pacific time, so daily boundaries differ. Proposal funnel dates are stated separately. Native landingPage grain excludes query strings; top 1,000 rows only, paths outside the public inventory omitted. Key events are not verified qualified enquiries. No individual session recordings or causal evidence.'};
+  const proposalGaps=rfp?.gaps??[zone?'Proposal reporting could not be loaded.':'Proposal reporting requires the missing GA4 reporting timezone.'];
+  return {id:'ga4',...status(proposalGaps),timeZone:zone||null,rfp,source:'Google Analytics Data API',identity,hostFilter:'zincdigital.co and www.zincdigital.co',periods,note:'Aggregate sessions/engagement/key events use the same calendar dates as Search Console; GA4 uses its property timezone and Search Console uses Pacific time, so daily boundaries differ. Proposal funnel dates are stated separately. Native landingPage grain excludes query strings; top 1,000 rows only, paths outside the public inventory omitted. Key events are not verified qualified enquiries. No individual session recordings or causal evidence.'};
  })();
  const search=(async()=>{
   const {part,status}=coverage();
