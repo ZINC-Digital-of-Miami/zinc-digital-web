@@ -495,6 +495,21 @@ if (work) {
   check(!!source.srcset?.includes('/_astro/bear-claw-hero-desktop.') && preload.type === source.type &&
     preload.imagesrcset === source.srcset && preload.imagesizes === source.sizes, 'Preload only the first Work monitor with its actual responsive sizes');
   check((html.match(/fetchpriority="high"/g) || []).length === 2, 'Only the visible Work device pair should be high priority');
+  const gate = html.match(/<script>([\s\S]*?)<\/script>/);
+  const scriptPolicy = work.html.match(/<meta http-equiv="content-security-policy"[^>]+?\bscript-src ([^;"]+)/)?.[1];
+  check(gate && gate.index < html.indexOf('class="wk-reel"') &&
+    scriptPolicy?.includes("'sha256-" + createHash('sha256').update(gate[1]).digest('base64') + "'"),
+    'Work must allow the script that prioritizes the visible screens before parsing the reel');
+  const screens = [...html.matchAll(/<picture>([\s\S]*?)<\/picture>/g)].slice(0, 6);
+  check(screens.length === 6 && screens.every(([, picture], i) => {
+    const screen = imageAttrs(picture.match(/<source[^>]*>/)?.[0]);
+    const img = imageAttrs(picture.match(/<img[^>]*>/)?.[0]);
+    const monitor = i < 3;
+    const widths = [...(screen.srcset || '').matchAll(/ (\d+)w/g)].map(match => match[1]);
+    return widths.join() === (monitor ? '960,1440,1920,2560,2880' : '390,780') &&
+      screen.sizes === (monitor ? '(max-width: 820px) 99vw, 66vw' : '(max-width: 820px) 27vw, 18vw') &&
+      img.loading === (i % 3 === 0 ? 'eager' : 'lazy') && img.fetchpriority === (i % 3 === 0 ? 'high' : 'low');
+  }), 'Keep the original Work resolution on all six screens and reserve early loading for the first pair');
 }
 
 // Reconciled client grouping: one card per client, complete links and one next-project loop.

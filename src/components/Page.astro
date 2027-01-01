@@ -10,7 +10,6 @@ import SearchCase from './SearchCase.astro';
 import PageRail from "./PageRail.astro";
 import {serviceEditorial,serviceLayerIntroductions} from '../data/service-editorial';
 import ServicesVisual from "./ServicesVisual.astro";
-import WorkOverview from "./WorkOverview.astro";
 import ApprovedImage from "./ApprovedImage.astro";
 // Page.astro — every non-home template, ported from ZINC Site.dc.html.
 import Img from './Img.astro';
@@ -246,7 +245,7 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
   </div></section>
 )}
 
-{t === 'work' && (route.path === '/work/' ? <WorkOverview /> : <WorkLane lane={route.layer || 'Build'} />)}
+{t === 'work' && <WorkLane lane={route.layer || 'Build'} />}
 
 {study && <><CaseStudyHero study={study} /><PageRail path={route.path} title={route.title} /><div id="case-story" class="case-story-anchor"></div></>}
 

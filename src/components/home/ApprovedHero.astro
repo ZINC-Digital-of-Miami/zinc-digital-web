@@ -78,20 +78,29 @@ const slides = [
     let paused = motion.matches;
     let inView = true;
     let timer: Animation;
+    let selectionVersion = 0;
+    let pending: 'manual' | 'automatic' | undefined;
 
     // The progress line doubles as the clock so pausing never loses the elapsed time.
     const messagesBox = root.querySelector('.zn-messages')!;
     const carousel = root;
+    const suspended = () => paused || document.hidden || !inView;
     function syncPlayback() {
       carousel.classList.toggle('zn-stopped', paused);
       pause.setAttribute('aria-label', paused ? 'Resume rotation' : 'Pause rotation');
       messagesBox.setAttribute('aria-live', paused ? 'polite' : 'off');
-      if (paused || document.hidden || !inView) timer.pause();
+      if (suspended() && pending === 'automatic') {
+        // A paused carousel must not advance when a late image finally arrives.
+        selectionVersion++;
+        pending = undefined;
+        timer.currentTime = 0;
+      }
+      if (pending || suspended()) timer.pause();
       else timer.play();
     }
 
     function show(index: number) {
-      current = (index + controls.length) % controls.length;
+      current = index;
       timer?.cancel();
       controls.forEach((button, i) => {
         button.setAttribute('aria-pressed', String(i === current));
@@ -102,17 +111,48 @@ const slides = [
         [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
         { duration: 7000, fill: 'forwards' }
       );
-      timer.onfinish = () => show(current + 1);
+      timer.onfinish = event => {
+        if (event.target === timer && !pending && !suspended()) void select(current + 1, true);
+      };
       syncPlayback();
     }
 
+    async function select(index: number, automatic = false) {
+      const next = (index + controls.length) % controls.length;
+      const version = ++selectionVersion;
+      if (next === current) {
+        pending = undefined;
+        show(current);
+        return;
+      }
+
+      // Keep the active picture, text and selected tab together until the
+      // requested scene is ready. A newer selection always wins.
+      pending = automatic ? 'automatic' : 'manual';
+      timer.pause();
+      const image = pictures[next].querySelector('img')!;
+      image.loading = 'eager';
+      const decoded = await image.decode().then(() => true, () => false);
+      if (version !== selectionVersion) return;
+      pending = undefined;
+      if (!decoded || !image.complete || !image.naturalWidth) {
+        paused = true;
+        timer.currentTime = 0;
+        syncPlayback();
+        return;
+      }
+      show(next);
+    }
+
     controls.forEach((button, index) => {
-      button.addEventListener('click', () => show(index));
+      button.addEventListener('click', () => select(index));
       button.addEventListener('keydown', event => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
-        show(index + (event.key === 'ArrowRight' ? 1 : -1));
-        controls[current].focus({ preventScroll: true });
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        const next = (index + step + controls.length) % controls.length;
+        void select(next);
+        controls[next].focus({ preventScroll: true });
       });
     });
     pause.addEventListener('click', () => {

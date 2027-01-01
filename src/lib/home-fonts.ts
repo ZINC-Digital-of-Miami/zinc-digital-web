@@ -24,3 +24,19 @@ export function canUseHomeFonts(html: string) {
   }
   return covered(parseFragment(html));
 }
+
+// manrope-work-800 keeps the original outlines, hinting, glyph names and
+// bounding boxes. Use the complete face if a new project title needs it.
+const workHeading = /^[A-Za-z0-9 &,./?©·×’—-]*$/;
+export function canUseWorkDisplay(html: string) {
+  function covered(node: Node, display = false): boolean {
+    if ('value' in node) return !display || workHeading.test(node.value.replace(/[\r\n\t]/g, ' '));
+    if (!('childNodes' in node)) return true;
+    if ('tagName' in node) {
+      if (['svg', 'style', 'script'].includes(node.tagName)) return true;
+      if (['h1', 'h2', 'h3', 'strong'].includes(node.tagName)) display = true;
+    }
+    return node.childNodes.every(child => covered(child, display));
+  }
+  return covered(parseFragment(html));
+}
