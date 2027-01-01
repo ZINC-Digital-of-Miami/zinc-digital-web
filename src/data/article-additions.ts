@@ -3,6 +3,8 @@ export type AddedArticle = {
   format?: 'feature';
   slug: string;
   title: string;
+  /** Optional search-result title. The visible headline stays `title`. Keep it to 53 characters. */
+  searchTitle?: string;
   description: string;
   keywords: string[];
   authorName: string;
@@ -205,6 +207,7 @@ My last entry for TEST-1001 would read “Customer paid $70. Purchase value $60.
     slug: 'search-console-canonical-indexing-debugging',
     primaryService: 'seo',
     title: 'Search Console Canonical Debugging: Follow the Evidence',
+    searchTitle: 'Search Console Canonical Debugging: Use the Evidence',
     description: 'Debug canonical and indexing problems in Search Console. Compare indexed and live evidence, redirects, canonicals, internal links and sitemap URLs.',
     keywords: ['Search Console canonical debugging', 'Google-selected canonical', 'URL Inspection', 'indexing problems', 'technical SEO'],
     authorName: 'Kirk Musick, MS, MBA',
@@ -259,6 +262,7 @@ Request indexing when appropriate and return to the [Search Console review](/blo
     slug: 'merchant-center-feed-diagnostics',
     primaryService: 'shopping-ads',
     title: 'Merchant Center Feed Diagnostics: Fix the Product Record',
+    searchTitle: 'Merchant Center Feed Diagnostics: Fix Product Data',
     description: 'A practical Merchant Center diagnostic workflow for product issues, price mismatches, availability and variant data, with a repeatable verification record.',
     keywords: ['Merchant Center feed diagnostics', 'product disapprovals', 'price mismatch', 'product availability', 'Shopping feed'],
     authorName: 'Jaymie Wilhoit',
@@ -314,6 +318,7 @@ When the same problem stretches across the catalog, use the [Merchant Center set
     slug: 'content-briefs-search-intent-internal-links',
     primaryService: 'seo',
     title: 'Content Briefs: Search Intent, Evidence and Internal Links',
+    searchTitle: 'Content Briefs: Intent, Evidence and Internal Links',
     description: 'Build a useful content brief around a reader decision, verified evidence and contextual internal links. Include practical editorial and post-publication checks.',
     keywords: ['content brief', 'search intent', 'internal linking', 'pillar content strategy', 'SEO content planning'],
     authorName: 'Wendy Funnell',

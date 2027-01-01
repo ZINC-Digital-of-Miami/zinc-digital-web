@@ -4,8 +4,10 @@
     "slug": "ai-search-results-and-generative-search-optimization",
     "primaryService": "ai-search-optimization",
     "title": "AI Search Visibility: A Practical Guide for Business Owners",
+    "searchTitle": "AI Search Visibility: A Guide for Business Owners",
     "description": "Learn how AI search results find, interpret, and cite business information, and which content, technical, and measurement foundations deserve attention.",
     "keywords": [
+      "AI search visibility",
       "AI search results",
       "generative search optimization",
       "AI Overviews",
@@ -28,7 +30,8 @@
     "slug": "google-shopping-ad-management-2026",
     "primaryService": "shopping-ads",
     "title": "Google Shopping management: Did the extra $6,000 pay off?",
-    "description": "Audit a Google Shopping campaign from product link to order margin. Use three calculators and a fillable worksheet to decide whether to raise a bid or reverse it.",
+    "searchTitle": "Google Shopping management: did $6,000 more pay off?",
+    "description": "Audit a Google Shopping campaign from product link to order margin. Use three calculators and a fillable worksheet to decide whether to raise or reverse a bid.",
     "keywords": [
       "Google Shopping management",
       "Merchant Center",
@@ -54,6 +57,7 @@
     "title": "Shopify SEO Launch Checklist",
     "description": "Check collection pages, product data, canonicals, structured data, speed, and measurement before a Shopify launch. Keep the store, feed, and pages aligned.",
     "keywords": [
+      "Shopify SEO checklist",
       "Shopify SEO",
       "ecommerce launch checklist",
       "collection architecture",
@@ -245,8 +249,10 @@
     "slug": "three-years-of-algorithm-updates-what-moved-rankings",
     "primaryService": "seo",
     "title": "Google Search Updates, 2023–2026: What the Record Shows",
+    "searchTitle": "Google Algorithm Update History, 2023–2026",
     "description": "Review selected documented Google Search updates from 2023 through 2026, and separate the historical record from claims about what caused a site's rankings.",
     "keywords": [
+      "Google algorithm update history",
       "Google algorithm updates",
       "ranking changes",
       "content quality",
@@ -269,8 +275,10 @@
     "slug": "shopify-google-merchant-center-checklist",
     "primaryService": "shopping-ads",
     "title": "Connect Shopify and Merchant Center Without Product Mismatches",
+    "searchTitle": "Connect Shopify to Google Merchant Center: Checklist",
     "description": "Check Shopify and Merchant Center beyond the connection status. Align product IDs, variants, price, availability, shipping, policies, and conversion data.",
     "keywords": [
+      "Shopify Google Merchant Center",
       "Shopify Merchant Center",
       "product feed integration",
       "product identifiers",
@@ -341,8 +349,10 @@
     "slug": "google-search-console-the-operators-guide",
     "primaryService": "seo",
     "title": "Google Search Console: A Practical Review for Business Owners",
+    "searchTitle": "How to Use Google Search Console: A Practical Review",
     "description": "Use Google Search Console to connect queries, landing pages, indexation, and structured data to decisions. Turn search reporting into an actionable routine.",
     "keywords": [
+      "how to use Google Search Console",
       "Google Search Console",
       "search performance",
       "indexation reports",
@@ -365,8 +375,10 @@
     "slug": "how-long-seo-actually-takes",
     "primaryService": "seo",
     "title": "How Long Does SEO Take? Track the Work and the Evidence",
+    "searchTitle": "How Long Does SEO Take? Track Work and Evidence",
     "description": "Understand the dependencies behind SEO timelines, from crawling and indexing to authority and measurement. Set expectations around evidence and the work ahead.",
     "keywords": [
+      "how long does SEO take",
       "SEO timeline",
       "SEO expectations",
       "indexing",
@@ -413,6 +425,7 @@
     "slug": "duplicate-content-isnt-a-penalty-but-its-a-tax",
     "primaryService": "seo",
     "title": "Duplicate Content: Choose the Right Canonical or Redirect",
+    "searchTitle": "Duplicate Content: Choose a Canonical or a Redirect",
     "description": "Choose the right response to duplicate URLs: canonicalize equivalent pages, redirect replacements and preserve distinct products. Includes practical checks.",
     "keywords": [
       "duplicate content",

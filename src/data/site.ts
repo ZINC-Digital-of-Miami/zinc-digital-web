@@ -269,14 +269,14 @@ export const routes: Route[] = [
   route('/about/', 'about', 'The people behind the work'),
   route('/contact/', 'contact', 'Request a proposal'),
   route('/locations/miami/', 'location', 'AI Search & Business Intelligence in Miami', {slug:'miami',metaTitle:'Miami AI Search Optimization & Business Intelligence',metaDescription:'Explore AI search and business intelligence for Miami retailers, from product discovery to store pickup, plus ZINC’s work for two Miami brands.'}),
-  route('/locations/panama-city/', 'location', 'AI Search & Business Intelligence in Panama City', {slug:'panama-city',metaTitle:'Panama City AI Search Optimization & Business Intelligence',metaDescription:'Explore AI search and reporting for Panama City service businesses, with ZINC’s website, local SEO and advertising work for a waterfront contractor.'}),
+  route('/locations/panama-city/', 'location', 'AI Search & Business Intelligence in Panama City', {slug:'panama-city',metaTitle:'Panama City AI Search & Business Intelligence',metaDescription:'Explore AI search and reporting for Panama City service businesses, with ZINC’s website, local SEO and advertising work for a waterfront contractor.'}),
   route('/thanks/', 'thanks', 'Inquiry received'),
   route('/subscribe/', 'subscribe', 'Choose your how-tos', {metaTitle:'Subscribe to ZINC How-tos',metaDescription:'Choose practical ZINC how-tos by topic, from Web Design and Shopify to search, advertising and Business Intelligence.',noindex:true}),
   route('/blog/', 'blog', 'Notes on the work'),
-  ...services.map(s=>route('/blog/category/'+s.slug+'/', 'blog', s.title+' articles', {blogCategory:s.slug,metaTitle:s.title+' Articles and Practical Guides',metaDescription:categoryEditorial[s.slug].description})),
+  ...services.map(s=>route('/blog/category/'+s.slug+'/', 'blog', s.title+' articles', {blogCategory:s.slug,metaTitle:s.title+' Articles and Guides',metaDescription:categoryEditorial[s.slug].description})),
   ...posts.map((p) => route('/blog/' + p.slug + '/', 'article', p.title, { slug: p.slug, layer: p.layer, published: p.date, modified:p.modifiedGmt, metaTitle: articleEditorial[p.slug]?.title, metaDescription: articleEditorial[p.slug]?.description })),
   ...authors.map(a => route(authorPath(a.id), 'author', a.name, {slug:a.id,metaTitle:'Articles by '+a.schemaName,metaDescription:a.bio})),
-  route('/privacy/', 'privacy', 'Privacy Policy'),
+  route('/privacy/', 'privacy', 'Privacy Policy', {metaTitle:'Privacy Policy · ZINC Digital'}),
   route('/terms/', 'terms', 'Terms & Conditions'),
 ];
 export const notFoundRoute: Route = { path: '/404/', template: '404', title: 'Page not found' };

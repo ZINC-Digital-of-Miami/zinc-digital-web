@@ -24,7 +24,7 @@ export const categoryEditorial: Record<string, {description: string; intro: stri
     intro: 'A website needs to help visitors understand the offer and take the next step. Review page content, landing-page journeys and the technical choices that support a dependable site.',
   },
   'shopify': {
-    description: 'Check Shopify product pages, search visibility, Merchant Center feeds and ecommerce events. Practical guides connect store changes with customer buying journeys.',
+    description: 'Check Shopify product pages, search visibility, Merchant Center feeds and ecommerce events. Practical guides connect store changes with buying journeys.',
     intro: 'Can customers find the right product, and does the data match what they can buy? Work through product-page SEO, feed consistency and ecommerce measurement before changing the store.',
   },
   'shopping-ads': {
