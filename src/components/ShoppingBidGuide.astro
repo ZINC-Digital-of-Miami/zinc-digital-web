@@ -2,31 +2,33 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-interface Props { html: string; management?: boolean }
-const { management } = Astro.props;
-const filename = management ? 'shopping-management-calculators.html' : 'shopping-bid-calculator.html';
-const slots = management
+interface Props { html: string; management?: boolean; tools?: { key: string; forms: string[] } }
+const { management, tools } = Astro.props;
+const filename = tools ? tools.key + '-tools.html' : management ? 'shopping-management-calculators.html' : 'shopping-bid-calculator.html';
+const slots = tools ? tools.forms.map(id => [id,id]) : management
   ? [['unit','unit'],['mix','mix'],['change','change']]
   : [['economics','calc'],['bid','bid'],['incremental','incremental']];
 
 // The reviewed offline download supplies both the forms and their calculations.
-// Only the three static slots in this guide receive markup. Article HTML stays escaped.
+// Only registered calculator slots receive markup. Article HTML stays escaped.
 const offline = readFileSync(join(process.cwd(), 'public/downloads', filename), 'utf8');
 let html = Astro.props.html;
 for (const [slot, id] of slots) {
   const marker = '&lt;!-- ' + slot + ' --&gt;';
   const start = offline.indexOf('<form id="' + id + '"');
   const end = offline.indexOf('</form>', start);
-  if (start < 0 || end < 0 || html.split(marker).length !== 2) throw new Error('Missing or repeated Shopping calculator: ' + slot);
+  if (start < 0 || end < 0 || html.split(marker).length !== 2) throw new Error('Missing or repeated guide calculator: ' + slot);
   html = html.replace(marker, () => offline.slice(start, end + '</form>'.length));
 }
 html = html.replaceAll('<a href="/downloads/', '<a download href="/downloads/')
-  .replaceAll('<img src="/media/shopping-', '<img width="1536" height="1024" src="/media/shopping-');
+  .replace(/<img src="(\/media\/[^"]+\.webp)"/g, '<img width="1536" height="1024" src="$1"');
 ---
 <div class="shopping-bid-guide" set:html={html} />
-<script is:inline type="module" src={management ? '/media/shopping-management.js' : '/media/shopping-bids.js'}></script>
+<script is:inline type="module" src={tools ? '/media/'+tools.key+'-tools.js' : management ? '/media/shopping-management.js' : '/media/shopping-bids.js'}></script>
 <style is:global>
   .shopping-bid-guide img {display:block;width:100%;height:auto;margin:2rem 0;border-radius:12px}
+  .shopping-bid-guide pre {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel,#f3f5f5);padding:1em;border-radius:8px;font:14px/1.6 var(--fm)}
+  .shopping-bid-guide code {font-family:var(--fm);overflow-wrap:anywhere}
   .shopping-bid-guide .calc {
     padding:clamp(16px,3vw,28px);
     border:1px solid var(--line);

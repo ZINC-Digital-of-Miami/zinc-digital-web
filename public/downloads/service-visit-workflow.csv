@@ -3,8 +3,8 @@ Example,V-101,New,Dispatcher,Log request,Site and work and time window,One reque
 Example,V-101,Requested,Dispatcher,Assign technician A,Available technician,One visit on A’s schedule,,Technician A
 Example,V-101,Assigned,Technician A,Return to dispatch,Locked gate,One open request with the reason and no completion,,Dispatcher
 Example,V-101,Returned,Office,Check billing queue,Same visit ID,Nothing ready to bill,,Dispatcher
-Example,V-101,Returned,Dispatcher,Rebook with technician A,New time window,Same ID and earlier attempt visible,,Technician A
-Example,V-101,Assigned,Technician A,Tap Complete twice,Work performed,One completion with technician and time,,Office
+Example,V-101,Returned,Dispatcher,Rebook with technician B,Access and new time confirmed,Same ID and earlier attempt visible,,Technician B
+Example,V-101,Assigned,Technician B,Tap Complete twice,Work performed,One completion with technician and time,,Office
 Example,V-101,Completed,Office,Refresh billing queue,Completion and visit history,One billable visit and one earlier attempt,,Office
 Example,V-102,Requested,Dispatcher,Assign technician A,New visit ID,A sees the new visit,,Technician A
 Example,V-102,Assigned to A,Technician A,Leave the visit open,Visit details on the phone,Original screen remains open,,Dispatcher

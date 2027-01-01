@@ -1,101 +1,160 @@
----
-title: "What AI discovery changes about your editorial plan"
-seo_title: "AI Discovery: Rethink Your Editorial Plan | ZINC"
-slug: what-ai-discovery-changes-editorial-plan
-author: "Wendy Funnell"
-author_id: 3
-layer: Demand
-format: industry-analysis
-status: live
-target_run: "2026-11-04 09:00 America/Chicago"
-publish_not_before: "2026-11-04T09:00:00-06:00"
-timezone: America/Chicago
-source_checked: 2026-12-12
-published_at: "2026-11-04T15:06:39Z"
-modified_at: "2026-12-12T14:10:00Z"
-description: "AI discovery changes what an editorial calendar must account for. Plan evidence, maintenance and measurement without confusing visibility with business results."
-excerpt: "Is an AI search citation enough reason to write another piece? Follow a fictional kitchen showroom as it decides which page to check first."
-tldr: "Take one customer question to your next editorial meeting. Find the existing answer and the person who can check it. You may have a perfectly good article in need of one small correction."
-featured_image: src/assets/articles/ai-editorial-planning-studio.png
-featured_image_alt: "An open black editorial folio, clipped source notes and a paper calendar beside a laptop on a light studio desk."
-related_services:
-  - ai-search-optimization
-  - seo
-  - business-intelligence
-planned_pillar: ai-search-optimization
-research_record: docs/editorial/research/2026-11-03-wendy-ai-editorial-plan.md
-instructional_graphic: public/media/blog-review/ai-editorial-commissioning-loop.svg
-download_resource: public/downloads/ai-editorial-decision-register.csv
----
-
 The kitchen designer has made you a lovely little drawing. There’s a place for the coffee machine, a drawer for the baking trays and, rather miraculously, somewhere for all the lids.
 
 There’s just one thing you’d quite like to know before you agree to anything. How long will you be without a sink?
 
 Imagine you’ve been asked to look after the blog for this kitchen showroom. You’ve a free Tuesday in the diary and a piece on kitchen trends pencilled in. Then you discover that the showroom’s installation page says the team will ‘take care of everything’.
 
+Suppose an AI answer quotes the showroom and tells your prospective customer that the fitter will arrange the plumbing. You know it depends on the quotation. Where, on the showroom’s website, could anybody find that out?
+
 I think we’ve found a better use for Tuesday.
 
-## What can an AI search report tell us?
+Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) and the [six-page worksheet](/downloads/editorial-plan-review.pdf). There are [two offline calculators](/downloads/editorial-plan-tools.html) for the figures we’ll come to. You can use them here as well. Bring one service page, a question somebody asked the business and the name of the person who could give you a straight answer.
 
-Someone might read about the showroom in a search answer long before they set foot in it. I’d like to know which of our pages helped form that answer and, if at all possible, whether we’ve left the poor soul any the wiser about the sink.
+Our kitchen showroom is fictional. You can do this with a delivery, a first appointment or an awkward bit of a quotation. Choose something a customer needs to arrange, preferably before they part with any money.
 
-[Google’s announcement about generative AI reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) gives us a starting point. In Search Console, open the [generative AI performance report for Search](https://support.google.com/webmasters/answer/16984139) and look under Pages for the installation guide. Check the dates and the country you’re interested in. Google documents impressions, clicks and click-through rate for supported features, including AI Overviews and AI Mode.
+## 1. Put the customer’s question in the diary
 
-An impression tells us a link was shown. A click tells us somebody followed it. If those impressions also appear in your overall Search figures, adding the two totals together would give the showroom a rather splendid imaginary audience.
+![A note about the sink has taken the place of Tuesday’s proposed article.](/media/editorial-plan/01-reader-question.webp)
 
-[Microsoft’s AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) can show which pages have been cited. A citation won’t tell you where you ranked in the answer or whether anybody made an appointment. And none of these figures will tell you what the fitter actually does on Tuesday morning. For that, I’m afraid we shall have to ask the fitter.
+I’d go and sit beside whoever answers the telephone. Ask them to think of the last customer who was quite happy with the kitchen but hadn’t decided whether to go ahead. What did they need to know? What happened after the call?
 
-## Have a look at the page you already have
+Suppose the first answer is, ‘She was worried about disruption.’ Write it down, then ask what the lady actually said. There’s quite a bit of daylight between disruption and ‘My father lives with us. Where am I going to wash up while the worktop’s being fitted?’
 
-Our showroom is fictional. Take a real service page of your own and the next article you’re proposing to write. Read them as someone trying to organise their week.
+Take the identifying details out of your notes. Leave in the circumstances that change the answer. A family planning a few meals out has a different problem from somebody who needs a working sink every day.
 
-What happens first? Which bits will the company take care of? Is there anything you need to arrange yourself? Put a small mark beside the point where you’d have to pick up the phone.
+I’d sort the first few notes according to who can answer the question.
 
-We’ve built separate pages for services a single business provides. It’s surprisingly easy to explain each job beautifully and leave a gap where one finishes and the next begins. A customer who needs both has every reason to be interested in that gap.
+| What somebody asks | What they need to decide | Where I’d look first |
+|---|---|---|
+| How long will we be without the sink? | Whether to arrange somewhere else to stay | Installation page and proposed timetable |
+| Do I have to find a plumber? | Who to book and what to include in the budget | Quotation and agreed scope |
+| Can I use the washing machine? | Whether another appliance will be affected | Site survey and the fitter’s notes |
+| Can you start before half term? | Whether those dates are still available | The person who manages bookings |
 
-For the showroom, I’d ask the person who books the trades to talk me through the day the old kitchen comes out. Who disconnects the water? Who books the plumber? What might delay reconnection? What can the customer arrange before the work begins?
+I wouldn’t promise the last answer in a blog. I would tell the reader how to get it and which information to have handy. That’s one item off the writing list already.
 
-You can see why I’m reluctant to promise the reader a precise number of days. The answer may depend on the worktop they’ve chosen, the plumbing work involved or an appointment somebody else needs to make.
+Now open the page you’d send that family. Start on a phone. Give yourself the same information the caller had, which probably doesn’t include the name of your installation package. Can you get to the relevant paragraph from the page you landed on? Copy the sentence where you run out of help. If you put ‘improve the installation page’ in the register, you’ll have to do this bit again next Tuesday.
 
-## Turn that conversation into an assignment
+## 2. Find out which page is turning up in an answer
 
-Here’s what I’d put in the diary.
+![Impressions and clicks have separate columns in the search report.](/media/editorial-plan/02-report-evidence.webp)
 
-> Check the installation page with the project manager. Help a family work out when they’ll lose the use of the sink, who will reconnect it and which parts of the timetable the showroom can confirm before work starts. Check the wording against the current installation agreement. Revisit it if the booking arrangements change.
+An AI answer may introduce the family to the showroom before they’ve read a word of our website. I’d like to know which page was offered, particularly if a blog we wrote three years ago still promises a service we’ve stopped providing.
 
-That’s quite a different piece of work from ‘Write something about kitchen installation’. There’s a person to speak to, something to read and a point at which we’ll know we’re finished.
+Start with [Google’s introduction to its generative AI reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports). In the correct Search Console property, open the [generative AI performance report for Search](https://support.google.com/webmasters/answer/16984139). You’re looking at supported Search features, including AI Overviews and AI Mode. Keep Discover figures on their own.
 
-Our [guide to writing a content brief](/blog/content-briefs-search-intent-internal-links/) will help you put the details together. One little favour for the writer, though. Pop the project manager’s name and the date they’re free to talk in the brief. ‘Speak to the team’ can take up a remarkably large part of a week.
+1. Choose a complete period. Write down its dates, the property and the country. If you filter to mobile, use that same filter when you compare periods.
+2. Choose Pages. Find the installation URL. Check the destination after any redirects and the canonical page if you have several versions. Save the URL you found, even if you had quite another one in mind.
+3. Record impressions and clicks for the same row. If you’re comparing several pages, keep a copy of the export with the filters in its name. A click on the showroom’s home page doesn’t belong in the installation page’s column.
+4. Compare an earlier period of the same length. Mark any change of address, page rewrite, campaign or seasonal event that could have changed the audience. Check which days are complete before including them.
 
-| What you discover | Where I’d put the answer | Who can check it |
-| --- | --- | --- |
-| The installation page still describes an old arrangement | Correct the page and any guides that repeat it | The person who books the work |
-| The service is clear, but families need help planning meals and washing up | Write a practical guide and link it from the installation page | Someone who helps customers prepare |
-| The timetable depends on a supplier’s visit | Explain the dependency and how to confirm the date | The person who coordinates the supplier |
+Imagine the installation page had 400 impressions and 12 clicks in the first period. Next time it had 600 impressions and 15 clicks. An impression records an appearance of the link under the report’s rules. It doesn’t tell you whether the person saw the sentence about the sink.
 
-The [blog organisation guide](/blog/build-a-content-hub-people-can-use/) shows how to keep the practical article and the service page within easy reach of each other. A reader who finds the article first ought to be able to get to the booking details without a tour of the entire website.
+<!-- visibility -->
 
-![An editorial assignment connects the reader’s decision with the person checking the facts, the pages to maintain and the results to review.](/media/blog-review/ai-editorial-commissioning-loop.svg)
+The showroom received three more clicks. Its click-through rate went from 3% to 2.5%, a fall of half a percentage point. At 600 impressions it would have taken another three clicks to get back to 3%. I’d be reluctant to cancel a useful piece of work over three clicks.
 
-## What if you can’t find the report?
+If you combine two pages, add their clicks and impressions separately before dividing. A page with one click from two impressions shouldn’t get the same say in the average as a page with hundreds of appearances. And check whether your overall Search figures already include the activity before adding anything to them.
 
-Check with the person who looks after Search Console. Google says a property with very few impressions in these features may have no report to show you. There’s also a [setting for participation in Google’s generative search features](https://support.google.com/webmasters/answer/16908024?hl=en). Ask what the business has chosen before drawing conclusions from an empty screen.
+In Bing Webmaster Tools, look for [AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/). Note the cited URL, date range and citation count in a separate column. Microsoft also describes a sample of phrases used to retrieve material. Those phrases can suggest what to investigate. They aren’t a transcript of a customer’s conversation. A citation won’t tell you where you ranked or who booked a kitchen.
 
-Other services have their own arrangements. [OpenAI’s crawler guidance](https://developers.openai.com/api/docs/bots) explains the distinction between OAI-SearchBot, used for search, and GPTBot, used in connection with training. Leave those choices with the person authorised to make them. We’re reviewing the editorial diary.
+### What if there’s no report?
 
-## What deserves the next free Tuesday?
+Check the property and your access first. Google says there may be too few impressions to show the report. Check the [site’s participation setting](https://support.google.com/webmasters/answer/16908024?hl=en) with the person responsible for it. Leave it as you found it. An empty report goes in my notes as ‘unavailable’. A measured zero goes in as zero.
 
-Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) in your spreadsheet programme. Keep the showroom example for reference and copy the blank row for your own page. Fill in the reader’s question, the person who can check the answer and the date you’ll look again.
+Other services make their own arrangements. [OpenAI’s crawler guidance](https://developers.openai.com/api/docs/bots) distinguishes OAI-SearchBot for search from GPTBot for potential model training. Ask the site owner about their choices if access is in question. You can ring the fitter and improve the page while somebody checks.
 
-When that date comes round, keep three things separate.
+## 3. Get the fitter to take you through Tuesday morning
 
-- **Where the page appeared.** Record the report, dates and URL. If you’re checking an AI answer yourself, save the exact question, service, time, answer and links. Read the wording against your approved facts.
-- **Who came through to the site.** Check the available clicks, landing pages and referrals. Leave a visit unattributed if you can’t establish where it came from.
-- **What people asked the business.** Did a prospective customer mention the guide when arranging an appointment? What did they still need to know? Ask whoever answered the enquiry.
+![Worktop samples and a drawing of the sink sit beside an installation sheet for the fitter and plumber.](/media/editorial-plan/03-check-facts.webp)
 
-If the guide is being cited with an old timetable, follow the link. You might find an out-of-date paragraph on a page you’d quite forgotten about. If the correct page is getting visits but the same question keeps coming in, try reading the answer aloud to somebody who hasn’t seen it before.
+Put the relevant quotation, installation agreement and a recent, anonymised job schedule on the desk. They’ll tell you rather different things. The agreement describes what the customer bought. The schedule tells you what happened on one particular job. I wouldn’t turn one exceptionally quick visit from a plumber into a promise to every customer.
 
-There’s a [walkthrough for checking AI answers](/blog/ai-search-content-strategy/) and more in our [AI search articles](/blog/category/ai-search-optimization/). If you’d like us to [look at your search visibility](/services/ai-search-optimization/), bring the question and the pages you’ve checked.
+Ask the person who arranges the work to start with the last moment the household can use the old sink. Follow the job until somebody has connected the new one and confirmed it’s ready to use. Each time you hear ‘then they come out’, stop and ask who ‘they’ are and who made the appointment.
 
-And do ring the showroom with one last question. ‘If the sink’s coming out on Tuesday, when can I fill the kettle again?’ If the answer is already on the page, you can have your piece on kitchen trends back.
+| Question for the meeting | Evidence to keep | What could change the wording |
+|---|---|---|
+| Who agrees the disconnection date? | Booking confirmation and role responsible | A change to the start date |
+| When can the new sink be fitted? | Worktop order and fitting sequence | A template visit or a different material |
+| Who arranges reconnection? | The plumbing line on this quotation | Customer arranging a separate trade |
+| What happens if a date slips? | Current contact and notification procedure | A change of project manager |
+
+Read a sentence back to the person who gave it to you. ‘So everyone can use the new sink on Wednesday?’ Give them time to tell you why that might be quite wrong. The exception they mention is often the sentence your reader came for.
+
+In the register, enter the source, the person responsible for it, the date they checked it and what would make it out of date. Keep private contracts out of the published page. Ask for an approved explanation in ordinary language.
+
+If the agreement and the person taking bookings disagree, mark the point for a decision. Don’t split the difference and write ‘usually within a few days’. I’d much sooner tell the customer which two dates to ask for and where to find the person who can confirm them.
+
+## 4. Give the writer a paragraph to fix
+
+![An installation page draft pairs a kitchen photograph with the service the customer is considering.](/media/editorial-plan/04-page-edit.webp)
+
+Let’s suppose our fictional showroom has checked the paperwork. Its project manager confirms removal dates. Plumbing is included on some quotations. The worktop appointment can affect the date the sink is ready. That’s enough to do something useful with ‘we take care of everything’.
+
+Here’s the paragraph I’d put in front of the project manager for approval.
+
+> Before you arrange to be away, ask your project manager to confirm when the old sink will be disconnected and when the new one can be used. Check the plumbing line on your quotation. If you’re booking your own plumber, ask us when the worktop will be ready before you confirm the visit. We’ll tell you which dates are firm and which still depend on the worktop appointment.
+
+That last sentence is a commitment. Take it out if nobody has agreed to provide those dates. If the showroom gives customers a named contact in their booking email, say where to find it. If there’s a form, open it on a phone and make sure a customer can actually ask the question.
+
+I’d put this paragraph on the installation page, close to the timetable. It changes how somebody uses that service. Now look at what’s left in the notebook.
+
+- If the designer has a useful list of things families can do before the old kitchen comes out, commission a preparation guide. Link to it beside the timetable and give readers a route back to the booking arrangements.
+- If you’ve found an old blog promising reconnection the following morning, correct that passage as well. Search the website for the exact phrase and check any brochures people can still download.
+- If a different showroom offers different arrangements, ask the local manager to check their page. I wouldn’t give somebody a hundred miles away our plumber’s diary.
+
+Use the [content brief guide](/blog/content-briefs-search-intent-internal-links/) to put the assignment together. In my diary I’d put the page address, the family’s question, the paragraph that needs attention, the project manager’s appointment and the document they’ll bring. I’d also name the person who can approve the wording and the person who will change it on the site.
+
+‘Ask the team’ can take up a remarkable amount of a week.
+
+The [guide to organising related articles](/blog/build-a-content-hub-people-can-use/) will help if you have several useful pages. For a single answer, have a go at the existing paragraph first.
+
+## 5. Read the answer with the source beside it
+
+![Two cards pair an answer about the kitchen sink with the source an editor needs to check.](/media/editorial-plan/05-review-answers.webp)
+
+Before you publish, save the old wording, URL and review date. Ask someone who missed the meeting to open the draft and tell you when they’d book a plumber. If they say Wednesday, ask them to show you which words suggested Wednesday. You may need to move the condition nearer the date.
+
+After the approved change is live, open the public page in a fresh session. Follow the link from the article, check the heading, read the paragraph and try the route to the project manager. Look at the mobile version. A perfectly good answer is difficult to use if the button immediately above it takes you away.
+
+Now try an ordinary question in the search service you’re reviewing. Use a fictional enquiry without customer details. Keep a short record of the exact question, service, date, location if relevant, answer and source links. One observation is quite enough to investigate a mistake. It tells you very little about how often everybody else sees it.
+
+Suppose you ask, ‘Who books the plumber when this showroom replaces my kitchen?’ The answer says the showroom always arranges it. Here’s how I’d follow that up.
+
+1. Open the cited link. Does it go to the page you edited, another branch, a downloaded brochure or a third party?
+2. Find the sentence that supports ‘always’. If you can’t, write ‘no supporting sentence found’ against that observation. Don’t put the claim on your site simply because you’ve seen it repeated.
+3. If an old page really does make that promise, show it to the service owner. Correct the source you control and check where it’s linked. If it’s somebody else’s page, record who can request a correction.
+4. If the page is sound, keep the observation and check again on the agreed date. Distinguish an inaccurate summary from an inaccurate source. Save a later, different answer alongside the first one.
+
+The [AI answer review](/blog/ai-search-content-strategy/) goes further into checking sources. It’s especially useful when a business has several services with similar names.
+
+![The editorial assignment links the customer’s decision, evidence, approver and next review.](/media/blog-review/ai-editorial-commissioning-loop.svg)
+
+## 6. Decide what to do with the next free Tuesday
+
+![An editor’s calendar and a stack of enquiry notes are ready for Tuesday’s review.](/media/editorial-plan/06-plan-review.webp)
+
+Go back to the person who answered the phone. Ask a question they can answer from their records. ‘Of the kitchen installation enquiries you reviewed, how many still needed us to explain who books the plumber?’
+
+Agree what counts before you begin. Count each enquiry once, even if the family rang three times. Separate ‘I understand I need a plumber, can you confirm the date?’ from ‘I thought you were booking one’. The first person may have followed the new instructions perfectly.
+
+Imagine you reviewed 20 suitable enquiries before the change and found eight cases of confusion. Afterwards you reviewed 30 and found six. Use the same definition, source and length of time for both groups. Mark any change in how staff recorded the calls.
+
+<!-- questions -->
+
+That’s 40% in the first set and 20% in the second. It’s also just two fewer confused families in the records. We don’t know who read the paragraph. We might have had a different mix of quotations or a new person answering the telephone. I’d sit down with the six remaining questions. If all six people had the same quotation, I’d want to see the plumbing line on it.
+
+Keep three entries in the register. Record appearances and citations by service. Record visits you can identify, leaving uncertain traffic unattributed. Record enquiries and any evidence of a connection, such as a family mentioning the guide. Don’t join an anonymous click to a caller simply because they happened on the same day.
+
+Here’s how I’d use the next appointment in the diary.
+
+| What the review turns up | Tuesday’s job |
+|---|---|
+| The page is accurate, but callers can’t find the quotation detail | Add an approved example of where to look |
+| The cited brochure is wrong | Correct the brochure and the pages offering it |
+| Families understand the arrangements and want help preparing | Brief the practical preparation article |
+| Too few comparable enquiries have come in | Keep the notes, agree a later review and deal with any factual error now |
+
+Keep the [AI search guides](/blog/category/ai-search-optimization/) beside the register. For a wider [review of search visibility](/services/ai-search-optimization/), bring one actual question and the pages you’ve checked. Include the date of the last change so you know which version you’re looking at.
+
+And if I were the customer, I’d have one last question for the showroom. ‘When the old sink comes out on Tuesday, where can I fill the kettle?’ I’d quite like to know that before Tuesday.

@@ -1,0 +1,33 @@
+{
+  "what-can-you-afford-to-spend-on-an-order": {
+    "key": "order-acquisition",
+    "forms": [
+      "margin",
+      "customers",
+      "returns",
+      "offer"
+    ]
+  },
+  "scope-first-business-app-workflow": {
+    "key": "service-visit",
+    "forms": [
+      "backlog",
+      "coverage"
+    ]
+  },
+  "what-ai-discovery-changes-editorial-plan": {
+    "key": "editorial-plan",
+    "forms": [
+      "visibility",
+      "questions"
+    ]
+  },
+  "ga4-ecommerce-event-validation": {
+    "key": "ecommerce-events",
+    "forms": [
+      "receipt",
+      "refund",
+      "reconcile"
+    ]
+  }
+}
