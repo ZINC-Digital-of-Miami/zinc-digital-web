@@ -345,6 +345,23 @@ try {
         root.querySelector('[data-pause]')?.getAttribute('aria-label') === 'Play rotation';
     `), 5000, 'Work slide ' + slug + ' out of sync @' + w);
     await workReady(0, 'bear-claw-usa');
+    // A slow carousel module leaves the controls hidden until it has wired
+    // the buttons. Both states must use the same space, even on short screens.
+    check(await driver.executeScript(`
+      const root = document.getElementById('work-showcase');
+      const reel = root.querySelector('.wk-reel');
+      const device = root.querySelector('.wk-device');
+      const height = reel.getBoundingClientRect().height;
+      const top = device.getBoundingClientRect().top;
+      if (reel.hidden || !height || getComputedStyle(reel).visibility !== 'visible') return false;
+      try {
+        reel.hidden = true;
+        return getComputedStyle(reel).visibility === 'hidden' &&
+          reel.getBoundingClientRect().height === height && device.getBoundingClientRect().top === top;
+      } finally {
+        reel.hidden = false;
+      }
+    `), 'Work controls must reserve their full height before activation @' + w);
     // Finish the rotation interval while the next phone image is still decoding.
     // One manual step must start from Bear Claw, the project actually on screen.
     const arrow = w === 375 ? '[data-next]' : '[data-back]';
@@ -417,7 +434,8 @@ try {
   if (mode === 'full') { await driver.sendAndGetDevToolsCommand('Emulation.setScriptExecutionDisabled', { value: true }); await driver.get(base + '/contact/'); check((await Promise.all((await driver.findElements(By.css('fieldset'))).map((f) => f.isDisplayed()))).every(Boolean), 'no-JS: all fieldsets visible'); check(await driver.findElement(By.css('[data-nojs-submit]')).isDisplayed(), 'no-JS: fallback control visible'); check(!(await driver.findElement(By.css('[data-next]')).isDisplayed()), 'no-JS: JS-only Continue hidden');
     await driver.get(base + '/work/');
     check(await driver.executeScript(`return document.querySelector('#work-showcase .wk-case')?.getAttribute('href') === '/work/bear-claw-usa/' &&
-      !!document.querySelector('#work-showcase a[href="#selected-projects"]') && document.querySelector('#work-showcase .wk-reel')?.hidden`),
+      !!document.querySelector('#work-showcase a[href="#selected-projects"]') &&
+      document.querySelector('#work-showcase .wk-reel[hidden]')?.getClientRects().length === 0`),
       'Work must expose case and gallery links without nonfunctional buttons when script is off');
     for (const w of [375, 1440]) { await viewport(w); await driver.get(base + '/work/las-vegas-safety/'); await reachAll('no-JS @' + w + ' LVS:'); check((await driver.findElements(By.css('.compare-grid figure'))).length === 2, 'no-JS LVS retains both before/after presentations'); await driver.get(base + '/'); for (const [name, sel, inner, count] of HOME_TARGETS) { const r = await driver.executeScript(REACH, sel, inner); check(r.length === count && r.every((x) => x.ok), 'no-JS @' + w + ' home: ' + name + 's unreachable'); } }
     await driver.sendAndGetDevToolsCommand('Emulation.setScriptExecutionDisabled', { value: false }); }

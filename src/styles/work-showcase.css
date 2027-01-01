@@ -354,8 +354,10 @@
 .wk-reel[hidden] {
   display: none;
 }
+/* Override site.css's [hidden] rule only while the Work controls initialize.
+   Their normal layout reserves the responsive row without exposing buttons. */
 .js .wk-reel[hidden] {
-  display: flex;
+  display: flex !important;
   visibility: hidden;
 }
 .wk [data-shot][hidden] {
