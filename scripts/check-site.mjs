@@ -286,6 +286,9 @@ if (home) {
   const buttons = [...home.html.matchAll(/<button[^>]*data-zn-lane[^>]*>/g)].map(m => imageAttrs(m[0]));
   check(buttons.map(button => button['data-zn-lane']).join() === lanes.join() &&
     buttons.every((button, i) => button['aria-pressed'] === String(i === 0)), 'homepage must open with Intelligence, followed by Build and Demand');
+  const demandCopy = text(home.html.match(/<div[^>]+id="zn-demand"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '');
+  check(['Meta', 'Google Search', 'Google Shopping', 'TikTok', 'ZINC Fusion Prediction'].every(term => demandCopy.includes(term)) &&
+    /manage/i.test(demandCopy) && /optimize/i.test(demandCopy), 'Demand must describe paid campaign management and optimization with ZINC Fusion Prediction across all four channels');
   check(home.html.includes('data-zn-pause'), 'homepage lacks a rotation control');
   const frames = [...home.html.matchAll(/data-zn-picture="([^"]+)"([^>]*)>([\s\S]*?)<\/picture>/g)];
   check(frames.length === lanes.length && frames.every(([_, lane, attrs, picture], i) =>
