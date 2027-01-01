@@ -34,7 +34,7 @@ const topicArtwork: Record<string, ArticleIllustration> = {
   'merchant-center-feed-diagnostics': { asset: 'article-merchant-feed-diagnostics', alt: 'Illustrated Merchant Center product diagnostics beside matching mobile product listings, with private values omitted.' },
   'content-briefs-search-intent-internal-links': { asset: 'article-content-brief-map', alt: 'Illustrated content brief connecting search intent, reader questions, outlines and supporting articles to one guide.' },
   'ai-search-results-and-generative-search-optimization': { asset: 'article-ai-search-citations', alt: "Desktop search-answer mockup with cited source articles and the corresponding article on a phone." },
-  'google-shopping-ad-management-2026': { asset: 'article-google-shopping-product-feed', alt: "Product feed mockup showing catalog availability beside matching mobile shopping listings." },
+  'google-shopping-ad-management-2026': { asset: 'article-google-shopping-management', alt: "A Google Shopping ad shows the tan daypack on a laptop while the product page opens the black version on a phone." },
   'shopify-seo-launch-checklist': { asset: 'article-shopify-seo-store-launch', alt: "Desktop and mobile storefront mockups beside a Shopify SEO launch checklist." },
   'four-pillars-of-seo-operators-view': { asset: 'article-seo-four-pillars', alt: "Overhead illustration of a tablet and cards connecting technical SEO, content, authority and user experience." },
   'technical-seo-ten-fixes-that-move-rankings': { asset: 'article-technical-seo-crawl-review', alt: "Site crawl review mockup with page status and canonical checks beside a website structure diagram." },
