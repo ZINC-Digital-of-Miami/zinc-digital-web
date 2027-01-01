@@ -38,11 +38,17 @@
 .home-clients{--ink:var(--color-near-black);--tealt:var(--color-teal-text);background:#fff;color:var(--ink)}
 .home-clients .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:32px}
 .home-clients a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:15px/1.4 var(--fb);text-align:center}
-.home-clients img{display:block;object-fit:contain;width:clamp(120px,13vw,195px);height:52px;filter:grayscale(1)}
+/* Reserve each logo's exact frame until its lazy image can join the queue. */
+.home-clients.await-hero a::before{content:""}
+.home-clients.await-hero img{display:none}
+.home-clients img,.home-clients.await-hero a::before{display:block;object-fit:contain;width:clamp(120px,13vw,195px);height:52px;filter:grayscale(1)}
 .home-clients a:is(:hover,:focus-visible) img{filter:none}
 .home-clients a:hover span{color:var(--color-teal-text)}
 .home-introduction .home-text-link{color:var(--ink)}
 .zn-editorial section.light{padding-block:clamp(46px,6vw,85px);background:#fff}
+/* These frames already reserve their aspect ratios. Let Chrome skip offscreen
+   renders and image downloads until the visitor approaches Selected work. */
+.zn-editorial .project .art{content-visibility:auto}
 .zn-editorial .project .art.studio-art{aspect-ratio:3/2}
 .zn-editorial .project .studio-art picture{display:block;width:100%;height:100%}
 .zn-editorial .project .case-scene{width:100%;margin:0}
@@ -95,7 +101,7 @@ html:not(.js) .oil-controls{display:none}
 @media(max-width:900px){
  .home-clients .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  .home-introduction .intro,.people-intro{grid-template-columns:minmax(0,1fr);gap:32px}
- .home-clients img{height:40px;width:130px;max-width:100%}
+ .home-clients img,.home-clients.await-hero a::before{height:40px;width:130px;max-width:100%}
  .home-clients a{font-size:14px;gap:8px}
  .service-directory{grid-template-columns:minmax(0,1fr);gap:34px}
  .service-directory h3{font-size:32px;padding-bottom:18px}

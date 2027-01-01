@@ -1,5 +1,6 @@
 ---
 // Home uses its own hero, featured work and inquiry. The site shell owns the header and footer.
+import { createHash } from 'node:crypto';
 import Img from '../Img.astro';
 import ApprovedHero from './ApprovedHero.astro';
 import SelectedWork from './SelectedWork.astro';
@@ -10,6 +11,20 @@ import { asset, cases, team, dateLabel, homeCommitments } from '../../data/site'
 import { loadPublished } from '../../lib/content';
 import '../../styles/home.css';
 import '../../styles/home-mockups.css';
+
+// Native lazy loading reaches the client logos before the first screen is ready.
+// Release them immediately on scroll, keyboard navigation or a failed hero.
+const prioritizeHero = `(function (row) {
+  const first = document.querySelector('.zn-hero-picture img');
+  if (!first || first.complete) return;
+  const reveal = () => row.classList.remove('await-hero');
+  first.addEventListener('load', reveal, {once: true});
+  first.addEventListener('error', reveal, {once: true});
+  window.addEventListener('scroll', reveal, {once: true, passive: true});
+  row.addEventListener('focusin', reveal, {once: true});
+  row.classList.add('await-hero');
+})(document.currentScript.parentElement);`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(prioritizeHero).digest('base64')}`);
 
 const { posts } = await loadPublished();
 const clients = [
@@ -29,6 +44,7 @@ const reading = [...new Set([...featured.map(slug=>posts.find(p=>p.slug===slug))
 <ApprovedHero />
 
 <section class="home-clients" aria-label="Client experience">
+  <script is:inline set:html={prioritizeHero} />
   <div class="wrap">
     {clients.map(([slug,logo,name,scope])=>
       <a href={'/work/'+slug+'/'}>

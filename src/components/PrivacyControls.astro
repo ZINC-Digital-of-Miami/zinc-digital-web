@@ -1,5 +1,6 @@
 ---
-import logo from '../assets/zinc-white.webp?inline';
+interface Props { logo: string }
+const { logo } = Astro.props;
 ---
 <noscript><p class="privacy-nojs">Optional tracking is off without JavaScript. <a href="/privacy/">Privacy Policy</a>.</p></noscript>
 <section class="consent-bar" aria-label="Privacy settings" data-consent-bar>
