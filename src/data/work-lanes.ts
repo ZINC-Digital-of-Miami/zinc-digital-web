@@ -2,7 +2,7 @@
 export type WorkLane = 'Build' | 'Demand' | 'Intelligence';
 export type WorkProject = {
   slug: string; title?: string; label: string; summary: string; category: string[];
-  scene?: string; asset?: string; href?: string; status?: string; dark?: boolean;
+  scene?: string; asset?: string; href?: string; /** Lane-page link when it should differ from the case-study rail. */ laneHref?: string; status?: string; dark?: boolean;
   flow?: string[]; community?: boolean;
 };
 export const workLanes: Record<WorkLane, {
@@ -45,12 +45,16 @@ export const workLanes: Record<WorkLane, {
     path: '/work/intelligence/', line: 'See the business. Make the next decision.', next: 'Build',
     filters: ['All intelligence', 'Reporting', 'Forecasting', 'Operational intelligence'],
     projects: [
-      { slug: 'zinc-fusion-v16', label: 'Commodity forecasting for Chris Stacy', summary: 'Market dashboards, procurement scenarios, policy and sentiment in a dedicated forecasting platform.', category: ['Forecasting'], scene: 'intelligence-fusion', dark: true, status: 'In development', flow: ['Market evidence', 'Scenarios', 'Procurement'] },
-      { slug: 'us-oil-solutions', label: 'Operational reporting', summary: 'Supervisors can review technician visits, check-ins and the service history of each fryer.', category: ['Operational intelligence', 'Reporting'], scene: 'intelligence-uos', flow: ['Visits', 'Service records', 'Reporting'] },
+      { slug: 'zinc-fusion-v16', label: 'Commodity forecasting for Chris Stacy', summary: 'Market dashboards, procurement scenarios, policy and sentiment in a dedicated forecasting platform.', category: ['Forecasting'], scene: 'intelligence-fusion', laneHref: '/work/zinc-fusion-v16/', dark: true, status: 'In development', flow: ['Market evidence', 'Scenarios', 'Procurement'] },
+      { slug: 'us-oil-solutions', label: 'Operational reporting', summary: 'Supervisors can review technician visits, check-ins and the service history of each fryer.', category: ['Operational intelligence', 'Reporting'], scene: 'intelligence-uos', laneHref: '/work/us-oil-solutions/#operations-app', flow: ['Visits', 'Service records', 'Reporting'] },
     ],
   },
 };
 
+/** Lane page heroes. Each must differ from the first project image below it. */
+export const laneHeroes: Record<WorkLane, string> = {
+  Build: 'build-bear-claw-wide.png', Demand: 'demand-shopping-wide.png', Intelligence: 'intelligence-forecast-wide.png',
+};
 export const laneNames = Object.keys(workLanes) as WorkLane[];
 export function projectLink(slug: string, lane: WorkLane) {
   return '/work/' + slug + '/' + (lane === 'Build' ? '' : '#work-' + lane.toLowerCase());

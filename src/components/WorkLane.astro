@@ -6,11 +6,12 @@ import { caseSceneImages } from '../data/case-scene-images';
 import Img from './Img.astro';
 import { caseBy } from '../data/site';
 import { caseHeroes } from '../data/case-heroes';
-import { laneNames, workLanes, projectLink, type WorkLane } from '../data/work-lanes';
+import { laneHeroes, laneNames, workLanes, projectLink, type WorkLane } from '../data/work-lanes';
 import '../styles/work-lanes.css';
 interface Props { lane: WorkLane }
 const { lane } = Astro.props;
 const data = workLanes[lane];
+const heroAlt = { Build: 'Bear Claw USA website on desktop and tablet', Demand: 'Shopping campaign report on desktop and tablet; figures removed', Intelligence: 'Sales forecast and seasonal demand dashboards on desktop and tablet; figures removed' };
 const features = data.projects.filter(p => p.scene);
 const cards = data.projects.filter(p => !p.scene && !p.community);
 const community = data.projects.filter(p => p.community);
@@ -22,14 +23,14 @@ const action = lane === 'Build' ? 'Explore the build' : lane === 'Demand' ? 'Exp
 
     <div class="wl-hero wrap">
       <div class="wl-hero-copy">
-        <p class="wl-eyebrow">ZINC / {lane === 'Build' ? 'Digital experiences' : lane === 'Demand' ? 'Search + campaigns' : 'Business intelligence'}</p>
+        <p class="wl-eyebrow">ZINC / {lane === 'Build' ? 'Digital experiences' : lane === 'Demand' ? 'Search + campaigns' : <a href="/services/business-intelligence/">Business intelligence</a>}</p>
         <h1 id="lane-title">{lane}<span>.</span></h1>
         <p class="wl-lede">{data.line}</p>
         <a class="wl-explore" href="#lane-projects">Explore the work </a>
         {lane === 'Intelligence' && <span class="wl-hero-status">Featuring applications in development</span>}
       </div>
       <div class="wl-hero-art">
-        {lane === "Demand" ? <Img k="smd-devices" loading="eager" fetchpriority="high" quality={95} sizes="(max-width: 700px) 100vw, 65vw" alt="Retained ZINC-built Summit Marine Development website across devices" /> : <ApprovedImage name={lane === "Intelligence" ? "intelligence-fusion.png" : "build-oil-wide.png"} loading="eager" sizes="(max-width: 700px) 100vw, 65vw" alt={lane === "Intelligence" ? "ZINC Fusion v16 forecasting dashboard on desktop and tablet; private figures removed" : "U.S. Oil Solutions homepage and fresh oil delivery page on desktop and tablet"} />}
+        <ApprovedImage name={laneHeroes[lane]} loading="eager" sizes="(max-width: 700px) 100vw, 65vw" alt={heroAlt[lane]} />
       </div>
     </div>
   </section>
@@ -49,7 +50,7 @@ const action = lane === 'Build' ? 'Explore the build' : lane === 'Demand' ? 'Exp
         <h2>{(project.title || caseBy(project.slug).title)}</h2>
         <p>{project.summary}</p>
         {project.status && <span class="wl-status">{project.status}</span>}
-        <a class="wl-project-link" href={project.href || projectLink(project.slug,lane)}>{action} </a>
+        <a class="wl-project-link" href={project.laneHref || project.href || projectLink(project.slug,lane)}>{action} </a>
       </div>
       <figure class="wl-feature-art rv" data-scene={project.scene}>
         <Picture src={caseSceneImages[project.scene!]} formats={['avif','webp']} widths={[480,768,1536]} sizes="(max-width: 700px) 100vw, 65vw" quality={95} alt={(project.title || caseBy(project.slug).title) + ' — ' + project.label + ', presented in a studio device composition.'} loading="lazy" />

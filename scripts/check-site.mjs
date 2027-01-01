@@ -352,7 +352,7 @@ for (const s of CASE_SLUGS) {
     for (const id of ['website','apparel','brand-creative','merchandise','shop-signage','around-the-shop']) check(p.html.includes('id="' + id + '"'), 'Felon lacks gallery ' + id);
     check((p.html.match(/data-apparel-item/g)||[]).length === 25, 'Felon must show 25 selected apparel designs');
   } else {
-    check((s === 'bear-claw-usa' ? p.html.includes('id="bear-title"') : p.html.includes('id="case-title"')) && p.html.includes(['bear-claw-usa','zinc-fusion-v16'].includes(s) ? 'data-case-pages="' + s + '"' : 'id="cHz"'), 'work/' + s + ' lacks the opener or website screenshots');
+    check((s === 'bear-claw-usa' ? p.html.includes('id="bear-title"') : p.html.includes('id="case-title"')) && p.html.includes(['bear-claw-usa','zinc-fusion-v16'].includes(s) ? 'data-case-pages="' + s + '"' : s === 'the-lampstand-va' ? 'id="brand"' : 'id="cHz"'), 'work/' + s + ' lacks the opener or website screenshots');
     const nonprofit = ['the-lampstand-va', 'straight-street-ministries'].includes(s);
     check(nonprofit ? /\/ The mission/.test(p.html) && /\/ Our support/.test(p.html) : /\/ The situation/.test(p.html) && /\/ The approach/.test(p.html), 'work/' + s + ' lacks its mission/support or situation/approach sections');
   }
@@ -551,6 +551,18 @@ for (const { rel, html } of pages) {
   const privacy=trackingPrivacyScript();
   check(html.includes(privacy)&&scripts.includes('sha256-'+createHash('sha256').update(privacy).digest('base64')),rel+' lacks the privacy bootstrap or its exact CSP hash');
   check(scripts.includes("'self'") && scripts.includes("'sha256-") && !/'unsafe-inline'|'unsafe-eval'/.test(scripts), rel + ' lacks a hashed script policy without unsafe-inline or unsafe-eval');
+}
+
+// ---- owner, 1 January 2027: a page hero may not repeat as the first image below it ----
+const imageKey = (tag) => (tag.match(/\/_astro\/([^".\s]+)\.[A-Za-z0-9_-]+\./) || tag.match(/src="(?:[^"]*\/)?([^"\/]+)\.[a-z0-9]+"/i) || [])[1]?.replace(/-(?:presentation|white-devices)$/, '');
+for (const { rel, html } of pages.filter((p) => /^work\/./.test(p.rel))) {
+  const main = html.split(/<main\b/)[1]?.split('</main>')[0] || '';
+  const split = main.search(/id="case-story"|id="lane-projects"/);
+  if (split < 0) continue;
+  const images = (part) => [...part.matchAll(/<img\b[^>]*>/g)].map((m) => imageKey(m[0])).filter(Boolean);
+  const hero = images(main.slice(0, split)), first = images(main.slice(split))[0];
+  check(hero.length > 0, rel + ' has no hero image before its content');
+  check(!first || !hero.includes(first), rel + ' repeats its hero image as the first image below it (' + first + ')');
 }
 
 // ---- secrets (R15.2): nothing in the static output may look like a credential ----

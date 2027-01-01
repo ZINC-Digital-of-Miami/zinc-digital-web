@@ -1,0 +1,57 @@
+---
+import CaseImage from './CaseImage.astro';
+const page = (n: number) => 'lampstand-brand-' + String(n).padStart(2, '0');
+const chapters = [
+  { title: 'The mark', body: 'The Lampstand came with a logo. We left it alone and set out how it sits on each background.', pages: [3, 4],
+    alts: ['The Lampstand logo: a coral lampstand mark beside the name in slate', 'The logo shown on slate, deep slate, white and ivory'] },
+  { title: 'The colors', body: 'Coral leads and slate steadies it. Seafoam and warm ivory keep the longer pages calm.', pages: [5, 6],
+    alts: ['Five brand colors with their codes: warm ivory, slate, coral, seafoam and deep slate', 'Color pairings for body text, navigation, giving and supporting bands'] },
+  { title: 'Type and voice', body: 'Headlines are lowercase and short. They say one thing, then get out of the way for a family looking for help.', pages: [7, 8],
+    alts: ['Type specimens for Plus Jakarta Sans and Instrument Sans', 'Three headlines: a safe place, a brighter future; care that meets people where they are; rooted in faith, open with love'] },
+  { title: 'The drawings', body: 'Lamps, lanterns, houses and open doors give each page a picture of its own, drawn from the same five colors.', pages: [9, 10],
+    alts: ['Drawing of a small house at sunrise with its door open and the path lit', 'Six drawings: a lamp, lanterns over water, a house, a seedling on books, a sheltering arch and a hallway'] },
+  { title: 'On the website', body: 'The same pieces carry Night of Hope on a desktop and the giving page on a phone.', pages: [11, 12],
+    alts: ['Night of Hope page on the new website, with the gala date and a lantern drawing at the edge', 'The Give page on a phone, with the lamp drawing below the Donate button'] },
+];
+---
+<section class="lb" id="brand" aria-labelledby="lampstandBrandTitle" data-gallery-group>
+  <div class="lb-stage">
+    <div class="wrap">
+      <header><div><span class="kick">Brand book</span><h2 class="disp" id="lampstandBrandTitle">Familiar colors.<br />A fresh expression.</h2></div>
+        <p>A new website was no reason to make The Lampstand look like somebody else. The book keeps the mark and the coral, then adds the type and drawings each new page is built from.</p></header>
+      <div class="spread lead">
+        <CaseImage k={page(1)} alt="Cover of The Lampstand brand book, with a coral door opening onto a seafoam room" sizes="(max-width:700px) 90vw, 45vw" widths={[480,800,1200,1600]} quality={92} />
+        <CaseImage k={page(2)} alt="Opening page: familiar colors, a fresh expression" sizes="(max-width:700px) 90vw, 45vw" widths={[480,800,1200,1600]} quality={92} />
+      </div>
+    </div>
+  </div>
+  <div class="wrap lb-chapters">
+    {chapters.map((c) => <article>
+      <div class="lb-text"><h3>{c.title}</h3><p>{c.body}</p></div>
+      <div class="spread">{c.pages.map((n, i) => <CaseImage k={page(n)} alt={c.alts[i]} sizes="(max-width:700px) 90vw, 33vw" widths={[480,800,1200,1600]} quality={92} />)}</div>
+    </article>)}
+  </div>
+</section>
+<style>
+.lb{--coral:#ec7560;--slate:#415964;--sea:#91c2c0;--deep:#22383f;background:#fff;color:var(--deep);border-top:1px solid var(--line)}
+.lb-stage{background:linear-gradient(to bottom,var(--deep) 0 calc(100% - clamp(120px,17vw,270px)),#fff 0);color:#f7f4ef;padding-top:clamp(56px,7vw,110px)}
+.lb-stage .kick{color:var(--sea)}
+header{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,76px)}
+h2{font-size:clamp(38px,5.4vw,86px);line-height:1.02;letter-spacing:-.045em;margin:20px 0 0;color:#f7f4ef;text-transform:none}
+header p{margin:0;font:400 clamp(17px,1.35vw,20px)/1.6 var(--fb);color:#d5dfe0;max-width:46ch}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;min-width:0;box-shadow:0 1px 2px #22383f33,0 24px 54px -12px #22383f59;border-radius:3px}
+.spread::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 44%,#0b181c24 49.2%,#0b181c4d 50%,#ffffff2e 50.15%,#0b181c14 51.5%,transparent 56%)}
+.spread :global(.case-image){min-width:0;overflow:hidden}
+.spread :global(.case-image:first-child){border-radius:3px 0 0 3px}.spread :global(.case-image:last-child){border-radius:0 3px 3px 0}
+.spread :global(.case-image:focus-visible){outline-offset:-4px;z-index:1}
+.spread :global(img){display:block;width:100%;height:auto;filter:none}
+.lead{box-shadow:0 2px 3px #0004,0 40px 80px -18px #000a}
+.lb-chapters{padding-block:clamp(64px,8vw,130px)!important;display:grid;gap:clamp(64px,8vw,130px)}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);gap:clamp(28px,5vw,84px);align-items:center}
+.lb-text{border-top:3px solid var(--coral);padding-top:22px}
+h3{font:800 clamp(28px,2.7vw,44px)/1.08 var(--fd);letter-spacing:-.04em;margin:0 0 14px;color:var(--deep)}
+.lb-text p{margin:0;font:400 17px/1.6 var(--fb);color:#4b6068;max-width:36ch;text-wrap:pretty}
+@media(min-width:901px){article:nth-child(even){grid-template-columns:minmax(0,2.35fr) minmax(0,1fr)}article:nth-child(even) .lb-text{order:2}}
+@media(max-width:900px){header,article{grid-template-columns:1fr}header{align-items:start}.lb-text p{max-width:52ch}}
+@media(max-width:700px){.spread{grid-template-columns:1fr}.spread::after{background:linear-gradient(transparent 46%,#0b181c1f 49.6%,#0b181c40 50%,#ffffff2e 50.1%,transparent 53%)}.lb-stage{background:linear-gradient(to bottom,var(--deep) 0 calc(100% - 200px),#fff 0)}}
+</style>

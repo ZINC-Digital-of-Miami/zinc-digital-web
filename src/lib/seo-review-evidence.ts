@@ -12,12 +12,12 @@ import {collectPagePerformance} from './seo-review-performance';
 import {seoResearch} from '../data/seo-review-research';
 import {seoReviewBaseline} from '../data/seo-review-baseline';
 import {siteStructure,internalPath,type PageFacts} from './seo-review-structure';
-import {REVIEW_INSTRUCTIONS_VERSION} from './seo-review';
+import {REVIEW_FILES,REVIEW_INSTRUCTIONS_VERSION} from './seo-review';
 
 export type Evidence={id:string;available?:boolean;gap?:unknown;[key:string]:unknown};
 /** Fixed-origin, bounded reads. Neither the model nor page content chooses network destinations. */
 export async function readPublic(path:string,send:typeof fetch=fetch,deadline=Date.now()+10000){
- if(!['/sitemap.xml','/robots.txt','/llms.txt'].includes(path))seoTarget(path);
+ if(!REVIEW_FILES.includes(path))seoTarget(path);
  const res=await send(SITE+path,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(Math.max(1,Math.min(10000,deadline-Date.now())))});
  const headers={contentType:res.headers.get('content-type'),robots:res.headers.get('x-robots-tag')};
  return {status:res.status,headers,text:await boundedText(res)};
@@ -30,7 +30,7 @@ export async function collectReviewEvidence(sb:SupabaseClient,deadline=Date.now(
  const evidence:Evidence[]=[];const structural:PageFacts[]=[];const checkCatalog=new Map<string,string>();
  const activity=Promise.resolve(sb.from('codex_jobs').select('kind,status,created_at,path:payload->target->>path').in('kind',['research','seo']).gte('created_at',new Date(Date.now()-14*86400000).toISOString()).order('created_at',{ascending:false}).limit(100).abortSignal(AbortSignal.timeout(10000))).catch(()=>({data:null,error:{message:'Recent subscription work unavailable.'}}));
  const [globals,[pages,posts],settings]=await Promise.all([
-  Promise.all(['/sitemap.xml','/robots.txt','/llms.txt'].map(async path=>{try{return {id:path,path,...await readPublic(path,fetch,deadline)};}catch{return {id:path,path,available:false,gap:'Public file could not be read.'};}})),
+  Promise.all(REVIEW_FILES.map(async path=>{try{return {id:path,path,...await readPublic(path,fetch,deadline)};}catch{return {id:path,path,available:false,gap:'Public file could not be read.'};}})),
   Promise.all([sb.from('pages').select('path,meta_title,meta_description,focus_keyword,canonical,noindex,status,updated_at,live_at').abortSignal(AbortSignal.timeout(10000)),sb.from('posts').select('slug,meta_title,meta_description,focus_keyword,noindex,status,updated_at,live_at').abortSignal(AbortSignal.timeout(10000))]),
   savedGoogleSettings(sb),
  ]);

@@ -132,7 +132,7 @@ export const cases: Case[] = [
     ],
     results: [], before: null, brand: [], quote: null,
     work: { Build: 'Ongoing pro bono website management, hosting, site changes and Night of Hope support.', Demand: '', Intelligence: '' },
-    hero: 'lampstand-preview-desktop', images: ['lampstand-home', 'lampstand-mobile'], services: [],
+    hero: 'lampstand-preview-desktop', images: [], services: [],
     next: 'straight-street-ministries'
   },
   {
