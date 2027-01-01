@@ -301,6 +301,12 @@ for (const lane of laneNames) {
   if (!page) continue;
   check((page.html.match(/data-lane-project(?:\s|>)/g) || []).length === data.projects.length, lane + ' is missing project entries');
   for (const project of data.projects) if (project.scene) check(page.html.includes('data-scene="'+project.scene+'"'), lane + ' lacks approved scene ' + project.scene);
+  if (lane === 'Build') {
+    const oilFeature = page.html.match(/<figure[^>]*data-scene="build-uos"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
+    check(oilFeature?.includes('build-oil-wide.'), 'Build feature must use the new U.S. Oil desktop and tablet artwork');
+    const community = page.html.split('class="wl-community-grid"')[1] || '';
+    check(community.includes('lampstand-preview-desktop.') && community.includes('Website upgrade in development'), 'Lampstand preview must be labeled as in development in the Build gallery');
+  }
   check(page.html.includes('href="' + workLanes[data.next].path + '"'), lane + ' lacks next-lane link');
 }
 // ---- work + cases ----
