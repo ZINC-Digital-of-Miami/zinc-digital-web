@@ -1,0 +1,32 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+import CaseGallery from './CaseGallery.astro';
+import { caseSections } from '../data/case-sections';
+interface Props { slug: string; /** Render only these section ids, so a page can place them in its own order. */ only?: string[] }
+const { slug, only } = Astro.props;
+const entry = caseSections[slug];
+const sections = entry?.sections.filter((s) => !only || only.includes(s.id)) ?? [];
+const lines = (title: string) => title.split('\n');
+---
+{sections.map((s) => s.type === 'gallery'
+  ? <CaseGallery id={s.id} kick={s.kick} title={s.title} intro={s.intro} items={s.items} band={s.band} accent={entry.accent} />
+  : <section id={s.id} class="cs" style={'--cs-accent:' + entry.accent} aria-labelledby={s.id + '-title'}><div class="wrap">
+      <header><div><p class="kick">{s.kick}</p><h2 class="disp" id={s.id + '-title'}>{lines(s.title).map((line) => <span>{line}</span>)}</h2></div>{s.intro && <p class="cs-intro">{s.intro}</p>}</header>
+      {s.type === 'compare' && <BeforeAfter before={s.before} after={s.after} beforeLabel="Before" afterLabel="After · ZINC" beforeAlt={s.beforeAlt} afterAlt={s.afterAlt} aspectRatio={s.ratio}>{s.note}</BeforeAfter>}
+      {s.type === 'list' && <><div class="cs-groups" style={'--cs-count:' + s.groups.length}>{s.groups.map((g) => <div><h3>{g.label}</h3><ul role="list">{g.items.map((item) => <li>{item}</li>)}</ul></div>)}</div>{s.note && <p class="cs-note">{s.note}</p>}</>}
+    </div></section>)}
+<style>
+.cs{background:#fff;color:#17191b;padding-block:clamp(60px,7.5vw,120px);border-top:1px solid #dcdcd8;scroll-margin-top:80px}
+header{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(30px,4vw,60px)}
+.kick{font:11px/1.6 var(--fm);color:#55585c;margin:0}
+h2{font-size:clamp(38px,5vw,76px);line-height:1.03;letter-spacing:-.045em;margin:16px 0 0;color:inherit;text-wrap:balance}h2 span{display:block}
+.cs-intro{margin:0;font:400 clamp(17px,1.3vw,19px)/1.6 var(--fb);max-width:50ch;color:#4b4e52;text-wrap:pretty}
+.cs-groups{display:grid;grid-template-columns:repeat(var(--cs-count),minmax(0,1fr));gap:clamp(24px,3vw,56px)}
+.cs-groups>div{border-top:4px solid var(--cs-accent);padding-top:18px;min-width:0}
+h3{font:800 clamp(20px,1.7vw,26px)/1.2 var(--fd);letter-spacing:-.03em;margin:0 0 10px;color:inherit}
+ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid #dcdcd8;font:400 17px/1.45 var(--fb);text-wrap:pretty}
+.cs-note{margin:28px 0 0;font:400 14px/1.6 var(--fb);color:#55585c;max-width:70ch}
+@media(max-width:900px){.cs-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){header{grid-template-columns:1fr;align-items:start}}@media(max-width:560px){.cs-groups{grid-template-columns:1fr}}
+:global(html[data-theme="dark"]) .cs{background:#16181a;color:#f5f3ed;border-color:#34373b}:global(html[data-theme="dark"]) .cs :is(.cs-intro,.cs-note,.kick){color:#c9cbd0}:global(html[data-theme="dark"]) .cs li{border-color:#34373b}
+</style>

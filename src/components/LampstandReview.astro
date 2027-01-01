@@ -1,6 +1,7 @@
 ---
 import BeforeAfter from './BeforeAfter.astro';
 import CaseImage from './CaseImage.astro';
+import CasePagePairs from './CasePagePairs.astro';
 
 const concepts = [
   ['lampstand-upgrade-concept', 'Warm editorial', 'The first homepage pairs a photograph of a person writing with links to services and referrals.'],
@@ -22,6 +23,14 @@ const concepts = [
       Compare the <a href="https://www.thelampstandva.org/" target="_blank" rel="noopener noreferrer">existing website</a>
       with the <a href="https://the-lampstand.vercel.app/" target="_blank" rel="noopener noreferrer">website in development</a>.
     </BeforeAfter>
+    <CasePagePairs title="A page for each kind of visit." pages={[
+      ['lampstand-new-story','Our Story','https://the-lampstand.vercel.app/about-us/','The Lampstand’s Our Story page'],
+      ['lampstand-new-safehome','Safehome','https://the-lampstand.vercel.app/safehome/','Safehome program page with a phone number for referrals'],
+      ['lampstand-new-education','Prevention education','https://the-lampstand.vercel.app/prevention-education/','Prevention education page for schools and community groups'],
+      ['lampstand-new-night','Night of Hope','https://the-lampstand.vercel.app/night-of-hope/','Night of Hope gala page with the date, time and place'],
+      ['lampstand-new-volunteer','Volunteer','https://the-lampstand.vercel.app/volunteer/','Volunteer page with a link to the application'],
+      ['lampstand-new-give','Give','https://the-lampstand.vercel.app/give/','Give page with online and text giving'],
+    ]} />
     <div class="review">
       <h3 class="disp">Two ideas for the homepage.</h3>
       <p class="p-body">We explored photography and illustration side by side on desktop and mobile. The next two boards show how the design carries through to the programs people come here to find.</p>

@@ -1,0 +1,40 @@
+---
+import CaseImage from './CaseImage.astro';
+/** A captioned image board for case studies. `span` is out of 12 columns; every image opens in the viewer. */
+export interface GalleryItem { k: string; label: string; alt: string; text?: string; span?: number; ratio?: string; tone?: 'paper' | 'dark' | 'accent'; fit?: 'cover' | 'contain'; pos?: string }
+interface Props { id: string; kick: string; title: string; intro?: string; items: GalleryItem[]; accent?: string; band?: 'white' | 'paper' | 'dark' }
+const { id, kick, title, intro, items, accent = '#00858a', band = 'white' } = Astro.props;
+---
+<section id={id} class:list={['cg', 'cg-' + band]} style={'--cg-accent:' + accent} aria-labelledby={id + '-title'}>
+  <div class="wrap">
+    <header><div><p class="kick">{kick}</p><h2 class="disp" id={id + '-title'}>{title.split('\n').map((line) => <span>{line}</span>)}</h2></div>{intro && <p class="cg-intro">{intro}</p>}</header>
+    <div class="cg-grid" data-gallery-group>
+      {items.map((item) => {
+        const span = item.span || 6;
+        return <figure style={`--span:${span};--ratio:${item.ratio || 'auto'};--pos:${item.pos || 'top'}`} class:list={[{ framed: item.ratio, contain: item.fit === 'contain' }, item.tone && 'tone-' + item.tone]}>
+          <CaseImage k={item.k} alt={item.alt} sizes={`(max-width:760px) 90vw, ${Math.round((span / 12) * 92)}vw`} widths={[480, 800, 1200, 1600, 2000]} quality={92} />
+          <figcaption><strong>{item.label}</strong>{item.text && <span>{item.text}</span>}</figcaption>
+        </figure>;
+      })}
+    </div>
+  </div>
+</section>
+<style>
+.cg{background:#fff;color:#17191b;padding-block:clamp(60px,7.5vw,120px);border-top:1px solid #dcdcd8;scroll-margin-top:80px}
+.cg-paper{background:#f4f3ef}.cg-dark{background:#101214;color:#f5f3ed;border-color:#101214}
+header{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(30px,4vw,60px)}
+.kick{font:11px/1.6 var(--fm);color:#55585c;margin:0}.cg-dark .kick{color:#b7b9bf}
+h2{font-size:clamp(38px,5vw,76px);line-height:1.03;letter-spacing:-.045em;margin:16px 0 0;color:inherit;text-wrap:balance}h2 span{display:block}
+.cg-intro{margin:0;font:400 clamp(17px,1.3vw,19px)/1.6 var(--fb);max-width:50ch;color:#4b4e52;text-wrap:pretty}.cg-dark .cg-intro{color:#c9cbd0}
+.cg-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(16px,2vw,32px);align-items:start}
+figure{grid-column:span var(--span);margin:0;min-width:0}
+figure :global(.case-image){overflow:hidden;border:1px solid #d9d9d5;background:#fff}.cg-dark figure :global(.case-image){border-color:#34373b}
+figure :global(img){width:100%;height:auto;filter:none}
+.framed :global(.case-image){aspect-ratio:var(--ratio)}.framed :global(picture){display:block;width:100%;height:100%}.framed :global(img){width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
+.contain :global(.case-image){padding:clamp(20px,3vw,48px)}.contain :global(img){object-fit:contain;object-position:center}
+.tone-paper :global(.case-image){background:#f4f3ef}.tone-dark :global(.case-image){background:#101214;border-color:#101214}.tone-accent :global(.case-image){background:var(--cg-accent);border-color:var(--cg-accent)}
+figcaption{margin-top:14px;padding-top:12px;border-top:2px solid var(--cg-accent);font:400 15px/1.55 var(--fb);color:#4b4e52}.cg-dark figcaption{color:#c9cbd0}
+figcaption strong{display:block;font:700 18px/1.3 var(--fd);letter-spacing:-.02em;color:#17191b}.cg-dark figcaption strong{color:#f5f3ed}figcaption span{display:block;margin-top:4px;max-width:58ch;text-wrap:pretty}
+@media(max-width:760px){header{grid-template-columns:1fr;align-items:start}figure{grid-column:1/-1}}
+:global(html[data-theme="dark"]) .cg:not(.cg-dark){background:#16181a;color:#f5f3ed;border-color:#34373b}:global(html[data-theme="dark"]) .cg :is(.cg-intro,figcaption,.kick){color:#c9cbd0}:global(html[data-theme="dark"]) .cg figcaption strong{color:#f5f3ed}
+</style>
