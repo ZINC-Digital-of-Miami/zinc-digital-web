@@ -1,0 +1,43 @@
+---
+/** The colour is inherited from the current project. Draw the grid once at build time. */
+function height(x: number, depth: number) {
+  const hill = (center: number, width: number) => Math.exp(-0.5 * ((x - center) / width) ** 2);
+  const peaks = 286 * hill(1110 + 260 * depth, 218 + 28 * depth)
+    + 498 * hill(1958 - 148 * depth, 162 + 66 * depth)
+    + 40 * hill(500, 189);
+  return 774 + 184 * (.07 * depth + .93 * depth ** 2) - peaks * (1 - depth) ** 2.65;
+}
+
+const round = (value: number) => Math.round(value * 10) / 10;
+const rows = Array.from({ length: 23 }, (_, index) => {
+  const depth = (index / 22) ** 1.2;
+  const y = (x: number) => height(x, depth);
+  const slope = (x: number) => (y(x + 2) - y(x - 2)) / 4;
+  let path = 'M300 ' + round(y(300));
+  for (let x = 300; x < 2100; x += 100) {
+    const left = [x + 33, round(y(x) + 33 * slope(x))];
+    const right = [x + 67, round(y(x + 100) - 33 * slope(x + 100))];
+    path += 'C' + [...left, ...right, x + 100, round(y(x + 100))].join(' ');
+  }
+  return { path, opacity: (.93 - .56 * depth ** .37).toFixed(2) };
+});
+const columns = Array.from({ length: 38 }, (_, index) => {
+  const start = 510 + 41 * index;
+  const points = Array.from({ length: 13 }, (_, step) => {
+    const depth = step / 12;
+    const x = start + (start - 1530) * (.75 * depth + .68 * depth ** 2);
+    return [round(x), round(height(x, depth))].join(' ');
+  });
+  return 'M' + points.join(' ');
+});
+---
+<div class="wk-environment" aria-hidden="true">
+  <div class="wk-light"></div>
+  <div class="wk-floor"></div>
+  <svg class="wk-wave" viewBox="0 0 2000 1000" preserveAspectRatio="none">
+    <g fill="none" stroke="currentColor" stroke-width="1.25">
+      {rows.map(({ path, opacity }) => <path opacity={opacity} d={path} />)}
+      {columns.map(path => <path opacity=".33" d={path} />)}
+    </g>
+  </svg>
+</div>

@@ -267,11 +267,11 @@ if (home) {
   check((home.html.match(/class="person"/g) || []).length === 7, 'index.html must render all 7 team members');
   check(home.html.includes('data-team'), 'index.html team grid lacks data-team (shuffle hook)');
 }
-// Homepage and Work reuse the approved lane art with live navigation.
+const imageAttrs = tag => Object.fromEntries([...String(tag || '').matchAll(/([a-z][a-z\d:-]*)="([^"]*)"/gi)].map(m => [m[1], m[2]]));
+// Homepage service lanes and Work use separate, approved hero artwork.
 if (home) {
   check(home.html.includes('data-zn-lane'), 'homepage lacks its service-lane controls');
   // Preload must select the same responsive resource as the initially visible picture.
-  const imageAttrs = tag => Object.fromEntries([...String(tag || '').matchAll(/([a-z][a-z\d:-]*)="([^"]*)"/gi)].map(m => [m[1], m[2]]));
   const preload = imageAttrs(home.html.match(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/)?.[0]);
   const intelligencePicture = home.html.match(/data-zn-picture="intelligence"[^>]*>([\s\S]*?)<\/picture>/)?.[1] || '';
   const source = imageAttrs(intelligencePicture.match(/<source[^>]*>/)?.[0]);
@@ -477,6 +477,24 @@ for (const { rel, html } of pages) {
   while (queue.length) { const src = queue.shift(); const c = src.split('?')[0]; if (seen.has(c)) continue; seen.add(c); const t = await readJs(c); if (t == null) { fail(rel + ' references script ' + src + ' which does not exist'); continue; } chunks.push(Buffer.from(t)); const dir = path.posix.dirname(c); for (const imp of t.matchAll(/import\s*(?:[^'"]*?from\s*)?["']([^"']+)["']/g)) { const sp = imp[1]; if (sp.startsWith('.') || sp.startsWith('/')) queue.push(sp.startsWith('/') ? sp : path.posix.normalize(path.posix.join(dir, sp))); } }
   const bytes = chunks.reduce((n, b) => n + gzipSync(b).length, 0);
   check(bytes <= JS_BUDGET, rel + ' ships ' + bytes + ' gzip bytes of script, over ' + JS_BUDGET);
+}
+
+// The approved Work hero is a separate showcase. Its selectors must not
+// duplicate, remove or reorder the actual client cards below it.
+if (work) {
+  const html = work.html.match(/<section id="work-showcase"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+  const featured = ['bear-claw-usa', 'carla-funk-photography', 'the-lampstand-va'];
+  const targets = [...html.matchAll(/data-path="\/work\/([^"/]+)\/"/g)].map(match => match[1]);
+  check(targets.join() === featured.join(), 'Work showcase must lead with Bear Claw, then Carla Funk and The Lampstand');
+  check(html.includes('href="/work/bear-claw-usa/"') && html.includes('href="#selected-projects"') && html.includes('All ' + clientOrder.length + ' projects'), 'Work needs a direct case link and an accurate gallery link without JavaScript');
+  for (const screen of ['bear-claw-hero', 'carla-home-live', 'lampstand-preview']) {
+    check(['desktop', 'mobile'].every(device => html.includes('/_astro/' + screen + '-' + device + '.')), 'Missing Work device pair for ' + screen);
+  }
+  const preload = imageAttrs(work.html.match(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/)?.[0]);
+  const source = imageAttrs(html.match(/<source[^>]*>/)?.[0]);
+  check(!!source.srcset?.includes('/_astro/bear-claw-hero-desktop.') && preload.type === source.type &&
+    preload.imagesrcset === source.srcset && preload.imagesizes === source.sizes, 'Preload only the first Work monitor with its actual responsive sizes');
+  check((html.match(/fetchpriority="high"/g) || []).length === 2, 'Only the visible Work device pair should be high priority');
 }
 
 // Reconciled client grouping: one card per client, complete links and one next-project loop.

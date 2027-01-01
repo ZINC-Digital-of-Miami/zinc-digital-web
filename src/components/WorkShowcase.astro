@@ -1,0 +1,108 @@
+---
+import Img from './Img.astro';
+import WorkBackdrop from './WorkBackdrop.astro';
+import { workShowcase, workMonitor, workPhone } from '../data/work-showcase';
+import controller from '../scripts/work-showcase.js?url';
+
+interface Props { count: number }
+const { count } = Astro.props;
+const first = workShowcase[0];
+const devices = ['desktop', 'mobile'] as const;
+---
+<section id="work-showcase" class="wk" aria-label="Selected work" aria-roledescription="carousel" data-at="0">
+  <div class="wk-stage">
+    <WorkBackdrop />
+    <div class="wk-content">
+      <h1 aria-label="Selected work">
+        <span class="wk-visually-hidden">Selected </span>
+        <svg class="wk-type" viewBox="0 0 670 58" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.15" stroke-linecap="butt" stroke-linejoin="miter">
+        <path d="M71 9C59 3 48 2 36 2C17 2 4 7 4 16C4 34 72 22 72 41C72 51 54 56 36 56C21 56 10 53 2 48"/>
+        <path d="M159 3H94V55H159M94 28H153M182 1.5V55H242M326 3H261V55H326M261 28H320"/>
+        <path d="M415 9C405 4 397 2 384 2C361 2 345 14 345 29C345 45 361 56 384 56C397 56 407 54 416 49"/>
+        <path d="M428 3H502M465 3V56.5M585 3H520V55H585M520 28H579M605 3H630C654 3 668 13 668 29C668 45 654 55 630 55H605Z"/>
+        </svg>
+        <span class="wk-heavy">Work<span>.</span></span>
+      </h1>
+      <div class="wk-stories" aria-live="off" aria-atomic="true">
+        {workShowcase.map((project, index) => (
+          <div class="wk-story" data-story={index} aria-hidden={index !== 0} inert={index !== 0}>
+            <h2>{project.title}</h2>
+            <p>{project.copy}</p>
+          </div>
+        ))}
+      </div>
+      <div class="wk-actions">
+        <a class="wk-case" href={first.href} aria-label={'View case study for ' + first.title}>
+          View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20" /></svg>
+        </a>
+        <a class="wk-all" href="#selected-projects">All {count} projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20" /></svg></a>
+      </div>
+    </div>
+    <div class="wk-device" role="img" aria-label={first.imageDescription}>
+      <div class="wk-contact"></div>
+      <div class="wk-mirror"></div>
+      <svg class="wk-stand" aria-hidden="true" viewBox="0 0 1300 1050" fill="none">
+      <defs>
+       <linearGradient id="wk-arm" x1=".52" x2=".49" y1="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#101013"/><stop offset=".32" stop-color="#26272a"/><stop offset=".57" stop-color="#626469"/><stop offset=".65" stop-color="#929499"/><stop offset=".705" stop-color="#bcbdbe"/><stop offset=".728" stop-color="#d8d8d9"/><stop offset=".75" stop-color="#929398"/><stop offset=".8" stop-color="#595a60"/><stop offset=".94" stop-color="#a2a2a7"/><stop offset="1" stop-color="#d0d1d3"/>
+       </linearGradient>
+       <linearGradient id="wk-trim"><stop stop-color="#eeefed"/><stop offset=".015" stop-color="#393a3d"/><stop offset=".05" stop-color="#18191a"/><stop offset=".68" stop-color="#45464a"/><stop offset=".73" stop-color="#e3e5ea"/><stop offset=".75" stop-color="#222223"/><stop offset=".99" stop-color="#29292e"/><stop offset="1" stop-color="#e3e3e3"/></linearGradient>
+       <linearGradient id="wk-reflect"><stop stop-color="#fbfbfc" stop-opacity=".9"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".5"/><stop offset=".53" stop-color="#25282d" stop-opacity=".3"/><stop offset=".97" stop-color="#101113" stop-opacity=".2"/><stop offset="1" stop-color="#edeff2" stop-opacity=".6"/></linearGradient>
+       <linearGradient id="wk-foot"><stop stop-color="#d1d1d4"/><stop offset=".13" stop-color="#c0c0c4"/><stop offset=".42" stop-color="#515156"/><stop offset=".76" stop-color="#717174"/><stop offset="1" stop-color="#2c2b30"/></linearGradient>
+      </defs>
+      <path d="M438 689L652 699L675 842Q682 876 656 890L600 918Q591 923 566 923L308 914Q293 913 291 907L291 900L460 861Z" fill="#050507"/>
+      <path d="M439 692L651 701L673 835Q681 871 657 886L594 914Q587 918 567 918L306 909Q287 907 289 898L404 871Q436 863 442 829Z" stroke="#1b1c20" stroke-width="2" fill="url(#wk-trim)"/>
+      <path d="M448 704L646 702L669 834Q673 867 652 878L595 906Q585 911 568 911L303 903Q277 902 297 896L406 865Q440 857 441 823Z" fill="url(#wk-arm)" stroke="url(#wk-trim)" stroke-width="2"/>
+      <path d="M448 704L646 702L669 834Q673 867 652 878L595 906Q585 911 568 911L303 903Q277 902 297 896L406 865Q440 857 441 823Z" fill="url(#wk-reflect)"/>
+      <path d="M289 899 Q290 903 303 903L568 911Q585 911 595 906L652 878Q673 867 669 834" stroke="url(#wk-foot)" stroke-width="3.5"/>
+      <path d="M295 901L567 910Q590 909 593 907" stroke="#f1f2f2" stroke-width="1.1"/>
+      </svg>
+      <div class="wk-phone-glow"></div>
+      {devices.map(device => (
+        <div class={device === 'desktop' ? 'wk-display' : 'wk-handset'}>
+          <div class={device === 'desktop' ? 'wk-bezel' : 'wk-glass'}>
+            <div class="wk-screen">
+              {workShowcase.map((project, index) => (
+                <div data-shot={index} class:list={{ on: index === 0 }} hidden={index !== 0}>
+                  <Img k={project[device]} alt="" {...(device === 'desktop' ? workMonitor : workPhone)}
+                    loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'low'}
+                    decoding={index === 0 ? 'sync' : 'async'} />
+                </div>
+              ))}
+            </div>
+          </div>
+          {device === 'desktop' && <div class="wk-chin"></div>}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="wk-reel" hidden>
+    <div class="wk-picker" role="group" aria-label="Featured projects">
+      {workShowcase.map((project, index) => (
+        <button type="button" class="wk-switch" aria-pressed={index === 0}
+          aria-label={'Show ' + project.title} data-choice={index} data-name={project.title}
+          data-description={project.imageDescription} data-path={project.href}>
+          <span class="wk-thumb">
+            <Img k={project.desktop} alt="" fetchpriority="low" sizes="(max-width: 820px) 90px, 130px" widths={[192, 288, 390]} />
+          </span>
+          <span class="wk-key">
+            <strong>{project.title}</strong>
+            <small>{project.tag}</small>
+          </span>
+          <span class="wk-meter"><span></span></span>
+        </button>
+      ))}
+    </div>
+    <div class="wk-transport">
+      <button type="button" data-back aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20" /></svg></button>
+      <button type="button" data-pause aria-label="Pause rotation">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path class="wk-pause" d="M6 4H10V20H6ZM14 4H18V20H14Z"/>
+          <path class="wk-play" d="M6 3L21 12L6 21Z"/>
+        </svg>
+      </button>
+      <button type="button" data-next aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20" /></svg></button>
+    </div>
+  </div>
+</section>
+<script is:inline type="module" src={controller}></script>
