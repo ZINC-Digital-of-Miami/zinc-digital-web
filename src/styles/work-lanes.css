@@ -52,3 +52,20 @@
 @media(min-width:1001px){.wl-feature-grid{grid-template-columns:36% 64%}.wl-project-copy h2{font-size:clamp(38px,3.8vw,60px);overflow-wrap:normal}}
 .work-lane .wl-card-studio{padding:0;aspect-ratio:3/2}
 .work-lane .wl-card-studio img{max-height:none}
+
+/* Lane spacing, angled filter strip and hero link (owner, 1 January 2027). Selectors outrank .wrap padding. */
+.work-lane .wl-closing.wrap{padding-block:40px 64px}
+.zn-page-hero .wl-eyebrow a{color:var(--color-snow);border-bottom:2px solid var(--color-teal);padding-bottom:4px}
+.wl-filterbar{position:relative;overflow:hidden;background:#121416;border-bottom:0}
+.wl-filterbar::before{content:"";position:absolute;inset:0 auto 0 0;width:70%;background:var(--color-snow);clip-path:polygon(0 0,100% 0,calc(100% - 64px) 100%,0 100%)}
+.wl-filterbar::after{content:"";position:absolute;inset-block:0;left:calc(70% - 54px);width:72px;background:var(--color-teal);clip-path:polygon(64px 0,72px 0,8px 100%,0 100%)}
+.wl-filter-inner{position:relative;z-index:1}.wl-filterbar .wl-count{color:#c9cbd0}
+html[data-theme=dark] .zb .wl-filterbar{background:#121416}html[data-theme=dark] .wl-filterbar::before{background:#2a2d30}
+.wl-feature:has([data-scene=intelligence-uos]){--wl-bg:#fff;--wl-ink:#0a0a0b;--wl-muted:#55585c}
+html[data-theme=dark] .zb .wl-feature:has([data-scene=intelligence-uos]){background:#fff;color:#0a0a0b}
+html[data-theme=dark] .zb .wl-feature:has([data-scene=intelligence-uos]) :is(h2,a,.wl-flow){color:#0a0a0b}
+html[data-theme=dark] .zb .wl-feature:has([data-scene=intelligence-uos]) .wl-eyebrow{color:#0b7d80}
+.wl-feature [data-scene=intelligence-uos] img{mix-blend-mode:normal}
+@media(min-width:701px){.work-lane--intelligence .zn-page-hero .wl-hero-art{width:130%;margin-left:-20%}.work-lane--demand .zn-page-hero .wl-hero-art{width:80%;right:-1%}}
+@media(max-width:700px){.wl-feature>.wl-feature-grid.wrap{padding-block:40px 20px}.wl-feature>.wl-feature-grid>.wl-feature-art{margin-top:24px}.zn-page-hero .wl-hero-status{margin-top:18px}.work-lane .wl-closing.wrap{padding-block:24px 48px}
+.wl-filterbar::before{width:76%;clip-path:polygon(0 0,100% 0,calc(100% - 44px) 100%,0 100%)}.wl-filterbar::after{left:calc(76% - 37px);width:49px;clip-path:polygon(44px 0,49px 0,5px 100%,0 100%)}.wl-filter-inner .wl-filters{max-width:66%}}

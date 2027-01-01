@@ -1,6 +1,7 @@
 ---
 import { clientOrder } from '../data/client-work';
 import workShowcaseCss from '../styles/work-showcase.css?inline';
+import { laneHeroes } from '../data/work-lanes';
 import { workShowcase, workMonitor } from '../data/work-showcase';
 import { caseHeroes } from '../data/case-heroes';
 import SubscribeCallout from '../components/SubscribeCallout.astro';
@@ -86,27 +87,27 @@ const showSubscribe = ['home','services','service','blog','article','author'].in
 const title = brandTitle(route.metaTitle || route.title);
 const desc = route.metaDescription || (route.template==='article'?excerpt(posts.find(p=>p.slug===route.slug)!,155):describe(route));
 const canonical = SITE + path;
+const year = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric' }).format(new Date());
 const articleImage = t === 'article' ? articleImages[route.slug!] : undefined;
 const imageFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{png,jpg,jpeg,webp}', { eager: true });
 const imageFile = articleImage ? imageFiles['../assets' + asset(articleImage.asset).src]?.default : undefined;
 const heroArtwork = articleImage || (t === 'blog' && posts[0] ? articleImages[posts[0].slug] : undefined);
 const approvedHeroes = import.meta.glob<{ default: ImageMetadata }>('../assets/approved/*.png', { eager: true });
-const heroName = path === '/' ? 'intelligence-forecast-wide.png' : path === '/work/build/' ? 'build-oil-wide.png' : path === '/work/intelligence/' ? 'intelligence-fusion.png' : undefined;
+const heroName = path === '/' ? 'intelligence-forecast-wide.png' : path === '/work/build/' ? laneHeroes.Build : path === '/work/demand/' ? laneHeroes.Demand : path === '/work/intelligence/' ? laneHeroes.Intelligence : undefined;
 const approvedHero = heroName ? approvedHeroes['../assets/approved/' + heroName]?.default : undefined;
 const lvsHero = path === '/work/las-vegas-safety/' ? imageFiles['../assets' + asset('lvs-case-devices-restaurant').src]?.default : undefined;
-const demandHero = path === '/work/demand/' ? imageFiles['../assets' + asset('smd-devices').src]?.default : undefined;
 const workHero = path === '/work/' ? imageFiles['../assets' + asset(workShowcase[0].desktop).src].default : undefined;
-const heroFile = workHero || demandHero || lvsHero || approvedHero || (heroArtwork ? imageFiles['../assets' + asset(heroArtwork.asset).src]?.default : undefined);
+const heroFile = workHero || lvsHero || approvedHero || (heroArtwork ? imageFiles['../assets' + asset(heroArtwork.asset).src]?.default : undefined);
 // At quality100 the existing WebP is smaller than AVIF for this photograph.
 const heroFormat = path === '/' ? 'webp' : 'avif';
-const heroPreload = heroFile ? await getImage({ src: heroFile, widths: (workHero ? workMonitor.widths : demandHero ? [480,960,1440,1920,demandHero.width] : lvsHero ? [...new Set([768,1100,1536,1920,2560,lvsHero.width])] : approvedHero ? [480, 768, 1100, 1536, ...(path === '/' ? [approvedHero.width] : [])] : route.blogCategory ? [480, 640, 720, 960, 1280, heroFile.width] : [...articleHeroWidths, heroFile.width]).filter(width => width <= heroFile.width), format: heroFormat, ...(workHero || demandHero || lvsHero ? {quality:95} : approvedHero ? {quality:path === "/" ? 100 : 90} : heroArtwork ? {quality:articleImageQuality} : {}) }) : undefined;
-const heroSizes = workHero ? workMonitor.sizes : demandHero ? '(max-width: 700px) 100vw, 65vw' : lvsHero ? '(min-width:1600px) 1456px, 92vw' : approvedHero ? path === '/' ? '(max-width: 560px) min(147vw, 70svh), (max-width: 1100px) and (max-aspect-ratio: 1/1) min(147vw, 84svh), min(80vw, 145svh)' : '(max-width: 700px) 100vw, 65vw' : route.blogCategory ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 90vw, 600px' : t === 'blog' ? articleCardSizes : articleHeroSizes;
+const heroPreload = heroFile ? await getImage({ src: heroFile, widths: (workHero ? workMonitor.widths : lvsHero ? [...new Set([768,1100,1536,1920,2560,lvsHero.width])] : approvedHero ? [480, 768, 1100, 1536, ...(path === '/' ? [approvedHero.width] : [])] : route.blogCategory ? [480, 640, 720, 960, 1280, heroFile.width] : [...articleHeroWidths, heroFile.width]).filter(width => width <= heroFile.width), format: heroFormat, ...(workHero || lvsHero ? {quality:95} : approvedHero ? {quality:path === "/" ? 100 : 90} : heroArtwork ? {quality:articleImageQuality} : {}) }) : undefined;
+const heroSizes = workHero ? workMonitor.sizes : lvsHero ? '(min-width:1600px) 1456px, 92vw' : approvedHero ? path === '/' ? '(max-width: 560px) min(147vw, 70svh), (max-width: 1100px) and (max-aspect-ratio: 1/1) min(147vw, 84svh), min(80vw, 145svh)' : '(max-width: 700px) 100vw, 65vw' : route.blogCategory ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 90vw, 600px' : t === 'blog' ? articleCardSizes : articleHeroSizes;
 const caseHero = t === 'case' ? caseHeroes[route.slug!] : undefined;
 const caseImageKey = caseHero?.studio || caseHero?.montage || caseHero?.desktop;
 const caseImage = caseImageKey ? imageFiles['../assets' + asset(caseImageKey).src]?.default : undefined;
 const localImage = t === 'location' ? imageFiles['../assets' + asset(route.slug === 'miami' ? 'felon-web-mockup' : 'smd-brand-book').src]?.default : undefined;
 const homeSocialImage = path === '/' ? imageFiles['../assets/brand/zinc-badge.png']?.default : undefined;
-const socialSource = homeSocialImage || imageFile || caseImage || workHero || demandHero || approvedHero || localImage;
+const socialSource = homeSocialImage || imageFile || caseImage || workHero || approvedHero || localImage;
 const socialImage = socialSource ? await getImage({ src: socialSource, width: homeSocialImage ? 1024 : 1200, height: homeSocialImage ? 1024 : 630, fit: caseHero?.montage || caseHero?.studio ? 'contain' : 'cover', format: 'webp', quality: 82 }) : undefined;
 // Astro maps contain to an inside resize: report the actual uncropped dimensions.
 const socialScale = socialSource && (caseHero?.montage || caseHero?.studio) ? Math.min(1200 / socialSource.width, 630 / socialSource.height) : undefined;
@@ -298,7 +299,7 @@ const showCta = false;
           <button class="privacy-open" type="button" data-privacy-open hidden>Privacy settings</button>
           <div class="fbot">
             <a href="/" aria-label="ZINC home"><img src={wordmark.src} alt="ZINC" width={wordmark.width} height={wordmark.height} loading="lazy" /></a>
-            <span>© 2026 ZINC Digital · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+            <span>© {year} ZINC Digital · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
             <span><span class="mdot" style="margin-right:10px"></span>ZINC Digital · Miami</span>
           </div>
         </div>

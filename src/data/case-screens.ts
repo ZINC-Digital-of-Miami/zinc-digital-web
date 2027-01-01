@@ -88,19 +88,8 @@ export const caseScreens: Record<string, CaseScreensPresentation> = {
   "the-lampstand-va": {
     "slug": "the-lampstand-va",
     "title": "From the homepage to Night of Hope",
-    "intro": "Explore the new homepage in development, then see how the existing site presents the ministry, prevention education and Night of Hope.",
+    "intro": "See how the existing site presents the ministry, prevention education and Night of Hope.",
     "pages": [
-      {
-        "key": "preview",
-        "title": "Website preview",
-        "url": "https://the-lampstand.vercel.app/",
-        "detail": "The proposed homepage puts a referral link beside the introduction to The Lampstand’s work.",
-        "images": {
-          "desktop": "lampstand-preview-desktop",
-          "tablet": "lampstand-preview-tablet",
-          "mobile": "lampstand-preview-mobile"
-        }
-      },
       {
         "key": "home",
         "title": "Existing homepage",
@@ -139,19 +128,8 @@ export const caseScreens: Record<string, CaseScreensPresentation> = {
   "straight-street-ministries": {
     "slug": "straight-street-ministries",
     "title": "Community connections, across screens",
-    "intro": "The homepage, organization background and program information shown across desktop, tablet and mobile.",
+    "intro": "Organization background and program information shown across desktop, tablet and mobile.",
     "pages": [
-      {
-        "key": "home",
-        "title": "Home",
-        "url": "https://www.straightstreet.org/",
-        "detail": "The ministry’s mission, community programs and ways to get involved.",
-        "images": {
-          "desktop": "case-straight-street-home-desktop",
-          "tablet": "case-straight-street-home-tablet",
-          "mobile": "case-straight-street-home-mobile"
-        }
-      },
       {
         "key": "about",
         "title": "About",
