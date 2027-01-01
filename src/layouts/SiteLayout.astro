@@ -87,7 +87,7 @@ const imageFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.
 const imageFile = articleImage ? imageFiles['../assets' + asset(articleImage.asset).src]?.default : undefined;
 const heroArtwork = articleImage || (t === 'blog' && posts[0] ? articleImages[posts[0].slug] : undefined);
 const approvedHeroes = import.meta.glob<{ default: ImageMetadata }>('../assets/approved/*.png', { eager: true });
-const heroName = path === '/' ? 'build-bear-claw-wide.png' : path === '/work/' || path === '/work/build/' ? 'build-uos.png' : path === '/work/intelligence/' ? 'intelligence-fusion.png' : undefined;
+const heroName = path === '/' ? 'intelligence-forecast-wide.png' : path === '/work/' || path === '/work/build/' ? 'build-oil-wide.png' : path === '/work/intelligence/' ? 'intelligence-fusion.png' : undefined;
 const approvedHero = heroName ? approvedHeroes['../assets/approved/' + heroName]?.default : undefined;
 const lvsHero = path === '/work/las-vegas-safety/' ? imageFiles['../assets' + asset('lvs-case-devices-restaurant').src]?.default : undefined;
 const demandHero = path === '/work/demand/' ? imageFiles['../assets' + asset('smd-devices').src]?.default : undefined;
@@ -95,7 +95,7 @@ const heroFile = demandHero || lvsHero || approvedHero || (heroArtwork ? imageFi
 // At quality100 the existing WebP is smaller than AVIF for this photograph.
 const heroFormat = path === '/' ? 'webp' : 'avif';
 const heroPreload = heroFile ? await getImage({ src: heroFile, widths: (demandHero ? [480,960,1440,1920,demandHero.width] : lvsHero ? [...new Set([768,1100,1536,1920,2560,lvsHero.width])] : approvedHero ? path === '/work/' ? [480, 640, 768, 1100, 1536] : [480, 768, 1100, 1536, ...(path === '/' ? [approvedHero.width] : [])] : route.blogCategory ? [480, 640, 720, 960, 1280, heroFile.width] : [...articleHeroWidths, heroFile.width]).filter(width => width <= heroFile.width), format: heroFormat, ...(demandHero || lvsHero ? {quality:95} : approvedHero ? {quality:path === "/" ? 100 : 90} : heroArtwork ? {quality:articleImageQuality} : {}) }) : undefined;
-const heroSizes = demandHero ? '(max-width: 700px) 100vw, 65vw' : lvsHero ? '(min-width:1600px) 1456px, 92vw' : approvedHero ? path === '/' ? '(max-width: 760px) 142vw, 84vw' : path === '/work/' ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 92vw, (min-width: 1440px) 720px, calc(50.6vw - 11px)' : '(max-width: 700px) 100vw, 65vw' : route.blogCategory ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 90vw, 600px' : t === 'blog' ? articleCardSizes : articleHeroSizes;
+const heroSizes = demandHero ? '(max-width: 700px) 100vw, 65vw' : lvsHero ? '(min-width:1600px) 1456px, 92vw' : approvedHero ? path === '/' ? '(max-width: 560px) min(147vw, 70svh), (max-width: 1100px) and (max-aspect-ratio: 1/1) min(147vw, 84svh), min(80vw, 145svh)' : path === '/work/' ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 92vw, (min-width: 1440px) 720px, calc(50.6vw - 11px)' : '(max-width: 700px) 100vw, 65vw' : route.blogCategory ? '(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 90vw, 600px' : t === 'blog' ? articleCardSizes : articleHeroSizes;
 const caseHero = t === 'case' ? caseHeroes[route.slug!] : undefined;
 const caseImageKey = caseHero?.studio || caseHero?.montage || caseHero?.desktop;
 const caseImage = caseImageKey ? imageFiles['../assets' + asset(caseImageKey).src]?.default : undefined;
@@ -177,7 +177,7 @@ const showCta = false;
     <meta name="robots" content={noindex?'noindex, nofollow':'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={canonical} />
     {!noindex && <link rel="alternate" type="text/markdown" href={canonical+'index.md'} />}
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.png?v=fusion" type="image/png" />
     <meta property="og:site_name" content="ZINC Digital" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={route.metaTitle || route.title} />

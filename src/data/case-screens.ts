@@ -47,14 +47,14 @@ export const caseScreens: Record<string, CaseScreensPresentation> = {
   },
   "us-oil-solutions": {
     "slug": "us-oil-solutions",
-    "title": "The second website, in progress",
-    "intro": "The new public website introduces the service program, filtration and available oils. This website is in progress and separate from the operations app.",
+    "title": "How the service works",
+    "intro": "The website preview shows how a kitchen manager can explore the service, check the filtration process and choose an oil on desktop, tablet or phone.",
     "pages": [
       {
         "key": "home",
         "title": "Home",
         "url": "https://usos-website-blush.vercel.app/",
-        "detail": "The in-progress website introduces oil management for venues.",
+        "detail": "The homepage shows a technician at the fryer and gives managers a direct way to book a walkthrough.",
         "images": {
           "desktop": "case-uos-home-desktop",
           "tablet": "case-uos-home-tablet",
@@ -65,7 +65,7 @@ export const caseScreens: Record<string, CaseScreensPresentation> = {
         "key": "filtration",
         "title": "Oil filtration",
         "url": "https://usos-website-blush.vercel.app/services/filtration/",
-        "detail": "A service page explains filtration within the oil-management program.",
+        "detail": "The service page walks through the three stages of on-site filtration.",
         "images": {
           "desktop": "case-uos-filtration-desktop",
           "tablet": "case-uos-filtration-tablet",
@@ -76,7 +76,7 @@ export const caseScreens: Record<string, CaseScreensPresentation> = {
         "key": "oils",
         "title": "Our oils",
         "url": "https://usos-website-blush.vercel.app/oils/",
-        "detail": "The oil range is presented on a dedicated product overview page.",
+        "detail": "The oils page introduces StableMAX, SoyMAX and CanolaMAX alongside the delivery and pickup options.",
         "images": {
           "desktop": "case-uos-oils-desktop",
           "tablet": "case-uos-oils-tablet",
@@ -87,12 +87,23 @@ export const caseScreens: Record<string, CaseScreensPresentation> = {
   },
   "the-lampstand-va": {
     "slug": "the-lampstand-va",
-    "title": "Ministry information, across screens",
-    "intro": "The homepage, prevention education and Night of Hope pages shown at desktop, tablet and mobile sizes.",
+    "title": "From the homepage to Night of Hope",
+    "intro": "Explore the new homepage in development, then see how the existing site presents the ministry, prevention education and Night of Hope.",
     "pages": [
       {
+        "key": "preview",
+        "title": "Website preview",
+        "url": "https://the-lampstand.vercel.app/",
+        "detail": "The proposed homepage puts a referral link beside the introduction to The Lampstand’s work.",
+        "images": {
+          "desktop": "lampstand-preview-desktop",
+          "tablet": "lampstand-preview-tablet",
+          "mobile": "lampstand-preview-mobile"
+        }
+      },
+      {
         "key": "home",
-        "title": "Home",
+        "title": "Existing homepage",
         "url": "https://www.thelampstandva.org/",
         "detail": "An introduction to the ministry, its services and ways to support its work.",
         "images": {
