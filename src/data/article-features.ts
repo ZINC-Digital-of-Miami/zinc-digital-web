@@ -372,7 +372,7 @@ ZINC Digital audited the new campaign daily. For this article, we matched dated 
   layer: 'Build',
   related: ['apps', 'business-intelligence'],
   dateGmt: '2026-12-13T01:24:31Z',
-  modifiedGmt: '2027-01-01T14:40:55Z',
+  modifiedGmt: '2027-01-01T14:44:20Z',
   markdown: `The technician taps **Complete**. The visit disappears from the schedule. The customer calls the next morning to ask when somebody is coming.
 
 The gate was locked.
@@ -551,7 +551,7 @@ My last question for dispatch would be the one the customer asked the next morni
     "seo"
   ],
   "dateGmt": "2026-11-04T15:06:39Z",
-  modifiedGmt: '2027-01-01T14:40:55Z',
+  modifiedGmt: '2027-01-01T14:44:20Z',
   markdown: `The kitchen designer has made you a lovely little drawing. There’s a place for the coffee machine, a drawer for the baking trays and, rather miraculously, somewhere for all the lids.
 
 There’s just one thing you’d quite like to know before you agree to anything. How long will you be without a sink?
@@ -942,12 +942,12 @@ And if our reader can put the vacuum cleaner away and sit down with a cup of tea
     "business-intelligence"
   ],
   "dateGmt": "2026-11-02T15:13:34Z",
-  modifiedGmt: '2027-01-01T14:40:55Z',
+  modifiedGmt: '2027-01-01T14:44:20Z',
   markdown: `“Can we spend $25 on ads to sell a $100 kettle?”
 
 Before I answer, I’d like to see the order where the customer got a refund and kept the kettle.
 
-The store ran a sale a few days after she bought it. She called, the store matched the new price and $20 went back on her card. Nobody at the warehouse saw that kettle again.
+She’d paid $90 for the kettle after a $10 discount. A few days later it went on sale for $70. She called, the store matched the new price and $20 went back on her card. Nobody at the warehouse saw that kettle again.
 
 If I give the store credit for every kettle on the refund list, I’ve just added $34 to inventory for a kettle that’s sitting in somebody else’s kitchen.
 

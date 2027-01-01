@@ -29,7 +29,7 @@ export const articleAdditions: AddedArticle[] = [
     layer: 'Intelligence',
     related: ['business-intelligence', 'shopify'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2027-01-01T14:40:55Z',
+    modifiedGmt: '2027-01-01T14:44:20Z',
     markdown: `Your customer pays $70. Google Analytics 4 records a purchase value of $60. Before anyone “fixes” the missing $10, pull the order.
 
 In this example, the customer bought two bags at $30 each. Shipping was $6 and tax was $4. Both systems have the right number. If your tag sent $70 as the merchandise value and also reported shipping and tax separately, you have a measurement problem.
@@ -61,7 +61,7 @@ Read [Google’s purchase event specification](https://developers.google.com/ana
 
 Change the observed purchase value from $60 to $70. The difference is exactly the sum of shipping and tax. I’d now ask the developer to show me the variable supplying the total. The arithmetic tells you where to look. It can’t tell you which integration sent the wrong field.
 
-Reset the form. For the discount test, put $5 in the discount box and $50 in the observed value. A separate purchase with two $25 bags should send $50. If you received $40, check whether somebody deducted the coupon from prices that were already discounted. Use the actual tax and shipping on that new receipt when checking the total paid.
+Reset the form. For the discount test, put $5 in the discount box and $50 in the observed value. A separate purchase with two $25 bags should send $50. If you received $40, check whether somebody deducted the coupon from prices that were already discounted. Use the actual tax and shipping on that new receipt when checking the total paid. When you’re done, select **Reset step 1** to return to TEST-1001.
 
 ![Two $30 bags make $60 of merchandise. Delivery and tax bring the receipt to $70.](/media/blog-review/purchase-value-map.svg)
 
@@ -162,11 +162,13 @@ Find out what sends the GA4 refund event. Some teams discover at this point that
 
 For a partial refund, follow [Google’s refund example](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce). Use the original TEST-1001 transaction ID and identify the refunded item. In this case it’s BAG-BLK, quantity one at $30. The value for refunded merchandise is 30 in USD. Check any refunded shipping and tax against the corresponding amounts separately.
 
+Before you enter the refund, check the price in step 1. If the discount is still there, select **Reset step 1**. You should see two $30 bags and a $60 purchase value.
+
 <!-- refund -->
 
 The original purchase stays at $60. The merchandise refund is $30. That leaves $30 of merchandise after the refund. If the store also returned $2 of tax, the credit would total $32 while the merchandise refund would still be $30.
 
-Reset step 1 to the two full-price bags first. In step 5 try refunding both units and enter $60 as the observed merchandise credit. Then change the quantity to three. A check that allows you to refund more units than you bought needs attention before you rely on it. For repeated partial credits, sum earlier refunded units by transaction and item. Make sure the current credit hasn’t already been included in that total.
+In step 5 try refunding both units and enter $60 as the observed merchandise credit. Then change the quantity to three. A check that allows you to refund more units than you bought needs attention before you rely on it. For repeated partial credits, sum earlier refunded units by transaction and item. Make sure the current credit hasn’t already been included in that total.
 
 In the log, keep a separate row for the refund and record the date it was issued. A purchase made on the last day of a month and a refund issued the next morning won’t both appear in a report limited to the first month.
 

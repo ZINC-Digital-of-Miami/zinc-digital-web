@@ -2,7 +2,7 @@
 
 Before I answer, I’d like to see the order where the customer got a refund and kept the kettle.
 
-The store ran a sale a few days after she bought it. She called, the store matched the new price and $20 went back on her card. Nobody at the warehouse saw that kettle again.
+She’d paid $90 for the kettle after a $10 discount. A few days later it went on sale for $70. She called, the store matched the new price and $20 went back on her card. Nobody at the warehouse saw that kettle again.
 
 If I give the store credit for every kettle on the refund list, I’ve just added $34 to inventory for a kettle that’s sitting in somebody else’s kitchen.
 
