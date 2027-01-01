@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import WorkOverview from '../../components/WorkOverview.astro';
+import { loadPublished } from '../../lib/content';
+
+// Keep article, service and individual case templates out of the Work page bundle.
+const { routes } = await loadPublished();
+const route = routes.find(r => r.path === '/work/')!;
+---
+<SiteLayout route={route}><WorkOverview /></SiteLayout>

@@ -1,3 +1,5 @@
+@import './work-shell.css';
+
 /* Work index only. The project colour changes without tinting the screen captures. */
 @property --wk-rim {
   syntax: '<color>';
@@ -343,6 +345,11 @@
   overflow: hidden;
   isolation: isolate;
   border-radius: 0.25cqw;
+}
+/* Keep the image slots in place while the first device pair loads. */
+#work-showcase[data-loading] .wk-thumb img,
+#work-showcase[data-loading] ~ #selected-projects img[loading='lazy'] {
+  display: none;
 }
 .wk-reel[hidden] {
   display: none;

@@ -8,8 +8,9 @@ import {subscriptionTopic} from '../lib/subscription-topics';
 import Closing from "../components/Closing.astro";
 import criticalDisplayFont from '../assets/fonts/manrope-latin-800.woff2?inline';
 import homeDisplayFont from '../assets/fonts/manrope-home-800.woff2?inline';
+import workDisplayFont from '../assets/fonts/manrope-work-800.woff2?inline';
 import homeLabelFont from '../assets/fonts/zinc-labels-400.woff2?url';
-import {canUseHomeFonts} from '../lib/home-fonts';
+import {canUseHomeFonts, canUseWorkDisplay} from '../lib/home-fonts';
 import criticalLogo from '../assets/zinc-white.webp?inline';
 import wordmarkWhite from '../assets/zinc-white.webp';
 import { createHash } from 'node:crypto';
@@ -122,15 +123,17 @@ const fallbackSocialAlt: Record<string, string> = {
 const socialAlt = workHero ? workShowcase[0].imageDescription : articleImage?.alt || (caseHero?.studio ? caseHero.imageDescription : caseHero ? caseBy(route.slug!).title + ' — ' + caseHero.note : path === '/' ? 'ZINC Digital machine-head icon.' : !socialImage && fallbackSocialAlt[ogKind(route)] || 'ZINC Digital — ' + route.title);
 const noindex = route.noindex || noindexPaths.has(path);
 const wordmark = asset('wordmark-black');
-// Reuse a single cacheable original for the home navigation and privacy notice.
-const headerLogo = t === 'home' ? wordmarkWhite.src : criticalLogo;
+// Share the original logo across both landing pages and their privacy notice.
+const landing = t === 'home' || !!workHero;
+const headerLogo = landing ? wordmarkWhite.src : criticalLogo;
 
 // Render the public slot once: supporting images and machine readers use this same published body.
 const publicBody = await Astro.slots.render('default');
 // The compact faces have identical glyphs and metrics. Fall back together
 // when published work or team names need the full language coverage.
 const homeFonts = t === 'home' && canUseHomeFonts(publicBody);
-const displayFont = homeFonts ? homeDisplayFont : criticalDisplayFont;
+const compactWork = workHero && canUseWorkDisplay(publicBody);
+const displayFont = homeFonts ? homeDisplayFont : compactWork ? workDisplayFont : criticalDisplayFont;
 const criticalDisplayCss = '@font-face{font-family:"Manrope-critical";src:url("' + displayFont + '") format("woff2");font-weight:800;font-style:normal;font-display:block;} :root{--font-display:"Manrope-critical",sans-serif;}';
 const homeLabelCss = `@font-face{font-family:"ZINC Labels-home";src:url("${homeLabelFont}") format("woff2");font-weight:400;font-style:normal;font-display:swap} @font-face{font-family:"Home labels fallback";src:local("Arial");font-weight:400;font-style:normal;size-adjust:101.1663%;ascent-override:101.3184%;descent-override:27.183%;line-gap-override:0%}:root{--font-mono:"ZINC Labels-home","Home labels fallback",sans-serif;}`;
 Astro.csp?.insertStyleHash(`sha256-${createHash('sha256').update(criticalDisplayCss).digest('base64')}`);
@@ -259,8 +262,8 @@ const showCta = false;
         <a href="/contact/">Contact</a>
       </nav>
       <dialog class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle">
-        <div class="menu-background" aria-hidden="true"><img src={wordmark.src} loading={t === 'home' ? 'lazy' : undefined} alt="" width={wordmark.width} height={wordmark.height} /></div>
-        <div class="menu-head"><a href="/" aria-label="ZINC home"><img src={wordmark.src} loading={t === 'home' ? 'lazy' : undefined} alt="ZINC" width={wordmark.width} height={wordmark.height} /></a><button type="button" class="menu-close" data-menu-close aria-label="Close navigation" autofocus><span aria-hidden="true"></span></button></div>
+        <div class="menu-background" aria-hidden="true"><img src={wordmark.src} loading={landing ? 'lazy' : undefined} alt="" width={wordmark.width} height={wordmark.height} /></div>
+        <div class="menu-head"><a href="/" aria-label="ZINC home"><img src={wordmark.src} loading={landing ? 'lazy' : undefined} alt="ZINC" width={wordmark.width} height={wordmark.height} /></a><button type="button" class="menu-close" data-menu-close aria-label="Close navigation" autofocus><span aria-hidden="true"></span></button></div>
         <div class="menu-body"><h2 class="menu-title" id="mobileMenuTitle">Explore ZINC</h2><nav class="menu-links" aria-label="Mobile navigation">{[['Work','/work/'],['Services','/services/'],['About','/about/'],['Insights','/blog/'],['Subscribe','/subscribe/'],['Contact','/contact/']].map(([name, href], i) => href==='/services/' ? <ServiceMenu path={path} mobile /> : <a href={href} class:list={{on: path.startsWith(href)}} aria-current={path === href ? 'page' : undefined} style={'--menu-order:' + i}><span>{name}</span></a>)}</nav></div>
         <div class="menu-foot"><span>Build. Demand. Intelligence.</span><a href="/contact/#message-jaymie" data-message-open="message">Message Jaymie </a></div>
       </dialog>

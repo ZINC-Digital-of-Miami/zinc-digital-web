@@ -1,4 +1,5 @@
 ---
+import { createHash } from 'node:crypto';
 import Img from './Img.astro';
 import WorkBackdrop from './WorkBackdrop.astro';
 import { workShowcase, workMonitor, workPhone } from '../data/work-showcase';
@@ -8,6 +9,25 @@ interface Props { count: number }
 const { count } = Astro.props;
 const first = workShowcase[0];
 const devices = ['desktop', 'mobile'] as const;
+
+// Native lazy loading reaches the next two projects on a phone. Run before
+// those images are parsed, and let navigation or an error release them early.
+const prioritizeScreens = `(() => {
+  const hero = document.currentScript.parentElement;
+  const screens = [...hero.querySelectorAll('.wk-screen .on img')];
+  if (screens.every(image => image.complete) || location.hash || scrollY) return;
+  const reveal = () => hero.removeAttribute('data-loading');
+  const ready = () => { if (screens.every(image => image.complete)) reveal(); };
+  hero.setAttribute('data-loading', '');
+  for (const image of screens) {
+    image.addEventListener('load', ready, { once: true });
+    image.addEventListener('error', reveal, { once: true });
+  }
+  window.addEventListener('scroll', reveal, { once: true, passive: true });
+  document.addEventListener('focusin', reveal, { once: true });
+  setTimeout(reveal, 4000);
+})();`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(prioritizeScreens).digest('base64')}`);
 ---
 <section id="work-showcase" class="wk" aria-label="Selected work" aria-roledescription="carousel" data-at="0">
   <div class="wk-stage">
@@ -76,6 +96,7 @@ const devices = ['desktop', 'mobile'] as const;
       ))}
     </div>
   </div>
+  <script is:inline set:html={prioritizeScreens}></script>
   <div class="wk-reel" hidden>
     <div class="wk-picker" role="group" aria-label="Featured projects">
       {workShowcase.map((project, index) => (

@@ -280,12 +280,42 @@ try {
         document.querySelector('[data-zn-pause]')?.getAttribute('aria-label')].join('/');
     `);
     check(await heroState() === 'intelligence/intelligence/zn-intelligence/Resume rotation', 'hero starts on Intelligence with reduced motion @' + w);
+    const waitForLane = lane => driver.wait(async () =>
+      await heroState() === lane + '/' + lane + '/zn-' + lane + '/Resume rotation', 5000,
+      'homepage button, copy and artwork must change together for ' + lane + ' @' + w);
+    // Hold the incoming image, then choose the current lane again. A late
+    // completion or a failed decode must never blank or replace the visible lane.
+    const retained = await driver.executeAsyncScript(`
+      const done = arguments[arguments.length - 1];
+      const image = document.querySelector('[data-zn-picture="build"] img');
+      const select = lane => document.querySelector('[data-zn-lane="' + lane + '"]').click();
+      const visible = () => document.querySelector('[data-zn-picture][aria-hidden=false]').dataset.znPicture;
+      let release;
+      const delayed = new Promise(resolve => { release = resolve; });
+      image.decode = () => delayed;
+      select('build');
+      const during = visible();
+      select('intelligence');
+      release();
+      requestAnimationFrame(() => {
+        const late = visible();
+        image.decode = () => Promise.reject(new Error('controlled image failure'));
+        select('build');
+        requestAnimationFrame(() => {
+          delete image.decode;
+          done([during, late, visible()]);
+        });
+      });
+    `);
+    check(retained.every(lane => lane === 'intelligence'), 'slow or failed homepage image replaced the active lane @' + w);
+    await waitForLane('intelligence');
     const buildControl = await driver.findElement(By.css('[data-zn-lane="build"]'));
     await buildControl.click();
-    check(await heroState() === 'build/build/zn-build/Resume rotation', 'manual Build selection stays paused @' + w);
+    await waitForLane('build');
     await buildControl.sendKeys(Key.ARROW_RIGHT);
-    check(await heroState() === 'demand/demand/zn-demand/Resume rotation', 'keyboard selection keeps Demand aligned @' + w);
+    await waitForLane('demand');
     await driver.findElement(By.css('[data-zn-lane="intelligence"]')).click();
+    await waitForLane('intelligence');
     await driver.executeScript('window.scrollTo({top:0,behavior:"instant"})');
     if (w === 375) { await openMenu(); check(await driver.executeScript('return document.getAnimations().filter(a=>a instanceof CSSTransition).length === 0'), 'drawer honours reduced motion'); await driver.actions().sendKeys(Key.ESCAPE).perform(); await menuClosed(); }
     for (const [name, sel, inner, count] of HOME_TARGETS) { const r = await driver.executeScript(REACH, sel, inner); check(r.length === count && r.every((x) => x.ok), 'reduced motion @' + w + ' home: ' + name + 's unreachable ' + JSON.stringify(r.filter((x) => !x.ok).slice(0, 3))); }
