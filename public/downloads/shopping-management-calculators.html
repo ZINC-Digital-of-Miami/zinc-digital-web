@@ -137,7 +137,9 @@ form{scroll-margin-top:18px}
 <div><label for="mix-2">Available before ads</label><output id="mix-2" aria-live="off">—</output></div>
 <div><label for="mix-3">Ad allowance</label><output id="mix-3" aria-live="off">—</output></div>
 <div><label for="mix-4">Left after ads</label><output id="mix-4" aria-live="off">—</output></div>
-<div><label for="mix-5">Above or below requirement</label><output id="mix-5" aria-live="off">—</output></div></div>
+<div><label for="mix-5">Above or below requirement</label><output id="mix-5" aria-live="off">—</output></div>
+<div><label for="mix-6">Required for overhead and profit</label><output id="mix-6" aria-live="off">—</output></div>
+<div><label for="mix-7">ROAS needed for this mix</label><output id="mix-7" aria-live="off">—</output></div></div>
 <p role="status" class="compare">Enable JavaScript to calculate. The worksheet includes the formulas.</p>
 <button type="reset" class="reset">Reset step 6</button>
 </form>
@@ -159,7 +161,9 @@ form{scroll-margin-top:18px}
 <div><label for="change-8">Return on extra spend</label><output id="change-8" aria-live="off">—</output></div>
 <div><label for="change-9">Change in money left</label><output id="change-9" aria-live="off">—</output></div>
 <div><label for="change-10">Change against requirement</label><output id="change-10" aria-live="off">—</output></div>
-<div><label for="change-11">Required for overhead and profit</label><output id="change-11" aria-live="off">—</output></div></div>
+<div><label for="change-11">Required for overhead and profit</label><output id="change-11" aria-live="off">—</output></div>
+<div><label for="change-12">Available before ads</label><output id="change-12" aria-live="off">—</output></div>
+<div><label for="change-13">Change before ads</label><output id="change-13" aria-live="off">—</output></div></div>
 <p role="status" class="compare">Enable JavaScript to calculate. The worksheet includes the formulas.</p>
 <button type="reset" class="reset">Reset step 7</button>
 </form>
@@ -211,13 +215,15 @@ function calculate(){
   const first=period(rows[1]);
   const balance = p => p.gap<0 ? dollars(-p.gap)+' short of the amount required.' :
     p.gap===0 ? 'Exactly meets the requirement.' : dollars(p.gap)+' above the amount required.';
-  show(mix,[dollars(first.sales),ratio(first.sales,first.spend),dollars(first.before),dollars(first.allowed),dollars(first.left),signed(first.gap)],
+  show(mix,[dollars(first.sales),ratio(first.sales,first.spend),dollars(first.before),dollars(first.allowed),dollars(first.left),signed(first.gap),
+    dollars(first.keep),ratio(first.sales,first.allowed)],
     balance(first)+' Earlier spend was '+dollars(first.spend)+'. A negative allowance means costs and the required amount already exceed sales.');
   if(!rows[2]) return;
   const last=period(rows[2]);
   const spend=last.spend-first.spend, sales=last.sales-first.sales, diff=last.left-first.left;
   show(change,[dollars(last.sales),ratio(last.sales,last.spend),dollars(last.allowed),ratio(last.sales,last.allowed),
-    dollars(last.left),signed(last.gap),signed(spend),signed(sales),ratio(sales,spend),signed(diff),signed(last.gap-first.gap),dollars(last.keep)],
+    dollars(last.left),signed(last.gap),signed(spend),signed(sales),ratio(sales,spend),signed(diff),signed(last.gap-first.gap),dollars(last.keep),
+    dollars(last.before),signed(last.before-first.before)],
     'Compared with '+dollars(first.left)+' left earlier, the store kept '+(diff===0?'the same amount':dollars(Math.abs(diff))+(diff<0?' less':' more'))+
     ' before overhead. '+balance(last)+(spend<=0?' There was no extra spend, so the return on extra spend does not apply.':'')+
     (last.allowed<=0?' The later orders have no positive ad allowance.':''));

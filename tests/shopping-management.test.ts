@@ -34,6 +34,9 @@ test('the eight illustrated steps match the worksheet and offline tools', async 
     assert.ok(file.includes('Worksheet / Step ' + i));
   }
   assert.equal(file.match(/<form /g)?.length, 3);
+  for (const id of ['mix-6', 'change-11']) {
+    assert.ok(file.includes('<label for="' + id + '">Required for overhead and profit</label>'));
+  }
   assert.doesNotMatch(file, /<(?:script|img|link) [^>]*(?:href|src)="https?:/);
   const bytes = download('shopping-management-review.pdf');
   const pdf = await extractText(new Uint8Array(bytes), { mergePages: true });
