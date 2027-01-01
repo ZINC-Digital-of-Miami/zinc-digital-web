@@ -1,8 +1,8 @@
 /** Reader takeaways, deliberately separate from archive and search descriptions. */
 export const articleSummaries: Record<string,string> = {
   'google-shopping-item-bids': 'After you lower a bid, check the other products in the group. One item fell from 56 clicks to three. Its neighbors picked up 59 clicks, and the group spent just as much as before.',
-  'scope-first-business-app-workflow': 'Pick one job and follow it until somebody can act on the result. Test the day the technician can’t get in. Dispatch should get the same visit back with a reason, and the office should see nothing to bill.',
-  "what-ai-discovery-changes-editorial-plan": "Take one customer question to your next editorial meeting. Find the existing answer and the person who can check it. You may have a perfectly good article in need of one small correction.",
+  "scope-first-business-app-workflow": "A locked gate leaves the job unfinished. Give dispatch one open record, keep the attempt in its history and check that the office receives exactly one completion after the crew gets in.",
+  "what-ai-discovery-changes-editorial-plan": "Before commissioning another article, ask what the family still needs to arrange. Follow the source of an AI answer, check the promise with the fitter and find out what callers still have to ask.",
   "ai-search-results-and-generative-search-optimization": "Ask a question a buyer might put to an AI assistant. Open the cited page and check the answer against what your business actually offers. A mention that sends people to an office you don’t have needs correcting.",
   "google-shopping-ad-management-2026": "In this example, the campaign returned $5.25 in sales per ad dollar. I’d still reverse the last bid increase. Check which products sold and what each order could afford before you spend more.",
   "shopify-seo-launch-checklist": "Have someone open a product link on their phone and buy the size and color you chose. Check the order, then make sure Google can reach the same product through your collections.",
@@ -21,7 +21,7 @@ export const articleSummaries: Record<string,string> = {
   "how-long-seo-actually-takes": "Ask for the date the repair went live, the date Google revisited the page and the next review date. Those are three different points in the work.",
   "seo-in-2026-what-changed-what-to-ignore": "Keep Google’s AI impressions alongside the overall search figures. Adding them to a total that already includes them inflates the report. Check what changed for buyers before spending money on a new tool.",
   "duplicate-content-isnt-a-penalty-but-its-a-tax": "Compare the two addresses. If both serve the same product, make the preferred link clear. If a guide moved permanently, send readers straight to its new address.",
-  "ga4-ecommerce-event-validation": "A $70 receipt can have a correct GA4 purchase value of $60. Check merchandise, tax and shipping separately, then follow the transaction ID to make sure it was counted once.",
+  "ga4-ecommerce-event-validation": "A $70 receipt can correctly produce a $60 purchase in GA4. Trace the two bags through checkout, test for duplicate sends and match the refund to the original transaction.",
   "search-console-canonical-indexing-debugging": "Check the last crawl date before changing a correct canonical tag. Compare the saved version with the live page and inspect which address the site links to.",
   "merchant-center-feed-diagnostics": "Click the exact item link in Merchant Center. A $45 shirt can turn into a $40 shirt if the store opens a different size. Check the selected option before editing either price.",
   "content-briefs-search-intent-internal-links": "What should your reader be able to do when they’ve finished? Write that sentence first. Give the writer the facts, the person who can check them and a useful place to send the reader next.",
@@ -44,7 +44,7 @@ export const articleSummaries: Record<string,string> = {
   "meta-ads-basics": "How many of those leads can you actually serve? Divide the spend by qualified inquiries as well as form submissions before deciding whether to buy more.",
   "ai-search-content-strategy": "Open the page cited in an AI answer and find the sentence that supports the claim. If an integration is unconfirmed, make the limitation clear where a buyer will see it.",
   "business-intelligence-basics": "Trace the difference back to order IDs. A refund processed this month can belong to an order placed last month. Agree on which date answers the question before changing the dashboard.",
-  "what-can-you-afford-to-spend-on-an-order": "Our example leaves $18 for ads on a $100 item. Try your own basket in the calculator, including returns and shipping, before you give the next discount the green light.",
+  "what-can-you-afford-to-spend-on-an-order": "A $25 ad cost still leaves $5 on this $100 kettle. The owner needs $12. Trace the refunds, fees and stock that came back to see why the limit is $18 per first order.",
   "build-a-content-hub-people-can-use": "Choose a service and put the questions your customers ask beside the articles you already have. Give somebody your phone and see whether they can find the answer they need.",
   "wordpress-php-security-moving-to-astro": "Ask who maintains PHP today and who will test the forms after an update. We replaced WordPress at ZINC. If you keep it for editing behind Astro, that installation still needs looking after.",
 };

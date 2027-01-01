@@ -1,111 +1,188 @@
-You sold a $100 item. Can you spend $25 on ads to get another order just like it?
+“Can we spend $25 on ads to sell a $100 kettle?”
 
-I’d love to say yes. In the little store we’re about to run together, $25 is seven dollars too much. And we haven’t done anything particularly wild. We gave the customer a discount, shipped a box and had a few returns.
+Before I answer, I’d like to see the order where the customer got a refund and kept the kettle.
 
-Let’s find your number while there’s still time to change the offer.
+She’d paid $90 for the kettle after a $10 discount. A few days later it went on sale for $70. She called, the store matched the new price and $20 went back on her card. Nobody at the warehouse saw that kettle again.
 
-## Pull a group of first orders
+If I give the store credit for every kettle on the refund list, I’ve just added $34 to inventory for a kettle that’s sitting in somebody else’s kitchen.
 
-Open the [order calculator in Excel](/downloads/order-acquisition-calculator.xlsx). You can try the example first, then replace the inputs with your own figures. The [fillable worksheet and checklist](/downloads/order-acquisition-worksheet.pdf) gives you a place to record where each number came from and who checked it. You can print it, too.
+For this offer I’d set the **ad limit at $18 per first order**. Paying $25 would still leave $5 from each sale. The owner needs $12 to cover overhead and profit. Across 100 orders, that’s $700 we’d have to find somewhere else.
 
-Choose first orders from new customers over a period old enough for the usual returns and refunds to have come through. Keep one row per order with its order ID and a separate customer identifier. Use a consistent currency and time zone. Ask your bookkeeper for the product costs, carrier bills, packing expenses, fees and return costs for those orders.
+The store and the figures are fictional. I’ve used US dollars throughout and kept client figures out of the example. Follow along with the [fillable order worksheet](/downloads/order-acquisition-worksheet.pdf), [Excel calculator](/downloads/order-acquisition-calculator.xlsx) or [four offline calculators](/downloads/order-acquisition-tools.html). Have your costs handy? Enter them in step 4 and the break-even ROAS calculator in step 6 will use your numbers.
 
-Keep test orders and duplicates out. Decide together how to treat unpaid orders, cancellations, replacements, exchanges and chargebacks. A canceled order can still leave a processing fee on the bill.
+## 1. Pick the orders the next ad is supposed to win
 
-We’ll use **100 paid first orders from 100 different new customers**. I made up these US dollar amounts for the exercise. ZINC and client financials stay private. A fully refunded order remains in the original 100, and the refund comes out of revenue. Dropping it would make our next promotion look much more affordable than it is.
+![A tablet shows 100 first orders and 100 customers beside a packing slip for the yellow kettle.](/media/order-acquisition/01-first-orders.webp)
 
-## What happened to the $100?
+Pull up the orders behind last month’s sales. If a hotel bought 40 kettles for its rooms, leave that order on a separate line. It tells you very little about what you can afford to spend to get one new customer to buy one kettle.
 
-Take the totals for those 100 orders and divide each by 100. That way the handful of orders that came back have their fair share in the average.
+Get someone from operations and someone who can read the settlement statements. Agree on the market, currency, time zone, channel and exact offer. Use a group old enough that customers have had time to send things back and the warehouse has had time to inspect them.
 
-| Money in and out | Average per first order |
-| --- | ---: |
-| Product price before discounts | $100 |
-| Discount | −$10 |
-| Product refunds and other sales reversals | −$8 |
-| Shipping collected after shipping refunds | $4 |
-| **Revenue we keep** | **$86** |
+1. In Shopify, open Orders. Filter to the order dates, then [export the orders](https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders). Keep a private, unchanged copy. Work with order IDs and a customer key. Leave names, addresses and payment details out of your working sheet.
+2. Establish which people were buying for the first time. Check each customer’s earlier paid history, including any earlier store you migrated from. Use [New customers over time](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/customers-reports) as a cross-check. Someone who bought again on Friday can still have placed a first order on Monday.
+3. Keep the item detail for costing. Make a second table with one row per order. Shopify can give you several rows for one basket. Sum item quantities on the item table. Count distinct order IDs on the order table. Don’t copy an order total onto every item and then add the column.
+4. Separate tests, duplicates and unpaid checkouts. List cancellations, replacements and chargebacks separately until you know what actually happened. A replacement can cost you a second delivery without earning a second sale.
+5. Count the first orders and distinct new customers independently. Write both totals on page 1. For this calculation, you want one qualifying first order for each new customer. Resolve ties, guest checkouts and merged accounts before assigning a cost per customer.
 
-That gives us $8,600 for the group. We’ve excluded sales tax and duties collected for others. [Shopify’s sales report definitions](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) explain what’s in net sales and total sales. If your starting figure already reflects the refund, please don’t give it another $8 on the way out.
+Our group contains 100 paid first orders from 100 people. Each order was for one kettle. A fully refunded order remains in the original count. We spent money to win that order and ship it. Removing the customer would change what we call acquisition cost without changing a cent of the invoice.
 
-Match later refunds to the original order IDs. Otherwise, a busy return week in January can make a lovely December promotion look better than it was.
+If you’re working with bundles, include the whole basket and all its costs. Split materially different offers before averaging. You can always combine the totals later.
 
-Now check what you paid to get those orders to customers and handle the ones that came back.
+## 2. Put each refund back against the sale
 
-| Bill | Average per first order |
-| --- | ---: |
-| Product cost after verified recovery on returned stock | $32 |
-| Delivery paid by the store | $8 |
-| Packaging, picking and fulfillment | $4 |
-| Payment and transaction fees the providers kept | $3 |
-| Return labels, inspection and handling | $3 |
-| **Order costs** | **$50** |
+![The sale and refund for order 1042 share an ID even though the paperwork arrived on different days.](/media/order-acquisition/02-match-refunds.webp)
 
-The customer paid us $4 for shipping and the carrier charged us $8. Both amounts belong in the calculation. Offering free shipping would remove the first one. The carrier is unlikely to share our enthusiasm.
+Open two records for order 1042. The December receipt shows a $100 kettle, a $10 discount and $4 shipping. The customer paid $94 before any applicable tax. In January the store refunded $90 of merchandise and kept the agreed shipping charge. For this example the revenue retained on that order is $4.
 
-[Shopify’s profit reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/profit-reports) depend on having a cost recorded when the item sold. Check for missing costs. Only credit returned inventory you can actually sell again, and make sure a write-off or chargeback loss hasn’t already come out of revenue. Include any separate fees once.
+Leave the January refund where it belongs in the books. In your analysis, attach the $90 to December’s order ID. You’re answering a question about the orders acquired in December. [Shopify’s sales report definitions](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) explain why a reversal can appear on a different day from the original sale.
 
-## Here’s where the ad budget comes from
+Here’s how to make the match without multiplying the refund.
 
-Our $86 of revenue less $50 of order costs leaves **$36**. That’s the contribution before we pay to acquire the customer. We still have bills.
+- On a separate tab, record each reversal once. Give it its own reference, the original order ID, processing date, merchandise amount and any shipping or tax refunded.
+- Sum the reversals by original order ID before joining them to the orders. If you have two refunds and three item lines on one order, joining the raw tables can give you six rows.
+- Keep unmatched IDs visible. Pick one partial refund and one full refund and compare the amounts to their receipts. Check whether a chargeback replaced a refund you’ve already counted.
 
-For this example we’d like to keep $12 per first order for overhead and profit. That leaves $24 for the cost of winning the new customer. We’ve already committed $6 of that to campaign creative and agency fees.
+When you open the orders export, treat **Refunded Amount** as a place to start. It won’t tell you how many units the warehouse received. Open the order and read the refund details. Separate the item amount, shipping and tax. Follow the return record through to receiving. [Shopify allows a refund without a return](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders), as in the price match above.
+
+In this group, eight people sent a kettle back and received the full $90 merchandise price. Four other customers got the $20 price adjustment and kept the kettle. That gives us 12 refunds, eight units back and $800 to take out of merchandise sales. The $80 in price adjustments goes in the refund column in this example. If your export already includes it in discounts, leave it out of refunds.
+
+| Sales record | All 100 orders | Average per original order |
+|---|---:|---:|
+| Product price before discounts | $10,000 | $100 |
+| Discounts | −$1,000 | −$10 |
+| Merchandise reversals | −$800 | −$8 |
+| Shipping collected after shipping refunds | $400 | $4 |
+| Revenue retained | $8,600 | $86 |
+
+If your report already shows $8,200 in net merchandise sales for those orders, add the $400 in retained shipping once. Discounts and reversals are already in that $8,200. If your number comes out to $6,800, look for a second deduction of the $1,000 and $800.
+
+Keep sales tax and duties collected for others outside this example. Have the person responsible for your books confirm how your own charges should be treated.
+
+## 3. Ask the warehouse what came back
+
+![A returned yellow enamel kettle beside its open carton, ready for inspection.](/media/order-acquisition/03-inspect-returns.webp)
+
+Give the receiving clerk the eight return references. Ask them to mark each one as available to sell, awaiting inspection, written off or covered by a supplier credit. Get the receiving reference and date. A carrier scan saying “delivered” won’t tell you whether the lid was in the box.
+
+Suppose the original landed cost was $34 per kettle. That puts $3,400 of product into the shipments. Five returned units are worth their full $34 cost. One can be sold as an open-box item and the store verifies a $30 recovery value. Two came back damaged and the supplier declined the credit. We assigned them no recovery value. That gives us $170 plus $30 back.
+
+The product cost for these orders is now $3,200. We’ve already taken the refunds out of sales. Here we’re crediting the value of stock the business has again. Crediting the $100 retail price would give us the benefit of a sale we haven’t made.
+
+| Cost | Evidence to use | Per order |
+|---|---|---:|
+| Product after recovery | Purchase invoices, inbound freight and receiving log | $32 |
+| Outbound delivery | Carrier invoice including adjustments | $8 |
+| Packing, picking and fulfillment | Warehouse bill and materials | $4 |
+| Payment and transaction fees kept | Processor settlement and fee reversals | $3 |
+| Return labels, inspection and handling | Return shipments and warehouse charges | $3 |
+| Total | $5,000 divided by 100 | $50 |
+
+Open [Shopify’s profit reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/profit-reports) and check whether the variants had a cost recorded when they sold. Compare the number of costed items with the number shipped. If 96 of 100 are costed, pull the missing four invoices. A blank cost isn’t evidence of free stock.
+
+Take order 1042 back to the payments report. The customer got the merchandise price back. Did the store get the processing fee back? With [Shopify Payments](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds) the original card fee stays with the processor. If you use another provider, read the settlement before you fill in that row.
+
+Match the tracking number to the freight bill. A carrier can remeasure the parcel and [adjust the label charge later](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/billing-and-taxes). For a Shopify shipping label, check the order timeline and the next bill. If the label was $7 and the adjustment was $1, put $8 in the sheet. Don’t add the dollar again when you import the final bill. Here customers paid $4 toward shipping and the final carrier bill averaged $8. We included the $4 in revenue, so we deduct the full $8.
+
+There’s a trap in that $3 return cost. Say return freight, inspection and handling totaled $300. Divide by the eight parcels that came back and you get $37.50. That’s useful if you’re negotiating the cost of processing a return. For the bid decision, spread the $300 over all 100 orders we paid to acquire. Put $3 in the calculator. I’d want to see what the warehouse charged for those eight returns before taking $37.50 as the going rate.
+
+If none of the $200 inventory recovery can be verified today, run the example at $34 product cost. That takes $2 off the per-order ad limit. Record who will resolve it. You can make a conservative decision while the receiving ticket is missing.
+
+## 4. Set aside what the business needs to keep
+
+![A calculator shows an $18 advertising limit beside the $100 kettle.](/media/order-acquisition/04-media-limit.webp)
+
+Subtract $50 of order costs from $86 of retained revenue. The $36 left is the contribution before acquisition costs. That’s about 41.86% of retained revenue. Dividing by the $100 tag price would give you a different percentage.
+
+For this offer the owner wants $12 per first order for overhead and profit. Ask where the $12 came from. One way to check it is to take the overhead these orders must support, add the intended profit and divide by a realistic number of orders. If the forecast assumes twice last year’s volume, run the calculation at last year’s volume as well.
+
+That leaves $24 for acquiring each customer. We’ve committed $600 to creative and agency costs for this group. Spread over the 100 orders, that’s $6 each. Keep a note of how you allocated shared costs. Remove those same fees from the overhead calculation if they’re already here.
 
 **$86 − $50 − $6 − $12 = $18 available for ads.**
 
-![From $86 in retained revenue, subtract $50 in order costs, $6 for other acquisition costs and $12 for the business to leave $18 for media.](/media/order-economics/spending-bridge.svg)
+![The spending calculation from $86 retained revenue through costs, acquisition expenses and the owner’s allowance to $18 for ads.](/media/order-economics/spending-bridge.svg)
 
-If we spend the $25 we were considering, we’ll have $5 left for the business instead of $12. Multiply that $7 gap by 100 orders and you’re $700 short of the amount you meant to keep.
+<!-- margin -->
 
-Choose your own allowance with the person responsible for the finances. Allocate shared creative and agency fees once, and write down how you divided them among campaigns. Keep anything you’ve already counted out of the overhead allowance.
+Try three changes separately. Replace $32 with $34 to test the pending returns. Set shipping income to zero to test free delivery. Increase the owner’s allowance to $15. The limits are $16, $14 and $15 respectively. Reset this step after each change.
 
-If there’s nothing left for ads, take another look at the offer, the basket or delivery costs before raising the budget.
+In the Excel file, enter the averages in the teal cells on First order. Check rows 21 through 25 first. If your media ceiling comes out negative, record the deficit. Setting the available budget to zero stops you spending more. It doesn’t fix the offer.
 
-## Check the customer count
+## 5. Reconcile acquisition cost to actual spend
 
-A returning shopper who buys three times is still one person. That matters when you work out customer acquisition cost, usually shortened to CAC.
+![One customer is connected to three parcels. Three shipments can still represent one new customer.](/media/order-acquisition/05-customer-cost.webp)
 
-In our example there are 100 first orders and 100 new customers. Here’s how the whole group adds up if we spend right up to the limit.
+Open the ad invoices for the same activity. Use actual spend, including the cost of clicks that didn’t convert. The campaign budget is only a setting. If your ads reach returning customers too, document how you separated the acquisition spend. When the evidence won’t support a split, label the result as a blended estimate and keep it out of a channel-specific claim.
 
-| What you want to know | Calculation | Answer |
-| --- | --- | ---: |
-| Ad spend per first order | $1,800 divided by 100 first orders | $18 |
-| Other acquisition costs per new customer | $600 divided by 100 customers | $6 |
-| Total acquisition cost per new customer | $2,400 divided by 100 customers | $24 |
-| Money left for overhead and profit | $8,600 less $5,000, $1,800 and $600 | $1,200 |
+Suppose one buyer places a first order in the morning and two repeat orders that afternoon. Your dispatch list has three parcels. Your customer file has one new person. Only the first basket belongs in this exercise. Compare the store’s distinct customer keys to the orders you selected in step 1. Two platforms claiming a sale don’t give you a second customer.
 
-Check $1,200 against the $12 you wanted to keep on each of 100 orders. If your own totals don’t match, go back to the export before changing a campaign.
+| Check | At the $18 limit | At the proposed $25 |
+|---|---:|---:|
+| Media invoice for the group | $1,800 | $2,500 |
+| Creative and agency costs | $600 | $600 |
+| Total customer acquisition cost per new customer | $24 | $31 |
+| Left after acquisition | $1,200 | $500 |
+| Difference from $1,200 required | $0 | −$700 |
 
-Use the store’s order and customer records for the counts. Two ad platforms can both take credit for one sale. If you can’t reliably split spending between new and returning customers, label your result as a storewide average. It won’t tell you which channel brought in each new customer or how many sales would have happened anyway.
+<!-- customers -->
 
-## Why two perfectly good reports can disagree
+Change total media spend to $2,500. The store keeps $500, or $5 a sale. That $700 gap is a shortfall against the owner’s goal. Calling it a $700 loss would make it sound as though the orders brought in less than they cost.
 
-Return on ad spend, or ROAS, divides the purchase value you’re measuring by what you spent on ads. On our retained revenue basis, $86 divided by $18 is about **4.78 times**, or **478%**.
+Now try 80 first orders, 80 customers and the original $1,800 spend. If the creative invoice stays at $600, the allocation in step 4 must change to $7.50. Your ad limit becomes $16.50, or $1,320 for the group. The $480 gap is easy to miss if you leave the old fee allocation in the sheet.
 
-If your account received the original $100 as purchase value, that same $18 would show about 5.56 times. Same order. Same advertising bill. Which number did the store send?
+Restore the example in both steps. In Excel, the counts go in B5 and B6, and the **total** media invoice goes in B18. Check the last dollar of the difference against B31. If your [business intelligence team](/services/business-intelligence/) reconciles several systems, agree on the [reporting definitions](/blog/business-intelligence-basics/) before automating the calculation.
 
-Use the [purchase event walkthrough](/blog/ga4-ecommerce-event-validation/) to follow a test order and compare the recorded value with the receipt. Check how shipping, tax, discounts and later refunds are treated. [Google’s Target ROAS guidance](https://support.google.com/google-ads/answer/6268637?hl=en) explains how that value affects bidding. I wouldn’t copy our 478% into a campaign without matching the numbers first.
+## 6. Calculate break-even ROAS and the return you need
 
-Could you go lower? Give up the entire $12 allowance and the media limit becomes $30. That’s about **2.87 times** on $86. You’ve covered the $50 order cost and $6 in other acquisition expenses. There’s now nothing left from that order toward rent, salaries or profit.
+![A $90 merchandise purchase on the phone sits beside the $86 retained average after refunds and shipping.](/media/order-acquisition/06-compare-roas.webp)
 
-## Try the promotion before you pay for it
+Ask the person managing the account to show you the conversion action and the value it receives. Follow the [GA4 purchase walkthrough](/blog/ga4-ecommerce-event-validation/) for the store event. Check the Ads action separately. The [measurement guides](/blog/category/business-intelligence/) cover the tracking checks if the records disagree. An integration can send the discounted merchandise total while your store report includes shipping, tax and later refunds.
 
-Open the downside example in the [calculator](/downloads/order-acquisition-calculator.xlsx). Leave the other inputs alone and try these changes one at a time.
+In our example each checkout sends $90 of merchandise. Across the original 100 orders we ultimately retain $86 per order on average. The $86 isn’t what order 1042 paid. It’s the outcome across the entire group.
 
-| What you change | New limit for ads |
-| --- | ---: |
-| Keep the original basket | $18 |
-| Give another $5 off | $13 |
-| Add $4 in refunds and $1 in return handling | $13 |
-| Give another $5 off and pay $2 more for delivery | $11 |
+Return on ad spend, or ROAS, is the chosen purchase value divided by ad spend. Use the same purchase population and dates on both sides. Here we assume full credit for these 100 purchases solely to make the arithmetic visible.
 
-Now try the basket you expect people to buy. Maybe your bundle changes the product mix or pushes the box into a different shipping rate. If you’re launching a [Shopping campaign](/services/shopping-ads/), use the [Shopify launch checks](/blog/shopify-seo-launch-checklist/) to confirm that the price, product and checkout agree with the offer you just worked through.
+| Value basis | At the $18 media limit | At $30 in media |
+|---|---:|---:|
+| Retained average of $86 | 4.78× | 2.87× |
+| Discounted merchandise of $90 | 5.00× | 3.00× |
+| List price of $100, if mistakenly sent | 5.56× | 3.33× |
 
-Once you know how much you can spend on an order, [work backward to an affordable Google Shopping bid](/blog/google-shopping-item-bids/). You’ll need the clicks and purchases for the same products.
+The $30 in the last column comes from the $36 contribution less the $6 for creative and agency work. Spend all $30 and there’s nothing left for overhead or profit. I’d call that break-even before overhead. An ad buyer working to that target would have nothing left to put toward rent or payroll.
 
-## A twelve-point check before you raise the budget
+<!-- returns -->
 
-Bring the [worksheet](/downloads/order-acquisition-worksheet.pdf) to the meeting. Mark each line as you work through it. If something needs fixing, write down who’ll come back with the answer.
+A 4.78× target on a $90 value would imply about $18.83 per sale if achieved exactly. That’s roughly $83 beyond the allowance over 100 sales. Copying a sound calculation into the wrong column is enough to create the overrun.
+
+Read [Google’s explanation of Target ROAS](https://support.google.com/google-ads/answer/6268637?hl=en) before translating a ratio into a bidding setting. Check whether you send [conversion adjustments](https://support.google.com/google-ads/answer/7686280) after refunds. If values already reflect those reductions, don’t reduce them again. A target is an average objective. It won’t enforce a per-order spending cap.
+
+## 7. Price the promotion before it goes on the site
+
+![A $5 discount tag and a delivery tag hang from the same parcel.](/media/order-acquisition/07-promotion.webp)
+
+A week later the store owner asks about a $5 coupon. The carrier also wants another $2 because the promotional packaging pushes the parcel into a different rate. Put the actual packed box on the scales, measure it and ask for the rate to a ZIP code you regularly ship to.
+
+Open Downside test in Excel or use the calculator below. Enter only the changes from your starting figures. Keep everything else fixed long enough to see what that one decision costs.
+
+| Offer | Available for ads | Difference on 100 orders |
+|---|---:|---:|
+| Original | $18 | $0 |
+| Another $5 off | $13 | −$500 |
+| $4 more refunds and $1 more handling | $13 | −$500 |
+| $5 off and $2 more delivery | $11 | −$700 |
+
+<!-- offer -->
+
+The last row leaves $11. Keep paying $18 for a buyer and the store keeps $5. At the proposed $25, it loses $2 per order before fixed overhead. That’s why I’d take the packed box to the meeting.
+
+How many more orders would cover the difference? At $5 left per order, it would take 240 orders to match the original $1,200 contribution after acquisition. That assumes the cost per sale, fulfillment capacity and $6 allocation all stay constant. It also misses the owner’s $12 requirement on every order. It’s a useful question for a promotion forecast, and a poor reason to waive the requirement.
+
+Before changing a campaign, [check which products the clicks actually sold](/blog/google-shopping-ad-management-2026/). Then [work back to a Google Shopping bid](/blog/google-shopping-item-bids/) using the purchase rate for that same offer. Check the live price through checkout with the [Shopify launch checklist](/blog/shopify-seo-launch-checklist/).
+
+## 8. Decide who can approve the next dollar
+
+![An order review pad shows sales and costs checked, with returns still open.](/media/order-acquisition/08-sign-off.webp)
+
+Bring the worksheet to the budget meeting. The final page has a place to record each decision. For a fix, write down the missing evidence, the person responsible and when they’ll have it. If a line doesn’t apply, record why.
 
 1. **Scope.** Which dates, currency, time zone, orders and customers are in the calculation?
 2. **Order quality.** Did you remove tests and duplicates, and account for cancellations, unpaid orders and their costs?
@@ -120,8 +197,10 @@ Bring the [worksheet](/downloads/order-acquisition-worksheet.pdf) to the meeting
 11. **Downside.** Does the offer still work if delivery or returns cost more? When would you stop?
 12. **Ownership.** Who checks the numbers each week and again after returns close?
 
-Start below the limit. If a new offer has you estimating a few numbers, mark them on the sheet and choose a date to swap them for the actual bills and refunds.
+For the kettle, my note to the ad manager would read like this.
 
-If you’re happy to lose money on a first order because customers come back, bring the repeat orders, their costs and the time it took to earn the money back. Agree on the cash you’re willing to risk and how long you’ll wait.
+> Keep the existing offer below $18 in media per paid first order. Use $16 while the inventory credit is unverified. Hold the $25 proposal. Before the coupon goes live, get a packed shipping quote and recalculate the limit.
 
-Otherwise, give your ad manager the number that works on the first box you ship. In our little store, I’d bring the $18 limit and the proposed $25 spend to the same meeting. We’ve got seven dollars to find before we order more boxes.
+Set a date to replace estimates with invoices and a second date after the return window. Save the old calculation beside the new one. Circle the first figure that changed and see what it did to the $18.
+
+If somebody expects a second purchase to make up the difference, ask them to pull the last group of first-time buyers. Count how many came back, how long it took and how much those repeat orders left after costs. Include the customers who never ordered again. Until we have that answer, I’d price the ad on the kettle we shipped.

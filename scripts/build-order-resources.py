@@ -5,11 +5,6 @@ All supplied example amounts are illustrative USD, not client results.
 from pathlib import Path
 from html import escape
 import textwrap
-from reportlab.pdfgen import canvas
-from reportlab.lib.colors import HexColor, white
-from reportlab.lib.pagesizes import A4
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.workbook.properties import CalcProperties
@@ -18,8 +13,6 @@ OUT=ROOT/'public/downloads'; ART=ROOT/'public/media/order-economics'
 OUT.mkdir(parents=True,exist_ok=True); ART.mkdir(parents=True,exist_ok=True)
 INK='#111416'; TEAL='#067878'; GREY='#525d64'; LIGHT='#eef4f3'; LINE='#cbd4d6'
 URL='https://www.zincdigital.co/blog/what-can-you-afford-to-spend-on-an-order/'
-pdfmetrics.registerFont(TTFont('Avenir','/System/Library/Fonts/Avenir Next.ttc',subfontIndex=7))
-pdfmetrics.registerFont(TTFont('AvenirBold','/System/Library/Fonts/Avenir Next.ttc',subfontIndex=0))
 rows=[('Revenue you keep','$86','After discounts/refunds; includes net shipping'),('Order costs','−$50','Product, delivery, packing, fees and returns'),('Before acquisition','$36','Contribution, not net profit'),('Other acquisition','−$6','Creative and agency allocation'),('Keep for the business','−$12','Chosen allowance for overhead and profit'),('Available for media','$18','A ceiling to test below, not a spending order')]
 parts=['<svg xmlns="http://www.w3.org/2000/svg" width="560" height="930" viewBox="0 0 560 930" role="img" aria-labelledby="title desc"><title id="title">From an $86 order to an $18 media ceiling</title><desc id="desc">Illustrative USD per original first order. 86 dollars retained revenue minus 50 dollars order costs equals 36 dollars contribution. Subtract 6 dollars other acquisition cost and 12 dollars retained for overhead and profit to leave an 18 dollar media ceiling.</desc><rect width="560" height="930" fill="#f5f7f6"/><rect width="560" height="7" fill="#067878"/>']
 def st(x,y,t,size=22,color=INK,bold=False): parts.append(f'<text x="{x}" y="{y}" font-family="Avenir Next, Avenir, sans-serif" font-size="{size}" font-weight="{700 if bold else 400}" fill="{color}">{escape(t)}</text>')
@@ -34,58 +27,9 @@ for i,(label,value,note) in enumerate(rows):
 st(28,866,'Same orders. Same revenue basis. No double counting.',18,GREY);st(28,900,'The $12 allowance is a choice, not a benchmark.',18,GREY)
 (ART/'spending-bridge.svg').write_text(''.join(parts)+'</svg>')
 
-W,H=A4
-c=canvas.Canvas(str(OUT/'order-acquisition-worksheet.pdf'),pagesize=A4)
-c.setTitle('Order economics: illustrated worksheet and 12-point sign-off'); c.setAuthor('Jaymie Wilhoit | ZINC Digital')
-def text(x,y,s,size=11,bold=False,color=INK):
- c.setFont('AvenirBold' if bold else 'Avenir',size);c.setFillColor(HexColor(color));c.drawString(x,y,s)
-def para(s,x,y,width=90,size=10.5):
- for line in textwrap.wrap(s,width): text(x,y,line,size);y-=16
- return y
-
-def page(n,title,sub):
- c.setFillColor(HexColor(TEAL));c.rect(0,H-8,W,8,fill=1,stroke=0)
- text(36,H-45,'ZINC / ORDER ECONOMICS',10,True,TEAL);text(36,H-83,title,25,True)
- para(sub,36,H-110,85,10.5)
- text(36,29,f'{n} / 4   ·   Jaymie Wilhoit / Managing Partner',9,color=GREY)
- text(36,15,'zincdigital.co/blog/what-can-you-afford-to-spend-on-an-order/',8,color=GREY)
- c.linkURL(URL,(36,11,W-36,25),relative=0)
-def field(name,x,y,w=240,h=21,value=''):
- c.acroForm.textfield(name=name,tooltip=name.replace('_',' '),x=x,y=y,width=w,height=h,value=value,fontName='Helvetica',fontSize=10,borderWidth=.5,borderColor=HexColor(LINE),fillColor=white,textColor=HexColor(INK),forceBorder=True)
-page(1,'A sale is not a spending limit.','Illustrative USD example: 100 paid first orders from 100 distinct new customers. Not client results. Keep refunded orders in the original group.')
-y=H-170
-for label,value,note in rows:
- c.setFillColor(HexColor(LIGHT));c.roundRect(36,y-68,W-72,70,4,fill=1,stroke=0)
- text(50,y-22,label,15,True);text(W-110,y-22,value,20,True,TEAL);para(note,50,y-45,76,10)
- y-=84
-para('Revenue: $100 product price − $10 discounts − $8 product reversals + $4 net shipping = $86. Order costs: $32 product + $8 delivery + $4 fulfilment + $3 fees + $3 return handling = $50.',36,169,90)
-para('The $12 allowance is chosen for this example. Media $1,800 + other acquisition $600 = $2,400 total CAC spend. $8,600 retained revenue − $5,000 costs − $2,400 acquisition = $1,200 before overhead and profit.',36,111,90)
-c.showPage()
-page(2,'Build your first-order brief.','Fill this PDF or print it. It does not calculate; use the accompanying Excel calculator for arithmetic. Choose one currency and one original order group.')
-labels=['Order dates / timezone','Currency / business / owner','Original first orders / distinct new customers','Refund maturity date / estimate basis','Product price per original first order','Discounts / product refunds per order','Net shipping income per order','Product cost after supported recovery','Delivery / packing and fulfilment','Retained payment fees / return handling','Other acquisition allocation per order','Allowance for overhead and profit','Media spend / review date']
-y=H-165
-for i,label in enumerate(labels):
- text(36,y,label,10.5,True);field(f'input_{i+1}',36,y-29,W-72);y-=45
-para('Extra costs or exclusions: include applicable chargeback losses/fees once. If a cost is missing, keep it visible and investigate before setting the budget.',36,69,91,9)
-c.showPage()
-# Parse the actual retained article checklist, keeping downloadable checks in sync.
-article=(ROOT/'docs/editorial/articles/what-can-you-afford-to-spend-on-an-order.md').read_text()
-import re
-checks=re.findall(r'^\d+\. \*\*(.+?)\*\* (.+)$',article,re.M)
-assert len(checks)==12
-for pn,items in [(3,checks[:6]),(4,checks[6:])]:
- page(pn,'Sign off the spending limit.','Mark pass, fix or N/A. Explain each fix or N/A, attach the source and assign an owner. Hold the budget increase if the numbers do not reconcile.')
- y=H-165
- for j,(label,body) in enumerate(items):
-  ix=(pn-3)*6+j+1
-  text(36,y,f'{ix:02d}  {label}',12,True,TEAL)
-  y=para(body,36,y-19,99,9.5)-8
-  for k,status in enumerate(['Pass','Fix','N/A']):
-   x=36+k*86;c.acroForm.checkbox(name=f'check_{ix}_{status}',tooltip=f'{label} {status}',x=x,y=y-1,size=12,borderWidth=.5,borderColor=HexColor(GREY),fillColor=white,buttonStyle='check');text(x+18,y,status,9)
-  field(f'evidence_owner_{ix}',300,y-5,W-336,20);y-=34
- text(36,96,'Decision / reviewer / next check',10,True);field(f'review_{pn}',36,59,W-72,26)
- c.showPage()
-c.save()
+# The order worksheet is maintained alongside the other step-by-step guides.
+from runpy import run_path
+run_path(str(ROOT / "scripts/build-guide-worksheets.py"), run_name="order_worksheet")
 
 wb=Workbook();ws=wb.active;ws.title='First order'; notes=wb.create_sheet('Read first');sc=wb.create_sheet('Downside test')
 wb.calculation=CalcProperties(calcId=191029,fullCalcOnLoad=True)
@@ -117,4 +61,4 @@ for sh in wb:
 for col in ['C','D','E','F']:sc.column_dimensions[col].width=20
 sc.column_dimensions['A'].width=32
 wb.save(OUT/'order-acquisition-calculator.xlsx')
-print('Created SVG (560x930), four-page fillable PDF and formula-based Excel calculator.')
+print('Created SVG (560x930), eight-page fillable PDF and formula-based Excel calculator.')

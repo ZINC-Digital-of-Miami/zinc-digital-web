@@ -31,6 +31,7 @@ import AuthorCard from './AuthorCard.astro';
 import ArticleShare from './ArticleShare.astro';
 import LocalMarket from './LocalMarket.astro';
 import ShoppingBidGuide from './ShoppingBidGuide.astro';
+import guideTools from '../data/interactive-guides.json';
 import ArticleSources from './ArticleSources.astro';
 import ArticleIllustration from './ArticleIllustration.astro';
 import { articleSummaries } from '../data/article-summaries';
@@ -332,8 +333,8 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
     <aside class="p-aside p-article-sidebar"><AuthorCard name={post.author.name} description={post.author.description}/><div class="p-article-date"><p class="lab">Published</p><p class="p-muted">{dateLabel(post.dateGmt)}</p></div>{articleSections.length > 0 && <nav class="p-article-nav" aria-label="Article sections"><details><summary>In this article</summary><ol>{articleSections.map((section) => <li><a href={'#' + section.id}>{section.label}</a></li>)}</ol></details></nav>}<a class="arrow" href="/blog/" style="margin-top:6px;align-self:flex-start">Back to articles </a></aside>
     <article class="p-prose" data-source-id={post.id}>
       <section class="p-article-summary" aria-label="Article summary" data-article-summary><span class="kick">TL;DR</span><p>{articleSummaries[post.slug] || excerpt(post)}</p></section>
-      {markdownArticle && (['google-shopping-item-bids','google-shopping-ad-management-2026'].includes(post.slug)
-        ? <ShoppingBidGuide html={markdownArticle.html} management={post.slug === 'google-shopping-ad-management-2026'} />
+      {markdownArticle && (['google-shopping-item-bids','google-shopping-ad-management-2026'].includes(post.slug) || Object.hasOwn(guideTools, post.slug)
+        ? <ShoppingBidGuide html={markdownArticle.html} tools={guideTools[post.slug as keyof typeof guideTools]} management={post.slug === 'google-shopping-ad-management-2026'} />
         : <div set:html={markdownArticle.html} />)}
       <ArticleSources post={post} />
     </article>

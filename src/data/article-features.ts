@@ -365,71 +365,177 @@ ZINC Digital audited the new campaign daily. For this article, we matched dated 
   slug: 'scope-first-business-app-workflow',
   primaryService: 'apps',
   title: 'How to scope the first workflow for a business app',
-  description: 'Follow one service visit from request to completion. Map who can change it, test a locked gate and use a worksheet to decide what your first app needs.',
+  description: "Scope a business app with a real handoff. Test role permissions, returned visits, reassignments and duplicate saves using a fillable plan and acceptance log.",
   keywords: ['business app planning', 'workflow design', 'field service app', 'acceptance testing'],
   authorName: 'Kirk Musick, MS, MBA',
   authorId: 1,
   layer: 'Build',
   related: ['apps', 'business-intelligence'],
   dateGmt: '2026-12-13T01:24:31Z',
+  modifiedGmt: '2027-01-01T14:44:20Z',
   markdown: `The technician taps **Complete**. The visit disappears from the schedule. The customer calls the next morning to ask when somebody is coming.
 
 The gate was locked.
 
 If the software gives the technician one way to get that visit off the screen, I can tell you which button is going to get used. That’s where I’d start scoping the app.
 
-## Pick a piece of work you can follow
+Open the [six-page service visit worksheet](/downloads/service-visit-acceptance.pdf) and the [visit test log](/downloads/service-visit-workflow.csv). The worksheet is for deciding what the app should do. Use the log to record what it actually did. The [two calculators](/downloads/service-visit-tools.html) work offline if you’re taking a copy to the dispatch desk.
 
-On a field service app our team built, technicians needed their assignments and the service history for the equipment in front of them. Supervisors needed to see what still required attention. Both worked from the same visit. That distinction matters more in an early design meeting than the number of screens anybody wants.
+## 1. Find out what the office means by complete
 
-For this exercise, use a fictional maintenance call. Bring a blank work order, the schedule your dispatcher uses and the person who took the last call about an unfinished job. Leave customer information off the copies.
+![A clipboard for visit V-101 lists the service request and the need for access.](/media/service-visit/01-visit-boundary.webp)
 
-Ask that person to finish this sentence. “I know a visit is over when…”
+On a field service app our team built, technicians needed to see their assignments and the service history for the equipment on site. Their supervisor needed a different answer from that same visit record. If the repair was still open, who was going back?
 
-If the dispatcher says “the technician leaves” and the office says “we have a record of the work we can bill for,” you’ve just found a requirement. Somebody has to distinguish an attempted visit from a completed one.
+For the rest of this exercise we’ll use a fictional maintenance call. Bring a blank work order, a copy of the schedule and a recent example of an unfinished job with the customer details removed. Ask the dispatcher, one technician and the person responsible for billing to sit down with you. Have each of them finish this sentence on their own.
 
-## Write down what changes hands
+> I know a visit is over when …
 
-Start where a customer asks for service. If the request comes through your site, use the [service page checklist](/blog/service-page-content-checklist/) to check what the customer was promised and which details the form already collected. Give the request an ID and carry it through the job.
+The technician might say, “I’ve left the site.” Dispatch may say, “I don’t need to send anybody back.” The office may need a signed account of the work. Ask them to show you where each of those facts is recorded today.
 
-Here is the entire first release I’d put in front of this crew.
+Now walk through the last awkward job in order. Who took the call? What did they promise? When did the office learn that the work was unfinished? Who had the customer’s number at that point? Use the times on the work order and schedule to settle disagreements. If the last two steps happened in a text exchange, put them on the paper. They count.
 
-| Person | What they do | What the next person sees |
-| --- | --- | --- |
-| Dispatcher | Log the site, requested work and time window | One requested visit in the queue |
-| Dispatcher | Assign that visit to a technician | The technician sees the address, work and relevant history |
-| Technician | Record the work and mark it complete | The office sees who did the work and when |
-| Technician denied access | Choose “Return to dispatch” and give a reason | The same visit is back in the queue with the reason attached |
+Write down a start and an end that you can demonstrate. For our example, the first release begins when dispatch accepts a service request. It ends when the office can verify the work and pass one completion to its existing billing process. If the visit can’t be completed, a named person must still have the next action.
 
-Give dispatch the authority to reassign a visit. Allow a technician to update the visit assigned to them. Let the office read the completion record. Now ask who can change it after the customer has been billed. If the answer is “only the supervisor,” write down how a correction preserves the original entry and who made it.
+If requests arrive through your website, compare the form with the [service page checklist](/blog/service-page-content-checklist/). A page promising a confirmed appointment when the form only sends an inquiry has created a problem before the dispatcher even sees it. Decide who confirms the time and what the customer hears in the meantime.
 
-The [GOV.UK guide to writing user stories](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) is useful here. It pairs the person’s need with conditions you can check. “Manage visits” leaves a developer guessing. “When I send a visit back, dispatch can see why and give it a new time” gives both of you something you can demonstrate.
+Before drawing a screen, ask the office to reject an incomplete paper order. Write down what was missing. If nobody will accept a job without an equipment number, that number has earned a place in the app.
 
-## Run the locked-gate test
+## 2. Give the visit a number and keep its history
 
-[Download the service visit worksheet (CSV)](/downloads/service-visit-workflow.csv) and open it in Excel or Google Sheets. The example rows describe the visit above. Copy the blank rows into a fresh sheet along with the headings, then use the language on your own work orders. Leave the observed result blank until somebody tries the task.
+![The first two entries on the history for V-101 are Requested and Assigned.](/media/service-visit/02-record-history.webp)
 
-Use a fictional address and four test accounts. You need a dispatcher, two technicians and someone in the office. Have dispatch assign visit **V-101** to the first technician. Hand that person the phone and tell them the gate is locked. Resist the urge to point at a button. The [GOV.UK guide to moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) explains how to give someone a realistic task without walking them through the answer.
+Write V-101 at the top of a sheet. Use it on the request, the assignment, the failed attempt and the eventual completion. We’re using one visit record for the service obligation and a separate entry for each attempt. If your company calls the parent record a work order and each trip a visit, keep your terms. Draw the relationship and decide which number the office will search for.
 
-Ask dispatch to find **V-101** and explain the delay without calling the technician. You should see one open visit with the failed attempt in its history. Have the office look it up, too. Is anything ready to bill? There shouldn’t be.
+Take four cards and label them Requested, Assigned, Returned to dispatch and Completed. Put the visit number on a slip of paper and move it between cards as the team describes each action. Have a second person record the time and reason for each move. You’ll need that second sheet when somebody asks how long the customer waited.
 
-Have dispatch book another time on **V-101**. This time the gate is open. Record the work, tap **Complete** twice and refresh the office screen. There should be one completed visit ready for billing, with the original attempt still on the record.
+| Current state | Who acts and what they do | What the next person must see |
+|---|---|---|
+| Requested | Dispatch assigns A and confirms a window | A sees one assignment with the correct site and equipment |
+| Assigned | A reports a locked gate and returns the visit | Dispatch sees the reason and the time it came back |
+| Returned to dispatch | Dispatch confirms access and assigns B | B sees the new window and the earlier attempt |
+| Assigned | B records the work and completes the visit | The office sees one completion and both attempts |
+| Completed | The office accepts the evidence for billing | The existing billing process receives one reference |
 
-Now try the part that tends to get missed in a demo. Assign **V-102** to the first technician and leave it open on the phone. Have dispatch give the job to the second technician. Try saving a change from the first phone. The app should refuse the edit. Check the second technician’s account to make sure the assignment is there and the old edit never got through.
+For each row, ask which information you need **before** the action can succeed. Dispatch needs a site, the requested work and enough information to schedule it. The technician needs a reason to return it. Completion needs a record of the work performed. If a signature is required, decide what happens when the person who can sign is absent.
 
-## Decide what can wait
+Keep billing acceptance separate from the technician’s completion. Otherwise, when the office rejects an illegible signature, the software might send another truck to a job that’s already done. In this example the office flags missing paperwork for a supervisor and leaves the physical work recorded.
 
-I’d leave route optimization, automated invoices and a management dashboard out of this release. The office can use the completion record in its existing billing process. If it actually needs a signed work order to do that, collecting the signature belongs in the first release. A missing signature stops the job.
+Write one requirement in a form the crew can check. The [GOV.UK guide to writing user stories](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories) gives a useful way to pair the person’s need with acceptance conditions. I’d write this one on the dispatch copy.
 
-The [app](/services/apps/) has to put an unfinished visit back in somebody’s hands. Once that works, you can ask how often visits come back and what causes the delay. That’s the point to use the [business intelligence guide](/blog/business-intelligence-basics/) to agree on what counts as a repeat visit.
+> When a technician can’t get in, I need to see the visit in my open queue with the reason and original appointment time so I can arrange another visit without asking the customer to repeat the request.
 
-For your own [app plan](/blog/category/apps/), take the last job that went sideways and ask the team to show you what happened to it. If you have to open a group text to find out who owns it now, you know where the first release is still short.`,
+Then put your finger on the rows that have to work for that sentence to be true. You can now estimate a piece of work with a beginning, an exception and an observable result.
+
+## 3. Decide who can change each part of the record
+
+![Dispatch, technician and office passes represent separate accounts for the exercise.](/media/service-visit/03-who-can-edit.webp)
+
+Make a copy of the table for each role. Put a check mark beside the actions that person can perform. For every check mark, add a condition. If the rule says “Technicians can complete visits,” ask whether A should be able to complete a job that now belongs to B.
+
+| Role | Allowed in this example | Action to refuse |
+|---|---|---|
+| Dispatcher | Create, schedule and reassign an open visit | Record work as though they performed it |
+| Assigned technician | Read relevant history, add work and return or complete the current assignment | Move another technician’s appointment |
+| Former technician | See that the job has left their schedule | Save a change from an old screen |
+| Office | Read completion evidence, flag missing evidence and approve the handoff to billing | Turn an attempted visit into a completed one |
+| Supervisor | Record a reasoned correction under the agreed policy | Silently replace the original account of the work |
+
+Use real job titles from your organization. Somebody may hold two roles on a Friday afternoon. Find out whether they need both sets of permissions on that shift and whose name will appear in the history if they use them.
+
+Now agree on the smallest amount of information each person needs. A technician may need the service entrance and the model number. That doesn’t establish a need for the customer’s billing history. Show each person a sample record and ask them to cross out anything they don’t use. Put access details in the approved system, well away from a shared test worksheet.
+
+For the demonstration, arrange separate test accounts for dispatch, technicians A and B, the office and a supervisor. Use made-up customer details and a test billing destination. Confirm the exercise can’t send a real invoice or appointment message. Each participant should use the same kind of device they use at work.
+
+For the correction test, give the supervisor a separate completed visit, V-105, still waiting for office review. The work slip says 2:15 p.m. and the app says 2:50 p.m. Ask them to correct the time. Record the old time, new time, person making the change, reason and when it happened. Ask the office to read back the correction. If the item has already been invoiced, route the discrepancy to whoever owns adjustments in that billing system. The app shouldn’t quietly change the evidence that supported the invoice.
+
+## 4. Hand over the phone at the locked gate
+
+![V-101 is still open on the phone beside a locked padlock. The technician can return the visit.](/media/service-visit/04-locked-gate.webp)
+
+Give the technician the phone and read the job aloud. Then let them try it.
+
+> You’re at the right address for V-101. The gate is locked. You haven’t done the work and you have another appointment. Show me what you’d do.
+
+If you tell them to press Return, you’ve tested whether they can find a word you just supplied. The [moderated usability testing guide](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) explains how to give somebody a realistic task without giving away the route through it.
+
+Start a timer when the technician decides to leave. Stop it when dispatch can see the visit and knows what to do next. If the technician calls dispatch, make a note of why. The call may be part of the agreed process. The important thing is to discover whether it’s the only reason the job didn’t disappear.
+
+1. Assign V-101 to A. Confirm the original appointment appears once on A’s schedule.
+2. Let A attempt the task. Record the words they looked for and any point at which they hesitated. If they choose Complete, pause and ask what they expected to happen.
+3. Have dispatch find the job without speaking to A. Ask the dispatcher to name the customer’s next step, who owes the call and when it is due.
+4. Have the office look up V-101. It should have one failed attempt, one open obligation and no completion ready for billing.
+5. Confirm a new time and reassign the same visit to B. Check that the failed attempt and original time survived. If the business charges for a callout, test that charge separately under its own rule.
+
+At the end of the shift, reconcile the queue. Suppose dispatch started with seven returned visits, received five more and resolved eight by rebooking or closing them under an agreed rule. Four should remain. If the screen shows three, start with the IDs.
+
+<!-- backlog -->
+
+This calculation counts entries into and exits from the returned queue. A rebooked visit can leave that queue while it remains open on the service schedule. If it comes back a second time, count the second entry as well. Count distinct visit IDs to find how many jobs were affected. If one customer can have several jobs, count customer IDs separately.
+
+The fastest way to find the missing entry is to compare the expected list with the displayed list in both directions. One missing visit and one unexpected visit give you a perfectly balanced count. Save both lists with the time and filters visible.
+
+## 5. Try to save yesterday’s assignment
+
+![The first phone shows V-102 as read only after the second technician receives the assignment.](/media/service-visit/05-reassignment.webp)
+
+Start a second visit, V-102. Assign it to A and leave the detail screen open. Have A type a harmless note without saving it. From a different device, ask dispatch to transfer V-102 to B. Have B confirm they can see it.
+
+Now let A press Save. You want a clear explanation that the assignment changed, no update to B’s work and no second assignment. A missing button after a refresh proves very little about the screen A already had open.
+
+Ask the developer to show where the application checks the current assignment when the save arrives. Then ask dispatch to open the history. The transfer to B should be there. A’s late note should be absent from the active record. Decide how a legitimate observation can reach the new owner for review without overwriting their work.
+
+Try the same exercise with a short loss of connection on the test device, if offline work is part of the proposed release. Have A queue the note, let dispatch reassign the visit and reconnect A’s phone. The user needs to know whether the note is pending, accepted or refused. Don’t offer offline completion until the crew can tell the difference.
+
+Go back to V-101. This time B gets in, does the work and taps Complete twice. Refresh both the phone and the office queue. I’d ask the person in the office to keep their hands off the approval button for a minute.
+
+1. Open V-101 in the office. You should see two attempts, one completion by B and one item waiting for review. Check the work and time against B’s entry.
+2. Search the test billing system for V-101. There should be **no billing reference yet**. If one already exists, save its timestamp and stop. Something sent the job through before the office had a say.
+3. Ask the office to check B’s evidence and accept it. Wait for the handoff to finish. Open the test billing system again. Copy the one reference you find into the log beside V-101.
+4. Ask the developer to repeat that same handoff in the test environment, as if billing had received it but the reply never made it back. Search again. You should find exactly one entry with the original reference. A second reference or two entries carrying the same number both fail the test.
+
+When the phone says “Complete,” the technician can leave. The person who signs off on billing needs to see what arrived at the other end.
+
+## 6. Decide whether the crew can use the first release
+
+![A visit test sheet keeps returning, reassigning and completing a job separate.](/media/service-visit/06-acceptance.webp)
+
+Give somebody who missed the design meeting a clean copy of the test log. Ask them to run the same sequence with new IDs. For each row, write down the starting state, the person acting, what you expected, what actually happened and where another person can verify it. Keep failed observations when you retest. Add a dated row for the second attempt.
+
+Give the tester two more work orders. I want to know what happens on an ordinary call and what happens when the work is good but the paperwork isn’t.
+
+**V-103, first trip.** Dispatch assigns A. A finds the customer, completes the repair, attaches a legible test work slip and taps Complete once. Check for one attempt and one completion in the office. Look for the visit in test billing before and after the office accepts it. You should go from zero entries to one.
+
+**V-104, unreadable work slip.** Dispatch assigns B. B finishes the repair and attaches a test slip with the equipment number obscured. Have the office flag the missing number and send the paperwork to the supervisor. Check that dispatch still sees completed work, nobody has a new trip on the schedule and billing has received nothing. The supervisor gets a legible copy from B, attaches it beside the original and returns it to the office. Check the history, then have the office accept the corrected evidence. Billing should receive one reference, with one physical visit still on record.
+
+Before running the tests, ask the owner which mistakes would make them put the paper schedule back on the desk. Here are the six decisions I’d write down.
+
+| Test | Evidence required | Decision if it fails |
+|---|---|---|
+| Normal completion | One visit and one billing entry after approval | Hold the pilot |
+| Locked gate | Returned visit has an owner and no completion | Hold the pilot |
+| Reassignment | B can work and A’s late edit is refused | Hold the pilot |
+| Repeat submission | One accepted completion and one handoff | Hold the pilot |
+| Correction | Office can see the original and the change | Resolve before using that process |
+| Missing paperwork | No new trip and no billing entry until the office accepts the correction | Hold the pilot |
+
+<!-- coverage -->
+
+Suppose you plan to check those six cases on each of the two phone models the crew uses. That gives you 12 planned tests. Ten pass, one fails and one is still waiting for the second phone. You’ve run 11 tests and passed 10. I’d be far more interested in whether that one failure sent the same job to billing twice. Read the failed row aloud and have the person who would deal with it decide what happens next.
+
+I’d leave automatic invoicing, route optimization and a management dashboard out of this first [business app](/services/apps/). Collecting a signature belongs in it if the office cannot accept the work without one. The distinction comes from watching the handoff.
+
+For a pilot, pick one crew and a short list of visits. Agree who will compare the schedule with the open and completed lists at the end of the day. Keep the existing dispatch method available and decide which record is authoritative if you have to switch back. Reconcile every outstanding ID before moving the rest of the crew.
+
+Once the team trusts the records, use the [business intelligence guide](/blog/business-intelligence-basics/) to define a repeat visit and the time it takes to rebook one. The [business app guides](/blog/category/apps/) can help with the next part of the specification.
+
+My last question for dispatch would be the one the customer asked the next morning. When is somebody coming? Show the dispatcher V-101 as it stood just after the gate was locked. Can they tell you who owes the customer a call and when?`,
 }, {
   "id": 94004,
   "slug": "what-ai-discovery-changes-editorial-plan",
   "primaryService": "ai-search-optimization",
   "title": "What AI discovery changes about your editorial plan",
-  "description": "AI discovery changes what an editorial calendar must account for. Plan evidence, maintenance and measurement without confusing visibility with business results.",
+  description: "Turn a customer question into an editorial assignment. Compare AI search visibility, check cited sources and decide whether to update a service page or write a guide.",
   "keywords": [
     "AI discovery",
     "editorial planning",
@@ -445,78 +551,167 @@ For your own [app plan](/blog/category/apps/), take the last job that went sidew
     "seo"
   ],
   "dateGmt": "2026-11-04T15:06:39Z",
-  modifiedGmt: '2026-12-12T14:10:00Z',
+  modifiedGmt: '2027-01-01T14:44:20Z',
   markdown: `The kitchen designer has made you a lovely little drawing. There’s a place for the coffee machine, a drawer for the baking trays and, rather miraculously, somewhere for all the lids.
 
 There’s just one thing you’d quite like to know before you agree to anything. How long will you be without a sink?
 
 Imagine you’ve been asked to look after the blog for this kitchen showroom. You’ve a free Tuesday in the diary and a piece on kitchen trends pencilled in. Then you discover that the showroom’s installation page says the team will ‘take care of everything’.
 
+A customer has just rung to ask why there’s no plumber on her quotation. She’d asked an AI search service and it told her the showroom arranged everything. You know it depends on the quotation. Where, on the showroom’s website, could she have found that out?
+
 I think we’ve found a better use for Tuesday.
 
-## What can an AI search report tell us?
+Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) and the [six-page worksheet](/downloads/editorial-plan-review.pdf). The [two calculators](/downloads/editorial-plan-tools.html) work here and offline. Bring one service page, a question somebody asked the business and the name of the person who could give you a straight answer.
 
-Someone might read about the showroom in a search answer long before they set foot in it. I’d like to know which of our pages helped form that answer and, if at all possible, whether we’ve left the poor soul any the wiser about the sink.
+Our kitchen showroom is fictional. You can do this with a delivery, a first appointment or an awkward bit of a quotation. Choose something a customer needs to arrange, preferably before they part with any money.
 
-[Google’s announcement about generative AI reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) gives us a starting point. In Search Console, open the [generative AI performance report for Search](https://support.google.com/webmasters/answer/16984139) and look under Pages for the installation guide. Check the dates and the country you’re interested in. Google documents impressions, clicks and click-through rate for supported features, including AI Overviews and AI Mode.
+## 1. Put the customer’s question in the diary
 
-An impression tells us a link was shown. A click tells us somebody followed it. If those impressions also appear in your overall Search figures, adding the two totals together would give the showroom a rather splendid imaginary audience.
+![A note about the sink has taken the place of Tuesday’s proposed article.](/media/editorial-plan/01-reader-question.webp)
 
-[Microsoft’s AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) can show which pages have been cited. A citation won’t tell you where you ranked in the answer or whether anybody made an appointment. And none of these figures will tell you what the fitter actually does on Tuesday morning. For that, I’m afraid we shall have to ask the fitter.
+I’d go and sit beside whoever answers the telephone. Ask them to think of the last customer who was quite happy with the kitchen but hadn’t decided whether to go ahead. What did they need to know? What happened after the call?
 
-## Have a look at the page you already have
+Suppose the first answer is, ‘She was worried about disruption.’ Write it down, then ask what the lady actually said. There’s quite a bit of daylight between disruption and ‘My father lives with us. Where am I going to wash up while the worktop’s being fitted?’
 
-Our showroom is fictional. Take a real service page of your own and the next article you’re proposing to write. Read them as someone trying to organise their week.
+Take the identifying details out of your notes. Leave in the circumstances that change the answer. A family planning a few meals out has a different problem from somebody who needs a working sink every day.
 
-What happens first? Which bits will the company take care of? Is there anything you need to arrange yourself? Put a small mark beside the point where you’d have to pick up the phone.
+I’d start a short list beside the telephone.
 
-We’ve built separate pages for services a single business provides. It’s surprisingly easy to explain each job beautifully and leave a gap where one finishes and the next begins. A customer who needs both has every reason to be interested in that gap.
+| What somebody asks | What they need to decide | Where I’d look first |
+|---|---|---|
+| How long will we be without the sink? | Whether to arrange somewhere else to stay | Installation page and proposed timetable |
+| Do I have to find a plumber? | Who to book and what to include in the budget | Quotation and agreed scope |
+| Can I use the washing machine? | Whether another appliance will be affected | Site survey and the fitter’s notes |
+| Can you start before half term? | Whether those dates are still available | The person who manages bookings |
 
-For the showroom, I’d ask the person who books the trades to talk me through the day the old kitchen comes out. Who disconnects the water? Who books the plumber? What might delay reconnection? What can the customer arrange before the work begins?
+I wouldn’t promise the last answer in a blog. I would tell the reader how to get it and which information to have handy. That’s one item off the writing list already.
 
-You can see why I’m reluctant to promise the reader a precise number of days. The answer may depend on the worktop they’ve chosen, the plumbing work involved or an appointment somebody else needs to make.
+Now open the page you’d send that family. Start on a phone. Give yourself the same information the caller had, which probably doesn’t include the name of your installation package. Can you get to the relevant paragraph from the page you landed on? Copy the sentence where you run out of help. If you put ‘improve the installation page’ in the register, you’ll have to do this bit again next Tuesday.
 
-## Turn that conversation into an assignment
+## 2. Check which pages appear in AI search reports
 
-Here’s what I’d put in the diary.
+![Impressions and clicks have separate columns in the search report.](/media/editorial-plan/02-report-evidence.webp)
 
-> Check the installation page with the project manager. Help a family work out when they’ll lose the use of the sink, who will reconnect it and which parts of the timetable the showroom can confirm before work starts. Check the wording against the current installation agreement. Revisit it if the booking arrangements change.
+An AI answer may introduce the family to the showroom before they’ve read a word of our website. I’d like to know which page was offered, particularly if a blog we wrote three years ago still promises a service we’ve stopped providing.
 
-That’s quite a different piece of work from ‘Write something about kitchen installation’. There’s a person to speak to, something to read and a point at which we’ll know we’re finished.
+Start with [Google’s introduction to its generative AI reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports). In the correct Search Console property, open the [generative AI performance report for Search](https://support.google.com/webmasters/answer/16984139). You’re looking at supported Search features, including AI Overviews and AI Mode. Keep Discover figures on their own.
 
-Our [guide to writing a content brief](/blog/content-briefs-search-intent-internal-links/) will help you put the details together. One little favour for the writer, though. Pop the project manager’s name and the date they’re free to talk in the brief. ‘Speak to the team’ can take up a remarkably large part of a week.
+1. Choose a complete period. Write down its dates, the property and the country. If you filter to mobile, use that same filter when you compare periods.
+2. Choose Pages. Find the installation URL. Check the destination after any redirects and the canonical page if you have several versions. Save the URL you found, even if you had quite another one in mind.
+3. Record impressions and clicks for the same row. If you’re comparing several pages, keep a copy of the export with the filters in its name. A click on the showroom’s home page doesn’t belong in the installation page’s column.
+4. Compare an earlier period of the same length. Mark any change of address, page rewrite, campaign or seasonal event that could have changed the audience. Check which days are complete before including them.
 
-| What you discover | Where I’d put the answer | Who can check it |
-| --- | --- | --- |
-| The installation page still describes an old arrangement | Correct the page and any guides that repeat it | The person who books the work |
-| The service is clear, but families need help planning meals and washing up | Write a practical guide and link it from the installation page | Someone who helps customers prepare |
-| The timetable depends on a supplier’s visit | Explain the dependency and how to confirm the date | The person who coordinates the supplier |
+Imagine the installation page had 400 impressions and 12 clicks in the first period. Next time it had 600 impressions and 15 clicks. An impression records an appearance of the link under the report’s rules. It doesn’t tell you whether the person saw the sentence about the sink.
 
-The [blog organisation guide](/blog/build-a-content-hub-people-can-use/) shows how to keep the practical article and the service page within easy reach of each other. A reader who finds the article first ought to be able to get to the booking details without a tour of the entire website.
+<!-- visibility -->
 
-![An editorial assignment connects the reader’s decision with the person checking the facts, the pages to maintain and the results to review.](/media/blog-review/ai-editorial-commissioning-loop.svg)
+The showroom received three more clicks. Its click-through rate went from 3% to 2.5%, a fall of half a percentage point. At 600 impressions it would have taken another three clicks to get back to 3%. I’d be reluctant to cancel a useful piece of work over three clicks.
 
-## What if you can’t find the report?
+If you combine two pages, add their clicks and impressions separately before dividing. A page with one click from two impressions shouldn’t get the same say in the average as a page with hundreds of appearances. And check whether your overall Search figures already include the activity before adding anything to them.
 
-Check with the person who looks after Search Console. Google says a property with very few impressions in these features may have no report to show you. There’s also a [setting for participation in Google’s generative search features](https://support.google.com/webmasters/answer/16908024?hl=en). Ask what the business has chosen before drawing conclusions from an empty screen.
+In Bing Webmaster Tools, look for [AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/). Note the cited URL, date range and citation count in a separate column. Microsoft also describes a sample of phrases used to retrieve material. Those phrases can suggest what to investigate. They aren’t a transcript of a customer’s conversation. A citation won’t tell you where you ranked or who booked a kitchen.
 
-Other services have their own arrangements. [OpenAI’s crawler guidance](https://developers.openai.com/api/docs/bots) explains the distinction between OAI-SearchBot, used for search, and GPTBot, used in connection with training. Leave those choices with the person authorised to make them. We’re reviewing the editorial diary.
+### What if there’s no report?
 
-## What deserves the next free Tuesday?
+Check the property and your access first. Google says there may be too few impressions to show the report. Check the [site’s participation setting](https://support.google.com/webmasters/answer/16908024?hl=en) with the person responsible for it. Leave it as you found it. An empty report goes in my notes as ‘unavailable’. A measured zero goes in as zero.
 
-Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) in your spreadsheet programme. Keep the showroom example for reference and copy the blank row for your own page. Fill in the reader’s question, the person who can check the answer and the date you’ll look again.
+Other services make their own arrangements. [OpenAI’s crawler guidance](https://developers.openai.com/api/docs/bots) distinguishes OAI-SearchBot for search from GPTBot for potential model training. Ask the site owner about their choices if access is in question. You can ring the fitter and improve the page while somebody checks.
 
-When that date comes round, keep three things separate.
+## 3. Get the fitter to take you through Tuesday morning
 
-- **Where the page appeared.** Record the report, dates and URL. If you’re checking an AI answer yourself, save the exact question, service, time, answer and links. Read the wording against your approved facts.
-- **Who came through to the site.** Check the available clicks, landing pages and referrals. Leave a visit unattributed if you can’t establish where it came from.
-- **What people asked the business.** Did a prospective customer mention the guide when arranging an appointment? What did they still need to know? Ask whoever answered the enquiry.
+![Worktop samples and a drawing of the sink sit beside an installation sheet for the fitter and plumber.](/media/editorial-plan/03-check-facts.webp)
 
-If the guide is being cited with an old timetable, follow the link. You might find an out-of-date paragraph on a page you’d quite forgotten about. If the correct page is getting visits but the same question keeps coming in, try reading the answer aloud to somebody who hasn’t seen it before.
+Put the relevant quotation, installation agreement and a recent, anonymised job schedule on the desk. They’ll tell you rather different things. The agreement describes what the customer bought. The schedule tells you what happened on one particular job. I wouldn’t turn one exceptionally quick visit from a plumber into a promise to every customer.
 
-There’s a [walkthrough for checking AI answers](/blog/ai-search-content-strategy/) and more in our [AI search articles](/blog/category/ai-search-optimization/). If you’d like us to [look at your search visibility](/services/ai-search-optimization/), bring the question and the pages you’ve checked.
+Ask the person who arranges the work to start with the last moment the household can use the old sink. Follow the job until somebody has connected the new one and confirmed it’s ready to use. Each time you hear ‘then they come out’, stop and ask who ‘they’ are and who made the appointment.
 
-And do ring the showroom with one last question. ‘If the sink’s coming out on Tuesday, when can I fill the kettle again?’ If the answer is already on the page, you can have your piece on kitchen trends back.`,
+| Question for the meeting | Evidence to keep | What could change the wording |
+|---|---|---|
+| Who agrees the disconnection date? | Booking confirmation and role responsible | A change to the start date |
+| When can the new sink be fitted? | Worktop order and fitting sequence | A template visit or a different material |
+| Who arranges reconnection? | The plumbing line on this quotation | Customer arranging a separate trade |
+| What happens if a date slips? | Current contact and notification procedure | A change of project manager |
+
+Read a sentence back to the person who gave it to you. ‘So everyone can use the new sink on Wednesday?’ Give them time to tell you why that might be quite wrong. The exception they mention is often the sentence your reader came for.
+
+In the register, enter the source, the person responsible for it, the date they checked it and what would make it out of date. Keep private contracts out of the published page. Ask for an approved explanation in ordinary language.
+
+If the agreement and the person taking bookings disagree, mark the point for a decision. Don’t split the difference and write ‘usually within a few days’. I’d much sooner tell the customer which two dates to ask for and where to find the person who can confirm them.
+
+## 4. Give the writer a paragraph to fix
+
+![An installation page draft pairs a kitchen photograph with the service the customer is considering.](/media/editorial-plan/04-page-edit.webp)
+
+Let’s suppose our fictional showroom has checked the paperwork. Its project manager confirms removal dates. Plumbing is included on some quotations. The worktop appointment can affect the date the sink is ready. That’s enough to do something useful with ‘we take care of everything’.
+
+Here’s the paragraph I’d put in front of the project manager for approval.
+
+> Before you arrange to be away, ask your project manager to confirm when the old sink will be disconnected and when the new one can be used. Check the plumbing line on your quotation. If you’re booking your own plumber, ask us when the worktop will be ready before you confirm the visit. We’ll tell you which dates are firm and which still depend on the worktop appointment.
+
+That last sentence is a commitment. Take it out if nobody has agreed to provide those dates. If the showroom gives customers a named contact in their booking email, say where to find it. If there’s a form, open it on a phone and make sure a customer can actually ask the question.
+
+I’d put this paragraph on the installation page, close to the timetable. It changes how somebody uses that service. Now look at what’s left in the notebook.
+
+- If the designer has a useful list of things families can do before the old kitchen comes out, commission a preparation guide. Link to it beside the timetable and give readers a route back to the booking arrangements.
+- If you’ve found an old blog promising reconnection the following morning, correct that passage as well. Search the website for the exact phrase and check any brochures people can still download.
+- If a different showroom offers different arrangements, ask the local manager to check their page. I wouldn’t give somebody a hundred miles away our plumber’s diary.
+
+Use the [content brief guide](/blog/content-briefs-search-intent-internal-links/) to put the assignment together. In my diary I’d put the page address, the family’s question, the paragraph that needs attention, the project manager’s appointment and the document they’ll bring. I’d also name the person who can approve the wording and the person who will change it on the site.
+
+‘Ask the team’ can take up a remarkable amount of a week.
+
+The [guide to organising related articles](/blog/build-a-content-hub-people-can-use/) will help if you have several useful pages. For a single answer, have a go at the existing paragraph first.
+
+## 5. Read the answer with the source beside it
+
+![Two cards pair an answer about the kitchen sink with the source an editor needs to check.](/media/editorial-plan/05-review-answers.webp)
+
+Before you publish, save the old wording, URL and review date. Ask someone who missed the meeting to open the draft and tell you when they’d book a plumber. If they say Wednesday, ask them to show you which words suggested Wednesday. You may need to move the condition nearer the date.
+
+After the approved change is live, open the public page in a fresh session. Follow the link from the article, check the heading, read the paragraph and try the route to the project manager. Look at the mobile version. A perfectly good answer is difficult to use if the button immediately above it takes you away.
+
+Now try an ordinary question in the search service you’re reviewing. Use a fictional enquiry without customer details. Keep a short record of the exact question, service, date, location if relevant, answer and source links. One observation is quite enough to investigate a mistake. It tells you very little about how often everybody else sees it.
+
+Suppose you ask, ‘Who books the plumber when this showroom replaces my kitchen?’ The answer says the showroom always arranges it. Here’s how I’d follow that up.
+
+1. Open the cited link. Does it go to the page you edited, another branch, a downloaded brochure or a third party?
+2. Find the sentence that supports ‘always’. If you can’t, write ‘no supporting sentence found’ against that observation. Don’t put the claim on your site simply because you’ve seen it repeated.
+3. If an old page really does make that promise, show it to the service owner. Correct the source you control and check where it’s linked. If it’s somebody else’s page, record who can request a correction.
+4. If the page is sound, keep the observation and check again on the agreed date. Distinguish an inaccurate summary from an inaccurate source. Save a later, different answer alongside the first one.
+
+The [AI answer review](/blog/ai-search-content-strategy/) goes further into checking sources. It’s especially useful when a business has several services with similar names.
+
+![The editorial assignment links the customer’s decision, evidence, approver and next review.](/media/blog-review/ai-editorial-commissioning-loop.svg)
+
+## 6. Decide what to do with the next free Tuesday
+
+![An editor’s calendar and a stack of enquiry notes are ready for Tuesday’s review.](/media/editorial-plan/06-plan-review.webp)
+
+Go back to the person who answered the phone. Ask a question they can answer from their records. ‘Of the kitchen installation enquiries you reviewed, how many still needed us to explain who books the plumber?’
+
+Agree what counts before you begin. Count each enquiry once, even if the family rang three times. Separate ‘I understand I need a plumber, can you confirm the date?’ from ‘I thought you were booking one’. The first person may have followed the new instructions perfectly.
+
+Imagine you reviewed 20 suitable enquiries before the change and found eight cases of confusion. Afterwards you reviewed 30 and found six. Use the same definition, source and length of time for both groups. Mark any change in how staff recorded the calls.
+
+<!-- questions -->
+
+That’s 40% in the first set and 20% in the second. It’s also just two fewer confused families in the records. We don’t know who read the paragraph. We might have had a different mix of quotations or a new person answering the telephone. I’d sit down with the six remaining questions. If all six people had the same quotation, I’d want to see the plumbing line on it.
+
+Keep three entries in the register. Record appearances and citations by service. Record visits you can identify, leaving uncertain traffic unattributed. Record enquiries and any evidence of a connection, such as a family mentioning the guide. Don’t join an anonymous click to a caller simply because they happened on the same day.
+
+Here’s how I’d use the next appointment in the diary.
+
+| What the review turns up | Tuesday’s job |
+|---|---|
+| The page is accurate, but callers can’t find the quotation detail | Add an approved example of where to look |
+| The cited brochure is wrong | Correct the brochure and the pages offering it |
+| Families understand the arrangements and want help preparing | Brief the practical preparation article |
+| Too few comparable enquiries have come in | Keep the notes, agree a later review and deal with any factual error now |
+
+If the same promise keeps turning up elsewhere, take the question, the dated examples and the pages you checked to your next [search visibility review](/services/ai-search-optimization/). The [AI search guides](/blog/category/ai-search-optimization/) cover the other places to look.
+
+And if I were the customer, I’d have one last question for the showroom. ‘When the old sink comes out on Tuesday, where can I fill the kettle?’`,
 },
 {
   id: 94001,
@@ -729,16 +924,16 @@ And if our reader can put the vacuum cleaner away and sit down with a cup of tea
   "id": 94003,
   "slug": "what-can-you-afford-to-spend-on-an-order",
   "primaryService": "business-intelligence",
-  "title": "What can you afford to spend on an order?",
-  "description": "Calculate an order’s media spending limit after discounts, returns, delivery and fees. Includes a worked example, Excel calculator and fillable checklist.",
+  "title": "How much can you afford to spend on ads per order?",
+  description: "Calculate your ad spend per order, customer acquisition cost and break-even ROAS. Check how refunds, discounts and shipping change the answer with four calculators.",
   "keywords": [
     "ecommerce acquisition cost",
     "order contribution margin",
     "customer acquisition cost",
     "break-even ROAS"
   ],
-  "authorName": "Jaymie Wilhoit",
-  "authorId": 2,
+  "authorName": "Kirk Musick, MS, MBA",
+  "authorId": 1,
   "layer": "Demand",
   "format": "feature",
   "related": [
@@ -747,115 +942,192 @@ And if our reader can put the vacuum cleaner away and sit down with a cup of tea
     "business-intelligence"
   ],
   "dateGmt": "2026-11-02T15:13:34Z",
-  modifiedGmt: '2027-01-01T06:48:58Z',
-  markdown: `You sold a $100 item. Can you spend $25 on ads to get another order just like it?
+  modifiedGmt: '2027-01-01T14:44:20Z',
+  markdown: `“Can we spend $25 on ads to sell a $100 kettle?”
 
-I’d love to say yes. In the little store we’re about to run together, $25 is seven dollars too much. And we haven’t done anything particularly wild. We gave the customer a discount, shipped a box and had a few returns.
+Before I answer, I’d like to see the order where the customer got a refund and kept the kettle.
 
-Let’s find your number while there’s still time to change the offer.
+She’d paid $90 for the kettle after a $10 discount. A few days later it went on sale for $70. She called, the store matched the new price and $20 went back on her card. Nobody at the warehouse saw that kettle again.
 
-## Pull a group of first orders
+If I give the store credit for every kettle on the refund list, I’ve just added $34 to inventory for a kettle that’s sitting in somebody else’s kitchen.
 
-Open the [order calculator in Excel](/downloads/order-acquisition-calculator.xlsx). You can try the example first, then replace the inputs with your own figures. The [fillable worksheet and checklist](/downloads/order-acquisition-worksheet.pdf) gives you a place to record where each number came from and who checked it. You can print it, too.
+For this offer I’d set the **ad limit at $18 per first order**. Paying $25 would still leave $5 from each sale. The owner needs $12 to cover overhead and profit. Across 100 orders, that’s $700 we’d have to find somewhere else.
 
-Choose first orders from new customers over a period old enough for the usual returns and refunds to have come through. Keep one row per order with its order ID and a separate customer identifier. Use a consistent currency and time zone. Ask your bookkeeper for the product costs, carrier bills, packing expenses, fees and return costs for those orders.
+The store and the figures are fictional. I’ve used US dollars throughout and kept client figures out of the example. Follow along with the [fillable order worksheet](/downloads/order-acquisition-worksheet.pdf), [Excel calculator](/downloads/order-acquisition-calculator.xlsx) or [four offline calculators](/downloads/order-acquisition-tools.html). Have your costs handy? Enter them in step 4 and the break-even ROAS calculator in step 6 will use your numbers.
 
-Keep test orders and duplicates out. Decide together how to treat unpaid orders, cancellations, replacements, exchanges and chargebacks. A canceled order can still leave a processing fee on the bill.
+## 1. Pick the orders the next ad is supposed to win
 
-We’ll use **100 paid first orders from 100 different new customers**. I made up these US dollar amounts for the exercise. ZINC and client financials stay private. A fully refunded order remains in the original 100, and the refund comes out of revenue. Dropping it would make our next promotion look much more affordable than it is.
+![A tablet shows 100 first orders and 100 customers beside a packing slip for the yellow kettle.](/media/order-acquisition/01-first-orders.webp)
 
-## What happened to the $100?
+Pull up the orders behind last month’s sales. If a hotel bought 40 kettles for its rooms, leave that order on a separate line. It tells you very little about what you can afford to spend to get one new customer to buy one kettle.
 
-Take the totals for those 100 orders and divide each by 100. That way the handful of orders that came back have their fair share in the average.
+Get someone from operations and someone who can read the settlement statements. Agree on the market, currency, time zone, channel and exact offer. Use a group old enough that customers have had time to send things back and the warehouse has had time to inspect them.
 
-| Money in and out | Average per first order |
-| --- | ---: |
-| Product price before discounts | $100 |
-| Discount | −$10 |
-| Product refunds and other sales reversals | −$8 |
-| Shipping collected after shipping refunds | $4 |
-| **Revenue we keep** | **$86** |
+1. In Shopify, open Orders. Filter to the order dates, then [export the orders](https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders). Keep a private, unchanged copy. Work with order IDs and a customer key. Leave names, addresses and payment details out of your working sheet.
+2. Establish which people were buying for the first time. Check each customer’s earlier paid history, including any earlier store you migrated from. Use [New customers over time](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/customers-reports) as a cross-check. Someone who bought again on Friday can still have placed a first order on Monday.
+3. Keep the item detail for costing. Make a second table with one row per order. Shopify can give you several rows for one basket. Sum item quantities on the item table. Count distinct order IDs on the order table. Don’t copy an order total onto every item and then add the column.
+4. Separate tests, duplicates and unpaid checkouts. List cancellations, replacements and chargebacks separately until you know what actually happened. A replacement can cost you a second delivery without earning a second sale.
+5. Count the first orders and distinct new customers independently. Write both totals on page 1. For this calculation, you want one qualifying first order for each new customer. Resolve ties, guest checkouts and merged accounts before assigning a cost per customer.
 
-That gives us $8,600 for the group. We’ve excluded sales tax and duties collected for others. [Shopify’s sales report definitions](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) explain what’s in net sales and total sales. If your starting figure already reflects the refund, please don’t give it another $8 on the way out.
+Our group contains 100 paid first orders from 100 people. Each order was for one kettle. A fully refunded order remains in the original count. We spent money to win that order and ship it. Removing the customer would change what we call acquisition cost without changing a cent of the invoice.
 
-Match later refunds to the original order IDs. Otherwise, a busy return week in January can make a lovely December promotion look better than it was.
+If you’re working with bundles, include the whole basket and all its costs. Split materially different offers before averaging. You can always combine the totals later.
 
-Now check what you paid to get those orders to customers and handle the ones that came back.
+## 2. Put each refund back against the sale
 
-| Bill | Average per first order |
-| --- | ---: |
-| Product cost after verified recovery on returned stock | $32 |
-| Delivery paid by the store | $8 |
-| Packaging, picking and fulfillment | $4 |
-| Payment and transaction fees the providers kept | $3 |
-| Return labels, inspection and handling | $3 |
-| **Order costs** | **$50** |
+![The sale and refund for order 1042 share an ID even though the paperwork arrived on different days.](/media/order-acquisition/02-match-refunds.webp)
 
-The customer paid us $4 for shipping and the carrier charged us $8. Both amounts belong in the calculation. Offering free shipping would remove the first one. The carrier is unlikely to share our enthusiasm.
+Open two records for order 1042. The December receipt shows a $100 kettle, a $10 discount and $4 shipping. The customer paid $94 before any applicable tax. In January the store refunded $90 of merchandise and kept the agreed shipping charge. For this example the revenue retained on that order is $4.
 
-[Shopify’s profit reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/profit-reports) depend on having a cost recorded when the item sold. Check for missing costs. Only credit returned inventory you can actually sell again, and make sure a write-off or chargeback loss hasn’t already come out of revenue. Include any separate fees once.
+Leave the January refund where it belongs in the books. In your analysis, attach the $90 to December’s order ID. You’re answering a question about the orders acquired in December. [Shopify’s sales report definitions](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) explain why a reversal can appear on a different day from the original sale.
 
-## Here’s where the ad budget comes from
+Here’s how to make the match without multiplying the refund.
 
-Our $86 of revenue less $50 of order costs leaves **$36**. That’s the contribution before we pay to acquire the customer. We still have bills.
+- On a separate tab, record each reversal once. Give it its own reference, the original order ID, processing date, merchandise amount and any shipping or tax refunded.
+- Sum the reversals by original order ID before joining them to the orders. If you have two refunds and three item lines on one order, joining the raw tables can give you six rows.
+- Keep unmatched IDs visible. Pick one partial refund and one full refund and compare the amounts to their receipts. Check whether a chargeback replaced a refund you’ve already counted.
 
-For this example we’d like to keep $12 per first order for overhead and profit. That leaves $24 for the cost of winning the new customer. We’ve already committed $6 of that to campaign creative and agency fees.
+When you open the orders export, treat **Refunded Amount** as a place to start. It won’t tell you how many units the warehouse received. Open the order and read the refund details. Separate the item amount, shipping and tax. Follow the return record through to receiving. [Shopify allows a refund without a return](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders), as in the price match above.
+
+In this group, eight people sent a kettle back and received the full $90 merchandise price. Four other customers got the $20 price adjustment and kept the kettle. That gives us 12 refunds, eight units back and $800 to take out of merchandise sales. The $80 in price adjustments goes in the refund column in this example. If your export already includes it in discounts, leave it out of refunds.
+
+| Sales record | All 100 orders | Average per original order |
+|---|---:|---:|
+| Product price before discounts | $10,000 | $100 |
+| Discounts | −$1,000 | −$10 |
+| Merchandise reversals | −$800 | −$8 |
+| Shipping collected after shipping refunds | $400 | $4 |
+| Revenue retained | $8,600 | $86 |
+
+If your report already shows $8,200 in net merchandise sales for those orders, add the $400 in retained shipping once. Discounts and reversals are already in that $8,200. If your number comes out to $6,800, look for a second deduction of the $1,000 and $800.
+
+Keep sales tax and duties collected for others outside this example. Have the person responsible for your books confirm how your own charges should be treated.
+
+## 3. Ask the warehouse what came back
+
+![A returned yellow enamel kettle beside its open carton, ready for inspection.](/media/order-acquisition/03-inspect-returns.webp)
+
+Give the receiving clerk the eight return references. Ask them to mark each one as available to sell, awaiting inspection, written off or covered by a supplier credit. Get the receiving reference and date. A carrier scan saying “delivered” won’t tell you whether the lid was in the box.
+
+Suppose the original landed cost was $34 per kettle. That puts $3,400 of product into the shipments. Five returned units are worth their full $34 cost. One can be sold as an open-box item and the store verifies a $30 recovery value. Two came back damaged and the supplier declined the credit. We assigned them no recovery value. That gives us $170 plus $30 back.
+
+The product cost for these orders is now $3,200. We’ve already taken the refunds out of sales. Here we’re crediting the value of stock the business has again. Crediting the $100 retail price would give us the benefit of a sale we haven’t made.
+
+| Cost | Evidence to use | Per order |
+|---|---|---:|
+| Product after recovery | Purchase invoices, inbound freight and receiving log | $32 |
+| Outbound delivery | Carrier invoice including adjustments | $8 |
+| Packing, picking and fulfillment | Warehouse bill and materials | $4 |
+| Payment and transaction fees kept | Processor settlement and fee reversals | $3 |
+| Return labels, inspection and handling | Return shipments and warehouse charges | $3 |
+| Total | $5,000 divided by 100 | $50 |
+
+Open [Shopify’s profit reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/profit-reports) and check whether the variants had a cost recorded when they sold. Compare the number of costed items with the number shipped. If 96 of 100 are costed, pull the missing four invoices. A blank cost isn’t evidence of free stock.
+
+Take order 1042 back to the payments report. The customer got the merchandise price back. Did the store get the processing fee back? With [Shopify Payments](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds) the original card fee stays with the processor. If you use another provider, read the settlement before you fill in that row.
+
+Match the tracking number to the freight bill. A carrier can remeasure the parcel and [adjust the label charge later](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/billing-and-taxes). For a Shopify shipping label, check the order timeline and the next bill. If the label was $7 and the adjustment was $1, put $8 in the sheet. Don’t add the dollar again when you import the final bill. Here customers paid $4 toward shipping and the final carrier bill averaged $8. We included the $4 in revenue, so we deduct the full $8.
+
+There’s a trap in that $3 return cost. Say return freight, inspection and handling totaled $300. Divide by the eight parcels that came back and you get $37.50. That’s useful if you’re negotiating the cost of processing a return. For the bid decision, spread the $300 over all 100 orders we paid to acquire. Put $3 in the calculator. I’d want to see what the warehouse charged for those eight returns before taking $37.50 as the going rate.
+
+If none of the $200 inventory recovery can be verified today, run the example at $34 product cost. That takes $2 off the per-order ad limit. Record who will resolve it. You can make a conservative decision while the receiving ticket is missing.
+
+## 4. Set aside what the business needs to keep
+
+![A calculator shows an $18 advertising limit beside the $100 kettle.](/media/order-acquisition/04-media-limit.webp)
+
+Subtract $50 of order costs from $86 of retained revenue. The $36 left is the contribution before acquisition costs. That’s about 41.86% of retained revenue. Dividing by the $100 tag price would give you a different percentage.
+
+For this offer the owner wants $12 per first order for overhead and profit. Ask where the $12 came from. One way to check it is to take the overhead these orders must support, add the intended profit and divide by a realistic number of orders. If the forecast assumes twice last year’s volume, run the calculation at last year’s volume as well.
+
+That leaves $24 for acquiring each customer. We’ve committed $600 to creative and agency costs for this group. Spread over the 100 orders, that’s $6 each. Keep a note of how you allocated shared costs. Remove those same fees from the overhead calculation if they’re already here.
 
 **$86 − $50 − $6 − $12 = $18 available for ads.**
 
-![From $86 in retained revenue, subtract $50 in order costs, $6 for other acquisition costs and $12 for the business to leave $18 for media.](/media/order-economics/spending-bridge.svg)
+![The spending calculation from $86 retained revenue through costs, acquisition expenses and the owner’s allowance to $18 for ads.](/media/order-economics/spending-bridge.svg)
 
-If we spend the $25 we were considering, we’ll have $5 left for the business instead of $12. Multiply that $7 gap by 100 orders and you’re $700 short of the amount you meant to keep.
+<!-- margin -->
 
-Choose your own allowance with the person responsible for the finances. Allocate shared creative and agency fees once, and write down how you divided them among campaigns. Keep anything you’ve already counted out of the overhead allowance.
+Try three changes separately. Replace $32 with $34 to test the pending returns. Set shipping income to zero to test free delivery. Increase the owner’s allowance to $15. The limits are $16, $14 and $15 respectively. Reset this step after each change.
 
-If there’s nothing left for ads, take another look at the offer, the basket or delivery costs before raising the budget.
+In the Excel file, enter the averages in the teal cells on First order. Check rows 21 through 25 first. If your media ceiling comes out negative, record the deficit. Setting the available budget to zero stops you spending more. It doesn’t fix the offer.
 
-## Check the customer count
+## 5. Reconcile acquisition cost to actual spend
 
-A returning shopper who buys three times is still one person. That matters when you work out customer acquisition cost, usually shortened to CAC.
+![One customer is connected to three parcels. Three shipments can still represent one new customer.](/media/order-acquisition/05-customer-cost.webp)
 
-In our example there are 100 first orders and 100 new customers. Here’s how the whole group adds up if we spend right up to the limit.
+Open the ad invoices for the same activity. Use actual spend, including the cost of clicks that didn’t convert. The campaign budget is only a setting. If your ads reach returning customers too, document how you separated the acquisition spend. When the evidence won’t support a split, label the result as a blended estimate and keep it out of a channel-specific claim.
 
-| What you want to know | Calculation | Answer |
-| --- | --- | ---: |
-| Ad spend per first order | $1,800 divided by 100 first orders | $18 |
-| Other acquisition costs per new customer | $600 divided by 100 customers | $6 |
-| Total acquisition cost per new customer | $2,400 divided by 100 customers | $24 |
-| Money left for overhead and profit | $8,600 less $5,000, $1,800 and $600 | $1,200 |
+Suppose one buyer places a first order in the morning and two repeat orders that afternoon. Your dispatch list has three parcels. Your customer file has one new person. Only the first basket belongs in this exercise. Compare the store’s distinct customer keys to the orders you selected in step 1. Two platforms claiming a sale don’t give you a second customer.
 
-Check $1,200 against the $12 you wanted to keep on each of 100 orders. If your own totals don’t match, go back to the export before changing a campaign.
+| Check | At the $18 limit | At the proposed $25 |
+|---|---:|---:|
+| Media invoice for the group | $1,800 | $2,500 |
+| Creative and agency costs | $600 | $600 |
+| Total customer acquisition cost per new customer | $24 | $31 |
+| Left after acquisition | $1,200 | $500 |
+| Difference from $1,200 required | $0 | −$700 |
 
-Use the store’s order and customer records for the counts. Two ad platforms can both take credit for one sale. If you can’t reliably split spending between new and returning customers, label your result as a storewide average. It won’t tell you which channel brought in each new customer or how many sales would have happened anyway.
+<!-- customers -->
 
-## Why two perfectly good reports can disagree
+Change total media spend to $2,500. The store keeps $500, or $5 a sale. That $700 gap is a shortfall against the owner’s goal. Calling it a $700 loss would make it sound as though the orders brought in less than they cost.
 
-Return on ad spend, or ROAS, divides the purchase value you’re measuring by what you spent on ads. On our retained revenue basis, $86 divided by $18 is about **4.78 times**, or **478%**.
+Now try 80 first orders, 80 customers and the original $1,800 spend. If the creative invoice stays at $600, the allocation in step 4 must change to $7.50. Your ad limit becomes $16.50, or $1,320 for the group. The $480 gap is easy to miss if you leave the old fee allocation in the sheet.
 
-If your account received the original $100 as purchase value, that same $18 would show about 5.56 times. Same order. Same advertising bill. Which number did the store send?
+Restore the example in both steps. In Excel, the counts go in B5 and B6, and the **total** media invoice goes in B18. Check the last dollar of the difference against B31. If your [business intelligence team](/services/business-intelligence/) reconciles several systems, agree on the [reporting definitions](/blog/business-intelligence-basics/) before automating the calculation.
 
-Use the [purchase event walkthrough](/blog/ga4-ecommerce-event-validation/) to follow a test order and compare the recorded value with the receipt. Check how shipping, tax, discounts and later refunds are treated. [Google’s Target ROAS guidance](https://support.google.com/google-ads/answer/6268637?hl=en) explains how that value affects bidding. I wouldn’t copy our 478% into a campaign without matching the numbers first.
+## 6. Calculate break-even ROAS and the return you need
 
-Could you go lower? Give up the entire $12 allowance and the media limit becomes $30. That’s about **2.87 times** on $86. You’ve covered the $50 order cost and $6 in other acquisition expenses. There’s now nothing left from that order toward rent, salaries or profit.
+![A $90 merchandise purchase on the phone sits beside the $86 retained average after refunds and shipping.](/media/order-acquisition/06-compare-roas.webp)
 
-## Try the promotion before you pay for it
+Ask the person managing the account to show you the conversion action and the value it receives. Follow the [GA4 purchase walkthrough](/blog/ga4-ecommerce-event-validation/) for the store event. Check the Ads action separately. The [measurement guides](/blog/category/business-intelligence/) cover the tracking checks if the records disagree. An integration can send the discounted merchandise total while your store report includes shipping, tax and later refunds.
 
-Open the downside example in the [calculator](/downloads/order-acquisition-calculator.xlsx). Leave the other inputs alone and try these changes one at a time.
+In our example each checkout sends $90 of merchandise. Across the original 100 orders we ultimately retain $86 per order on average. The $86 isn’t what order 1042 paid. It’s the outcome across the entire group.
 
-| What you change | New limit for ads |
-| --- | ---: |
-| Keep the original basket | $18 |
-| Give another $5 off | $13 |
-| Add $4 in refunds and $1 in return handling | $13 |
-| Give another $5 off and pay $2 more for delivery | $11 |
+Return on ad spend, or ROAS, is the chosen purchase value divided by ad spend. Use the same purchase population and dates on both sides. Here we assume full credit for these 100 purchases solely to make the arithmetic visible.
 
-Now try the basket you expect people to buy. Maybe your bundle changes the product mix or pushes the box into a different shipping rate. If you’re launching a [Shopping campaign](/services/shopping-ads/), use the [Shopify launch checks](/blog/shopify-seo-launch-checklist/) to confirm that the price, product and checkout agree with the offer you just worked through.
+| Value basis | At the $18 media limit | At $30 in media |
+|---|---:|---:|
+| Retained average of $86 | 4.78× | 2.87× |
+| Discounted merchandise of $90 | 5.00× | 3.00× |
+| List price of $100, if mistakenly sent | 5.56× | 3.33× |
 
-Once you know how much you can spend on an order, [work backward to an affordable Google Shopping bid](/blog/google-shopping-item-bids/). You’ll need the clicks and purchases for the same products.
+The $30 in the last column comes from the $36 contribution less the $6 for creative and agency work. Spend all $30 and there’s nothing left for overhead or profit. I’d call that break-even before overhead. An ad buyer working to that target would have nothing left to put toward rent or payroll.
 
-## A twelve-point check before you raise the budget
+<!-- returns -->
 
-Bring the [worksheet](/downloads/order-acquisition-worksheet.pdf) to the meeting. Mark each line as you work through it. If something needs fixing, write down who’ll come back with the answer.
+A 4.78× target on a $90 value would imply about $18.83 per sale if achieved exactly. That’s roughly $83 beyond the allowance over 100 sales. Copying a sound calculation into the wrong column is enough to create the overrun.
+
+Read [Google’s explanation of Target ROAS](https://support.google.com/google-ads/answer/6268637?hl=en) before translating a ratio into a bidding setting. Check whether you send [conversion adjustments](https://support.google.com/google-ads/answer/7686280) after refunds. If values already reflect those reductions, don’t reduce them again. A target is an average objective. It won’t enforce a per-order spending cap.
+
+## 7. Price the promotion before it goes on the site
+
+![A $5 discount tag and a delivery tag hang from the same parcel.](/media/order-acquisition/07-promotion.webp)
+
+A week later the store owner asks about a $5 coupon. The carrier also wants another $2 because the promotional packaging pushes the parcel into a different rate. Put the actual packed box on the scales, measure it and ask for the rate to a ZIP code you regularly ship to.
+
+Open Downside test in Excel or use the calculator below. Enter only the changes from your starting figures. Keep everything else fixed long enough to see what that one decision costs.
+
+| Offer | Available for ads | Difference on 100 orders |
+|---|---:|---:|
+| Original | $18 | $0 |
+| Another $5 off | $13 | −$500 |
+| $4 more refunds and $1 more handling | $13 | −$500 |
+| $5 off and $2 more delivery | $11 | −$700 |
+
+<!-- offer -->
+
+The last row leaves $11. Keep paying $18 for a buyer and the store keeps $5. At the proposed $25, it loses $2 per order before fixed overhead. That’s why I’d take the packed box to the meeting.
+
+How many more orders would cover the difference? At $5 left per order, it would take 240 orders to match the original $1,200 contribution after acquisition. That assumes the cost per sale, fulfillment capacity and $6 allocation all stay constant. It also misses the owner’s $12 requirement on every order. It’s a useful question for a promotion forecast, and a poor reason to waive the requirement.
+
+Before changing a campaign, [check which products the clicks actually sold](/blog/google-shopping-ad-management-2026/). Then [work back to a Google Shopping bid](/blog/google-shopping-item-bids/) using the purchase rate for that same offer. Check the live price through checkout with the [Shopify launch checklist](/blog/shopify-seo-launch-checklist/).
+
+## 8. Decide who can approve the next dollar
+
+![An order review pad shows sales and costs checked, with returns still open.](/media/order-acquisition/08-sign-off.webp)
+
+Bring the worksheet to the budget meeting. The final page has a place to record each decision. For a fix, write down the missing evidence, the person responsible and when they’ll have it. If a line doesn’t apply, record why.
 
 1. **Scope.** Which dates, currency, time zone, orders and customers are in the calculation?
 2. **Order quality.** Did you remove tests and duplicates, and account for cancellations, unpaid orders and their costs?
@@ -870,10 +1142,12 @@ Bring the [worksheet](/downloads/order-acquisition-worksheet.pdf) to the meeting
 11. **Downside.** Does the offer still work if delivery or returns cost more? When would you stop?
 12. **Ownership.** Who checks the numbers each week and again after returns close?
 
-Start below the limit. If a new offer has you estimating a few numbers, mark them on the sheet and choose a date to swap them for the actual bills and refunds.
+For the kettle, my note to the ad manager would read like this.
 
-If you’re happy to lose money on a first order because customers come back, bring the repeat orders, their costs and the time it took to earn the money back. Agree on the cash you’re willing to risk and how long you’ll wait.
+> Keep the existing offer below $18 in media per paid first order. Use $16 while the inventory credit is unverified. Hold the $25 proposal. Before the coupon goes live, get a packed shipping quote and recalculate the limit.
 
-Otherwise, give your ad manager the number that works on the first box you ship. In our little store, I’d bring the $18 limit and the proposed $25 spend to the same meeting. We’ve got seven dollars to find before we order more boxes.`,
+Set a date to replace estimates with invoices and a second date after the return window. Save the old calculation beside the new one. Circle the first figure that changed and see what it did to the $18.
+
+If somebody expects a second purchase to make up the difference, ask them to pull the last group of first-time buyers. Count how many came back, how long it took and how much those repeat orders left after costs. Include the customers who never ordered again. Until we have that answer, I’d price the ad on the kettle we shipped.`,
 }
 ];

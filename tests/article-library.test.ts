@@ -63,4 +63,12 @@ test('the Apps guide has a complete exercise and two linked references',()=>{
   assert.ok(rows.slice(1).every(row=>row[7]===''));
   assert.ok(rows.some(row=>row[5]==='Locked gate'));
   assert.ok(rows.some(row=>row[0]==='Your test'));
+  const checks = (id: string) => rows.filter(row=>row[1]===id).map(row=>row[6]);
+  assert.deepEqual(checks('V-101').slice(-3), [
+    'One review item and no billing entry', 'One billing reference recorded', 'One entry with the same reference',
+  ]);
+  for (const id of ['V-101','V-102','V-103','V-104','V-105']) {
+    assert.ok(guide.markdown.includes(id) && checks(id).length, id);
+  }
+  assert.ok(checks('V-104').includes('History preserved and billing still on hold'));
 });

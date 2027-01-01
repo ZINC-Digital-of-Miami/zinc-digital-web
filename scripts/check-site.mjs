@@ -32,7 +32,9 @@ const managementTools = await readFile(path.join(distDir,managementFile),'utf8')
 check(managementTools.includes('noindex,nofollow') && (managementTools.match(/<form id=/g)||[]).length===3, 'missing offline Shopping management calculators');
 const calculator = await readFile(path.join(distDir,calculatorFile),'utf8');
 check(calculator.includes('noindex,nofollow') && (calculator.match(/<form id=/g)||[]).length===3, 'missing offline Shopping calculators');
-const htmlFiles = (await readdir(distDir, { recursive: true })).filter((e) => e.endsWith('.html') && e!==calculatorFile && e!==managementFile).sort();
+const guideConfigs = JSON.parse(await readFile('src/data/interactive-guides.json', 'utf8'));
+const toolsFiles = new Set(Object.values(guideConfigs).map(g => 'downloads/'+g.key+'-tools.html'));
+const htmlFiles = (await readdir(distDir, { recursive: true })).filter((e) => e.endsWith('.html') && e!==calculatorFile && e!==managementFile && !toolsFiles.has(e)).sort();
 check(htmlFiles.length > 0, 'dist/ contains no built HTML files — run npm run build first');
 const pages = [];
 for (const rel of htmlFiles) pages.push({ rel, html: await readFile(path.join(distDir, rel), 'utf8') });
@@ -389,6 +391,15 @@ check(await exists(path.join(distDir,'downloads','service-visit-workflow.csv')) 
 const managementGuide=pages.find(p=>p.rel==='blog/google-shopping-ad-management-2026/index.html')?.html || '';
 check(managementGuide.includes('/'+managementFile) && managementGuide.includes('/downloads/shopping-management-review.pdf'), 'Shopping management guide lacks its downloads');
 check(['unit','mix','change'].every(id=>managementGuide.includes('<form id="'+id+'"')), 'Shopping management guide lacks a calculator');
+for (const [slug, {key, forms}] of Object.entries(guideConfigs)) {
+  const file = 'downloads/' + key + '-tools.html';
+  const offline = await readFile(path.join(distDir, file), 'utf8');
+  const script = await readFile(path.join(distDir,'media',key+'-tools.js'), 'utf8');
+  const guide = pages.find(p=>p.rel==='blog/'+slug+'/index.html')?.html || '';
+  check(offline.includes('noindex,nofollow') && offline.includes('<script>'+script+'</script>'), 'Invalid offline tools for '+slug);
+  check(guide.includes('/'+file) && guide.includes('/media/'+key+'-tools.js'), 'Missing calculator links for '+slug);
+  for (const id of forms) check([guide,offline].every(s=>s.includes('<form id="'+id+'"')), 'Missing '+id+' form for '+slug);
+}
 const articleSocialImages = new Set();
 for (const s of POST_SLUGS) {
   const p = pages.find((x) => x.rel === 'blog/' + s + '/index.html');

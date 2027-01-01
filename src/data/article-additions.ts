@@ -22,27 +22,71 @@ export const articleAdditions: AddedArticle[] = [
     slug: 'ga4-ecommerce-event-validation',
     primaryService: 'business-intelligence',
     title: 'GA4 Ecommerce Event Validation: Trace the Order',
-    description: 'Validate GA4 ecommerce events from product view to purchase. Check item data, transaction IDs, value, consent and reporting against a controlled order.',
+    description: "Verify a GA4 purchase from checkout to processed data. Test item quantities, discounts, consent, duplicate tags and partial refunds with a two-bag example.",
     keywords: ['GA4 ecommerce event validation', 'GA4 purchase event', 'ecommerce analytics', 'transaction ID', 'DebugView'],
     authorName: 'Kirk Musick, MS, MBA',
     authorId: 1,
     layer: 'Intelligence',
     related: ['business-intelligence', 'shopify'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2026-12-12T13:42:18Z',
+    modifiedGmt: '2027-01-01T14:44:20Z',
     markdown: `Your customer pays $70. Google Analytics 4 records a purchase value of $60. Before anyone “fixes” the missing $10, pull the order.
 
 In this example, the customer bought two bags at $30 each. Shipping was $6 and tax was $4. Both systems have the right number. If your tag sent $70 as the merchandise value and also reported shipping and tax separately, you have a measurement problem.
 
-![The two bags cost $60. Shipping adds $6 and tax adds $4, bringing the amount paid to $70.](/media/blog-review/purchase-value-map.svg)
+Keep the receipt. We’ll need it again when one of the bags comes back. The order, prices and IDs are fictional. The procedure is for a website using GA4. Use the [order test log](/downloads/ga4-order-test.csv) for individual attempts, the [six-page audit worksheet](/downloads/ga4-order-audit.pdf) for the investigation and the [offline calculators](/downloads/ecommerce-events-tools.html) if you want to check the amounts away from this page.
 
-## Work out the expected purchase before you open GA4
+## 1. Write the expected purchase before opening Analytics
 
-Start with an order you have permission to place and can identify in the store. Agree with the person responsible for the books on how to handle the order and any refund. Keep customer details out of the test record.
+![The receipt for two black bags shows $60 of merchandise, $6 shipping and $4 tax.](/media/ecommerce-events/01-receipt.webp)
 
-According to Google’s [purchase event reference](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#purchase), **value** is the sum of each item’s price multiplied by its quantity. Use the discounted unit price when a discount applies. Send the currency with the value, put shipping and tax in their own fields and use a unique **transaction_id** to identify the purchase.
+Choose a test you’re authorized to perform. Agree with the store manager on the checkout route, payment method, fulfillment hold, refund and how to identify the order in commercial reports. Use a test environment where possible. If the integration behaves differently there, note exactly which part you still need to verify.
 
-Here’s what to look for in the event from the bag order. The example shows the event name and its fields together so you can compare them with the receipt. Your store’s integration determines how to send them.
+Ask for the property name and ID, web stream, measurement ID, storefront, checkout domain, store time zone and reporting currency. Write them down before you start. A perfectly configured tag sending a purchase to last year’s property can keep two people busy for an afternoon.
+
+Use a private test identifier that contains no name, address or email. The example ID is TEST-1001. Your store should supply a unique ID for each real transaction. Don’t reuse the example across checkouts.
+
+| Evidence | Store receipt | GA4 purchase field |
+|---|---:|---|
+| Black day bag | $30 each | item_id BAG-BLK, price 30 |
+| Quantity | 2 | quantity 2 |
+| Merchandise | $60 | value 60 |
+| Delivery | $6 | shipping 6 |
+| Tax | $4 | tax 4 |
+| Paid | $70 | Reconcile to the receipt separately |
+
+Read [Google’s purchase event specification](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#purchase) with the receipt in front of you. For this event, multiply the discounted unit price by the quantity for each item and add those amounts. Shipping and tax have their own fields. Send the currency with the value.
+
+<!-- receipt -->
+
+Change the observed purchase value from $60 to $70. The difference is exactly the sum of shipping and tax. I’d now ask the developer to show me the variable supplying the total. The arithmetic tells you where to look. It can’t tell you which integration sent the wrong field.
+
+Reset the form. For the discount test, put $5 in the discount box and $50 in the observed value. A separate purchase with two $25 bags should send $50. If you received $40, check whether somebody deducted the coupon from prices that were already discounted. Use the actual tax and shipping on that new receipt when checking the total paid. When you’re done, select **Reset step 1** to return to TEST-1001.
+
+![Two $30 bags make $60 of merchandise. Delivery and tax bring the receipt to $70.](/media/blog-review/purchase-value-map.svg)
+
+## 2. Find the first event that disagrees with the cart
+
+![The cart shows product BAG-BLK with a quantity of two.](/media/ecommerce-events/02-items.webp)
+
+Ask who sends each event. A storefront integration might send the product view, a tag container might send the cart and a checkout extension might send the purchase. Put the responsible system beside each row. If the storefront team and the person who runs the tag container both claim the purchase, ask each to show you the submission for the same order.
+
+Start with an empty cart. Select the black bag, add one, then change the quantity to two. Stop before you pay. Use [Google’s ecommerce implementation guide](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce) to compare the actions with the events the store has agreed to collect.
+
+| Action | Event to inspect | What I’d look for |
+|---|---|---|
+| Open the black option | view_item | ID for the selected variant and its displayed price |
+| Add one bag | add_to_cart | One unit added, not the whole catalogue |
+| Increase to two | add_to_cart if the integration records the extra unit | One additional unit for this action |
+| Open the basket | view_cart if implemented | Two units now in the basket |
+| Begin checkout | begin_checkout | The current basket, currency and correct item value |
+| Complete an accepted order | purchase | One transaction ID and the final paid items |
+
+There’s a useful distinction in the third row. Adding the second bag changes the cart by one. By checkout, the basket holds two bags. Compare the quantity for each action with what the event represents. A quantity of two on that second add would tell you the shopper had added three bags in all.
+
+In a separate cart, change the selection to another color and back. Check the ID, price and name together. If the image changes while the ID stays on the first variant, you’ve found a problem before payment. Capture the step that produced it and the last step that worked.
+
+Here’s the purchase we expect in the full-price example. It’s a comparison record showing the event name and fields together. The exact wrapper depends on how your site sends events.
 
 \`\`\`json
 {
@@ -53,44 +97,108 @@ Here’s what to look for in the event from the bag order. The example shows the
   "shipping": 6,
   "tax": 4,
   "items": [
-    { "item_id": "BAG-BLK", "item_name": "Black day bag", "price": 30, "quantity": 2 }
+    {
+      "item_id": "BAG-BLK",
+      "item_name": "Black day bag",
+      "price": 30,
+      "quantity": 2
+    }
   ]
 }
 \`\`\`
 
-Copy the order ID, expected quantities and amounts into the [order test sheet](/downloads/ga4-order-test.csv). Leave the observed values blank until you’ve seen what the store sends. A spreadsheet that agrees with itself has passed a very limited test.
+There’s one item row because the two bags are identical. Run a second test with two different items. For example, use one $30 bag and one $12 pouch. Expect two item IDs, one unit each and $42 of merchandise before shipping and tax. A tag that only reads the first row can pass the first test.
 
-## Follow the order through checkout
+## 3. Observe the purchase on the right device
 
-Have the person who maintains tracking join you. You’ll need access to the right Analytics property and a device you can use for the test. Match your store’s actions to the events in Google’s [ecommerce guide](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce). Agree on what should trigger each event and which integration sends it.
+![A test session shows view_item, add_to_cart and purchase as separate events.](/media/ecommerce-events/03-debugview.webp)
 
-1. Connect the site through Google Tag Assistant, or use Preview in Tag Manager. Follow the [DebugView instructions](https://support.google.com/analytics/answer/7201382?hl=en) for your own device. In Analytics, open **Admin → Data display → DebugView** and select that device.
-2. In the connected tab, select a variant, add it to the cart, change the quantity and start checkout. Pause after each action to check the event. Watch the item ID and quantity. A cart that displays two bags can still send the original quantity of one.
-3. Complete the purchase. Open the purchase event, match the transaction ID to the order and compare the **items** list, currency, value, tax and shipping with your calculations.
+Connect Tag Assistant to the approved test site or use Preview in Google Tag Manager. In the Analytics property, open Admin, then Data display and DebugView. Follow [Google’s DebugView instructions](https://support.google.com/analytics/answer/7201382?hl=en) and select the device you’re using. If several people are testing, do one distinctive action and confirm it appears at the time you expect.
 
-If the event is missing, check the property, browser tab, device and consent choice first. Privacy settings or denied Analytics consent can keep events out of DebugView. Record that limit and check the consent implementation with the person who manages it. Keep the visitor’s choice intact. Installing another purchase tag at this point risks sending two events when consent is granted.
+Start a row in your log. Record the device, route, consent choice, test time and effective stream. Keep customer information out of notes and screenshots. A transaction ID is enough to find the restricted order record again.
 
-## Try to break the result
+1. Walk the product and cart actions from step 2. Open the individual events. Compare the item details at the point they change.
+2. Start checkout. Watch what happens when the domain or payment interface changes. Confirm you’re still observing the intended implementation. Record the last visible event before any gap.
+3. Complete the authorized payment. Open the store order first. Check that the payment status meets your agreed definition of a purchase.
+4. In the preview session, inspect the event that caused the purchase tag to run. Compare its input with the values the tag actually sent. A correctly populated cart can still feed a tag configured to read the wrong variable.
+5. Open the purchase in DebugView. Compare transaction ID, currency, value, shipping, tax and the items available for inspection. If a field isn’t visible at that stage, use the authorized tag diagnostics to check it and mark the source of your observation.
 
-Reload the confirmation page before leaving it. A reload should never create a new order. Check the actual submissions as well as the transaction ID. A store integration and a custom tag can both send a purchase even when the report shows only one.
+If you’re looking at an empty timeline, pause. Check the property, stream, tab and device. Then look at the consent state. Depending on the implementation, denied consent or privacy controls can keep the event out of DebugView. Record what you can establish and respect the visitor’s choice. A missing observation doesn’t establish a missing payment.
 
-| Test using the example order | Expected result | Where to look if it fails |
-| --- | --- | --- |
-| Original checkout | Two $30 bags, $60 value, $6 shipping, $4 tax | Check which order total supplies the value |
-| Separate order with $5 off each bag | Two $25 bags and $50 value | Check whether a discount was subtracted twice |
-| Confirmation page reload | Same order ID and no new purchase submission | Look for another sender or a trigger tied to a page load |
-| Refund of one full-price bag | Original transaction ID, one refunded item, $30 merchandise refund | Compare the refund record with the item details sent |
-| Declined payment | No completed purchase | Check whether the tag fires on the payment button |
+Test the consent paths separately with the person who operates the consent system. Document what the approved implementation is expected to do under each choice. If you can’t observe a particular event, leave that result unresolved. Adding another purchase tag because the screen was blank is a good way to create tomorrow’s duplicate.
 
-Repeat the test with multiple products and any accelerated checkout you offer. A purchase that works on the standard route tells you very little about a route that skips it. Google’s [implementation examples](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce) cover both purchase and refund events.
+## 4. Separate a second submission from a second sale
 
-Close the test session. If the developer added **debug_mode** manually, remove that parameter. Setting it to false leaves debugging enabled.
+![Two receipts carrying TEST-1001 illustrate why the transaction ID needs to be checked before counting sales.](/media/ecommerce-events/04-duplicates.webp)
 
-## Reconcile the transaction that made it into the report
+Leave the confirmation tab open. Write down how many accepted orders the store has, how many purchase submissions you observed and which ID each submission carried. Now reload the page. Check all three figures again.
 
-Once GA4 has processed the data, find the test transaction in the same property. Check the reporting dates, currency and definition of revenue. Record the result alongside the observed event and account for any filters, consent gaps or later refunds. Keep test orders out of your commercial analysis.
+Suppose the store still has one order, the preview shows two purchase sends and both carry TEST-1001. The processed report might show one purchase. [Google describes transaction ID deduplication](https://support.google.com/analytics/answer/12313109?hl=en) for web purchases. That protection can hide a second sender from somebody who only looks at the report.
 
-Repeat this check after [changes to your Shopify store](/services/shopify/). If the order and the processed merchandise value agree but two channels both claim the sale, you have a [channel attribution question](/blog/seven-digital-channels-which-to-skip/). Settle how you assign credit before the next [business intelligence report](/services/business-intelligence/) drives a budget decision. Leave the $60 alone.`,
+I’d ask the person who maintains tracking to compare the time and source of both submissions. If one came from a native integration and one from a custom tag, trace the values in both before deciding which should remain. A sender can also supply another destination the store relies on. Record that dependency and the rollback plan before changing anything.
+
+| What you observe | What to test next |
+|---|---|
+| Two sends on the first confirmation | Compare the native integration, container and any server-side sender |
+| A second send only on reload | Check whether a page view triggers purchase again |
+| Same paid order, new ID after refresh | Find where the ID is generated and compare it with the store record |
+| Different orders with one reused ID | Inspect the actual order ID supplied to the tag on both checkouts |
+| Purchase before payment succeeds | Compare the trigger time with the payment acceptance record |
+| Standard checkout works, accelerated checkout doesn’t | Follow the alternate route from its first different step |
+
+Use the store’s approved test payment method to exercise a decline. Expect no completed purchase. If the customer can retry, follow a successful retry too. You want one accepted order with the final ID. Check the handoff back from the payment provider, then repeat the test after the change with a fresh ID.
+
+When you finish the debug session, disconnect Preview. If a developer added **debug_mode** manually, Google specifies removing the parameter. Setting it to false leaves debugging enabled. Record when the test finished so you can identify the right rows later.
+
+## 5. Return one bag and follow the money back
+
+![One black bag is packed for return with a $30 refund tag. The other stays with the buyer.](/media/ecommerce-events/05-refund.webp)
+
+Open the original order with the store manager. Confirm which unit is coming back, what will happen to shipping and tax, and who will authorize the credit. For the exercise we’re refunding $30 in merchandise. We’ll use the actual credit memo to account for anything else.
+
+Start by comparing three records. The return request tells you what the customer wants to send back. A warehouse receipt tells you what arrived. A refund tells you what the store credited. The dates and quantities can differ.
+
+Find out what sends the GA4 refund event. Some teams discover at this point that they have a purchase integration and no agreed route for refunds. Ask for the expected sender and timing. If processing happens later on a server, a browser session alone won’t establish whether the refund went through.
+
+For a partial refund, follow [Google’s refund example](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce). Use the original TEST-1001 transaction ID and identify the refunded item. In this case it’s BAG-BLK, quantity one at $30. The value for refunded merchandise is 30 in USD. Check any refunded shipping and tax against the corresponding amounts separately.
+
+Before you enter the refund, check the price in step 1. If the discount is still there, select **Reset step 1**. You should see two $30 bags and a $60 purchase value.
+
+<!-- refund -->
+
+The original purchase stays at $60. The merchandise refund is $30. That leaves $30 of merchandise after the refund. If the store also returned $2 of tax, the credit would total $32 while the merchandise refund would still be $30.
+
+In step 5 try refunding both units and enter $60 as the observed merchandise credit. Then change the quantity to three. A check that allows you to refund more units than you bought needs attention before you rely on it. For repeated partial credits, sum earlier refunded units by transaction and item. Make sure the current credit hasn’t already been included in that total.
+
+In the log, keep a separate row for the refund and record the date it was issued. A purchase made on the last day of a month and a refund issued the next morning won’t both appear in a report limited to the first month.
+
+## 6. Find the transaction in processed data
+
+![A store and GA4 comparison shows $60 of merchandise on each side before the refund.](/media/ecommerce-events/06-reconcile.webp)
+
+Before searching for the order, ask whether you should expect it to appear. An active [developer traffic exclusion](https://support.google.com/analytics/answer/13296662?hl=en) can keep debug activity out of processed reports. If the test was deliberately excluded, mark the reason. Arrange a permitted reporting check in a suitable property or use an authorized existing transaction. Keep the filter in place.
+
+Google’s [data freshness guidance](https://support.google.com/analytics/answer/11198161?hl=en) says processing can take 24 to 48 hours. Record when you looked and when you’ll check again. Don’t use a still-changing intraday total to overrule a completed receipt.
+
+1. Confirm property, time zone, reporting currency and the dates covering the purchase. For the refund check, extend the range to include its processing date.
+2. In Explore, start a [free-form exploration](https://support.google.com/analytics/answer/9327972?hl=en). Import **Transaction ID**, put it in Rows and filter to TEST-1001. In Values, start with **Ecommerce purchases**. For this web order you’re looking for one purchase, even though there were two bags. Add **Gross purchase revenue** to check the $60 purchase value before refunds. Use [Google’s metric definitions](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema) to check what each column includes.
+3. Examine the items separately. Use the [Ecommerce purchases report](https://support.google.com/analytics/answer/12924131?hl=en) or a compatible item-level exploration to look for BAG-BLK. For this order, **Items purchased** should be two, **Gross item revenue** $60 and **Item revenue** $30 after the one-bag refund has been processed. Isolate the test order before you compare those amounts. If you can’t combine Item ID and Transaction ID in your report, a storewide total for BAG-BLK won’t prove what happened on this receipt. Use a test property with the order isolated or mark the item check unresolved.
+4. Record whether the metric is before or after refunds. Compare merchandise with merchandise in one currency. If your report converts currency, document the basis or use a suitable source-currency export before comparing amounts.
+5. For a wider check, export the in-scope paid orders and the observed transaction rows. Group each side by ID, preserve the original rows and compare the lists both ways. Keep unmatched orders, unexpected IDs and amount differences separate.
+
+<!-- reconcile -->
+
+Try our sample batch. The store has 20 distinct eligible orders. GA4 has 19 distinct IDs. Eighteen appear on both lists. That leaves two store orders to investigate and one extra ID in Analytics. Subtracting 19 from 20 would have sent you looking for one problem.
+
+To find all three in Excel, put the 20 store IDs in A2 through A21 and the 19 Analytics IDs in B2 through B20 as text. In C2, enter \`=COUNTIF($B$2:$B$20,A2)\` and fill down through row 21. A zero marks a store order missing from Analytics. In D2, use \`=COUNTIF($A$2:$A$21,B2)\` through row 20 for the reverse check. This shortcut assumes simple IDs like TEST-1001. COUNTIF ignores case and treats question marks and asterisks as wildcards. Use an exact, case-sensitive comparison if your IDs require it.
+
+Even matching counts can disguise errors. If one $60 order is recorded as $70 and a second $60 order is recorded as $50, both totals are $120. Compare each ID before you sign off on the total. Keep the absolute differences alongside the signed ones if you’re building a [reconciliation report](/services/business-intelligence/).
+
+Repeat the failed route after the fix. Keep the original observation, the change, a new order ID and the processed result together. Run the same tests after [storefront or checkout changes](/blog/shopify-seo-launch-checklist/). If the amounts agree and two platforms still claim the order, look at [how you assign channel credit](/blog/seven-digital-channels-which-to-skip/) before changing the purchase event.
+
+The [order-cost guide](/blog/what-can-you-afford-to-spend-on-an-order/) takes you from reported merchandise to what the business kept. For more checks, see the [measurement guides](/blog/category/business-intelligence/).
+
+My last entry for TEST-1001 would read “Customer paid $70. Purchase value $60. One bag refunded for $30. Net merchandise $30.” Add the report date and the evidence for each number.`,
   },
   {
     id: 90002,
