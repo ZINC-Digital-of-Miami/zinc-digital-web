@@ -6450,7 +6450,7 @@
    "how-long-seo-actually-takes": "How Long Does SEO Take? Track Work and Evidence",
    "search-console-query-page-review": "Search Console Query and Page Review: A Routine",
    "shopify-product-page-seo": "Shopify Product Page SEO: An Editing Checklist",
-   "three-years-of-algorithm-updates-what-moved-rankings": "Google Algorithm Update History, 2023–2026",
+   "three-years-of-algorithm-updates-what-moved-rankings": "Selected Google Algorithm Updates, 2023–2026",
    "merchant-center-basics": "Merchant Center Basics: A Reliable Product Feed",
    "google-shopping-item-bids": "How to cut Google Shopping costs product by product",
    "paid-media-landing-page-checklist": "Paid Media Landing Page Checklist: Test the Path",
@@ -6465,16 +6465,42 @@
   "primaryKeywordChanges": {
    "shopify-google-merchant-center-checklist": "Shopify Google Merchant Center",
    "google-search-console-the-operators-guide": "how to use Google Search Console",
-   "ai-search-results-and-generative-search-optimization": "AI search visibility",
    "content-refresh-review": "content refresh",
    "how-long-seo-actually-takes": "how long does SEO take",
    "three-years-of-algorithm-updates-what-moved-rankings": "Google algorithm update history",
    "shopify-seo-launch-checklist": "Shopify SEO checklist"
   },
-  "unchanged": "All other posts, the 11 service pages and the 17 case studies keep their current target and title. Their titles already carry the target phrase and were within the length rule.",
+  "unchanged": "40 of 47 posts keep their primary keyword. The other 5 service pages keep title and target. No case study was re-targeted: each was searched by its own page title, which is a brand search and gives no target.",
   "open": [
    "/blog/google-shopping-ad-management-2026/ and /services/shopping-ads/ still share the target \"Google Shopping management\".",
-   "/blog/how-to-read-a-google-algorithm-update/ keeps \"Google algorithm updates\"; the 2023–2026 record post moved to \"Google algorithm update history\"."
-  ]
+   "/blog/how-to-read-a-google-algorithm-update/ keeps \"Google algorithm updates\"; the 2023–2026 record post moved to \"Google algorithm update history\".",
+   "Case studies and the 40 unchanged posts have not been re-targeted. Search volumes were not refreshed; the November estimates in src/data/seo-review-research.ts are past their 30-day limit."
+  ],
+  "primaryKeywordSupport": "Three of the six are the nearest wording on the results page, not an exact phrase seen there: \"Shopify Google Merchant Center\", \"how to use Google Search Console\", \"Google algorithm update history\".",
+  "servicePages": {
+   "titles": {
+    "/services/ai-search-optimization/": "AI Search Optimization Services",
+    "/services/social-ads/": "Meta Ads & Paid Social Management"
+   },
+   "descriptionsNowCarryingTheTarget": [
+    "/services/shopify/",
+    "/services/web-design/",
+    "/services/apps/",
+    "/services/google-search-ads/",
+    "/services/social-ads/",
+    "/services/tiktok-ads/"
+   ],
+   "descriptionsShortened": [
+    "/services/local-seo/",
+    "/services/ai-search-optimization/"
+   ]
+  },
+  "otherPages": {
+   "/work/general-shale/": "description shortened",
+   "/blog/category/shopify/": "description shortened",
+   "/blog/category/*": "title suffix shortened",
+   "/locations/panama-city/": "title shortened",
+   "/privacy/": "title lengthened"
+  }
  }
 }

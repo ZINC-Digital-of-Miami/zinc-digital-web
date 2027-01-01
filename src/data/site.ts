@@ -276,7 +276,7 @@ export const routes: Route[] = [
   ...services.map(s=>route('/blog/category/'+s.slug+'/', 'blog', s.title+' articles', {blogCategory:s.slug,metaTitle:s.title+' Articles and Guides',metaDescription:categoryEditorial[s.slug].description})),
   ...posts.map((p) => route('/blog/' + p.slug + '/', 'article', p.title, { slug: p.slug, layer: p.layer, published: p.date, modified:p.modifiedGmt, metaTitle: articleEditorial[p.slug]?.title, metaDescription: articleEditorial[p.slug]?.description })),
   ...authors.map(a => route(authorPath(a.id), 'author', a.name, {slug:a.id,metaTitle:'Articles by '+a.schemaName,metaDescription:a.bio})),
-  route('/privacy/', 'privacy', 'Privacy Policy', {metaTitle:'Privacy Policy · ZINC Digital'}),
+  route('/privacy/', 'privacy', 'Privacy Policy', {metaTitle:'Privacy Policy for zincdigital.co'}),
   route('/terms/', 'terms', 'Terms & Conditions'),
 ];
 export const notFoundRoute: Route = { path: '/404/', template: '404', title: 'Page not found' };
