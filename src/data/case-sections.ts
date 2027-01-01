@@ -71,10 +71,10 @@ export const caseSections: Record<string, { accent: string; sections: CaseSectio
       { k: 'ss-contact', label: 'Contact', text: 'Phone, email and the street address come before the form.', alt: 'Contact page with phone, email, street address and the start of an inquiry form', span: 12 } ] },
   ] },
   'zinc-fusion-v16': { accent: '#32c5c8', sections: [
-    { type: 'gallery', id: 'forecast-views', kick: 'Forecast / Design and development', title: 'Buy now,\nor wait?', intro: 'Three views work on that question over 30, 90 and 180 days. All prices, odds, dates and buying calls have been removed.', band: 'dark', items: [
-      { k: 'fusion-gauge', label: 'The buying gauge', text: 'Design draft. Five bands run from hold off to buy ahead.', alt: 'Buying gauge with bands for hold off, buy later, buy as usual, buy sooner and buy ahead; figures removed', span: 8 },
-      { k: 'fusion-range', label: 'Where the price could settle', text: 'Design draft. Stress, expected and unlikely levels for each horizon.', alt: 'Chart of stress, expected and unlikely price levels at 30, 90 and 180 days; figures removed', span: 4 },
-      { k: 'fusion-surface', label: 'The probability surface', text: 'June 2026 build. Brighter rows mark the more likely price zones at one, three and six months.', alt: 'Heat map of likely price zones at one, three and six months; prices removed', span: 12 } ] },
+    { type: 'gallery', id: 'forecast-views', kick: 'Forecast / Design and development', title: 'Buy now,\nor wait?', intro: 'Three views work on that question over 30, 90 and 180 days. The levels and shading shown here are placeholders, not forecasts.', band: 'dark', items: [
+      { k: 'fusion-gauge', label: 'The buying gauge', text: 'Design draft. Five bands run from hold off to buy ahead. Needles removed.', alt: 'Buying gauge with bands for hold off, buy later, buy as usual, buy sooner and buy ahead; needles and figures removed', span: 8 },
+      { k: 'fusion-range', label: 'Where the price could settle', text: 'Design draft. Stress, expected and unlikely levels, with sample spacing.', alt: 'Chart of stress, expected and unlikely price levels at 30, 90 and 180 days; placeholder positions', span: 4 },
+      { k: 'fusion-surface', label: 'The probability surface', text: 'Brighter rows mark the more likely price zones at one, three and six months. Sample shading.', alt: 'Heat map of likely price zones at one, three and six months; placeholder shading', span: 12 } ] },
     { type: 'list', id: 'questions', kick: 'Pages / One question each', title: 'What each page\nhas to answer.', intro: 'A page earns its place by answering something a buyer would ask out loud.', groups: [
       { label: 'Strategy', items: ['Should I buy more soybean oil now, or wait?', 'What is at stake?'] },
       { label: 'Policy', items: ['Is a government action about to move my cost?'] },
