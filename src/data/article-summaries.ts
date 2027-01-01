@@ -44,7 +44,7 @@ export const articleSummaries: Record<string,string> = {
   "meta-ads-basics": "How many of those leads can you actually serve? Divide the spend by qualified inquiries as well as form submissions before deciding whether to buy more.",
   "ai-search-content-strategy": "Open the page cited in an AI answer and find the sentence that supports the claim. If an integration is unconfirmed, make the limitation clear where a buyer will see it.",
   "business-intelligence-basics": "Trace the difference back to order IDs. A refund processed this month can belong to an order placed last month. Agree on which date answers the question before changing the dashboard.",
-  "what-can-you-afford-to-spend-on-an-order": "A $100 kettle can afford $18 in advertising in this example. Follow the money through refunds and stock recovery, then check the $25 proposal against the amount the owner needs to keep.",
+  "what-can-you-afford-to-spend-on-an-order": "A $25 ad cost still leaves $5 on this $100 kettle. The owner needs $12. Trace the refunds, fees and stock that came back to see why the limit is $18 per first order.",
   "build-a-content-hub-people-can-use": "Choose a service and put the questions your customers ask beside the articles you already have. Give somebody your phone and see whether they can find the answer they need.",
   "wordpress-php-security-moving-to-astro": "Ask who maintains PHP today and who will test the forms after an update. We replaced WordPress at ZINC. If you keep it for editing behind Astro, that installation still needs looking after.",
 };

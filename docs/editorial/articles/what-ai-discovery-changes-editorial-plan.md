@@ -4,11 +4,11 @@ There’s just one thing you’d quite like to know before you agree to anything
 
 Imagine you’ve been asked to look after the blog for this kitchen showroom. You’ve a free Tuesday in the diary and a piece on kitchen trends pencilled in. Then you discover that the showroom’s installation page says the team will ‘take care of everything’.
 
-Suppose an AI answer quotes the showroom and tells your prospective customer that the fitter will arrange the plumbing. You know it depends on the quotation. Where, on the showroom’s website, could anybody find that out?
+A customer has just rung to ask why there’s no plumber on her quotation. She’d asked an AI search service and it told her the showroom arranged everything. You know it depends on the quotation. Where, on the showroom’s website, could she have found that out?
 
 I think we’ve found a better use for Tuesday.
 
-Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) and the [six-page worksheet](/downloads/editorial-plan-review.pdf). There are [two offline calculators](/downloads/editorial-plan-tools.html) for the figures we’ll come to. You can use them here as well. Bring one service page, a question somebody asked the business and the name of the person who could give you a straight answer.
+Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) and the [six-page worksheet](/downloads/editorial-plan-review.pdf). The [two calculators](/downloads/editorial-plan-tools.html) work here and offline. Bring one service page, a question somebody asked the business and the name of the person who could give you a straight answer.
 
 Our kitchen showroom is fictional. You can do this with a delivery, a first appointment or an awkward bit of a quotation. Choose something a customer needs to arrange, preferably before they part with any money.
 
@@ -22,7 +22,7 @@ Suppose the first answer is, ‘She was worried about disruption.’ Write it do
 
 Take the identifying details out of your notes. Leave in the circumstances that change the answer. A family planning a few meals out has a different problem from somebody who needs a working sink every day.
 
-I’d sort the first few notes according to who can answer the question.
+I’d start a short list beside the telephone.
 
 | What somebody asks | What they need to decide | Where I’d look first |
 |---|---|---|
@@ -155,6 +155,6 @@ Here’s how I’d use the next appointment in the diary.
 | Families understand the arrangements and want help preparing | Brief the practical preparation article |
 | Too few comparable enquiries have come in | Keep the notes, agree a later review and deal with any factual error now |
 
-Keep the [AI search guides](/blog/category/ai-search-optimization/) beside the register. For a wider [review of search visibility](/services/ai-search-optimization/), bring one actual question and the pages you’ve checked. Include the date of the last change so you know which version you’re looking at.
+If the same promise keeps turning up elsewhere, take the question, the dated examples and the pages you checked to your next [search visibility review](/services/ai-search-optimization/). The [AI search guides](/blog/category/ai-search-optimization/) cover the other places to look.
 
 And if I were the customer, I’d have one last question for the showroom. ‘When the old sink comes out on Tuesday, where can I fill the kettle?’ I’d quite like to know that before Tuesday.

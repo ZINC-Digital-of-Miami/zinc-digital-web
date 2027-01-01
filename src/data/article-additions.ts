@@ -29,12 +29,12 @@ export const articleAdditions: AddedArticle[] = [
     layer: 'Intelligence',
     related: ['business-intelligence', 'shopify'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2027-01-01T12:25:14Z',
+    modifiedGmt: '2027-01-01T12:59:05Z',
     markdown: `Your customer pays $70. Google Analytics 4 records a purchase value of $60. Before anyone “fixes” the missing $10, pull the order.
 
 In this example, the customer bought two bags at $30 each. Shipping was $6 and tax was $4. Both systems have the right number. If your tag sent $70 as the merchandise value and also reported shipping and tax separately, you have a measurement problem.
 
-We’ll trace this order from the product page through checkout, send one bag back and look for both transactions in the processed reports. The order, prices and IDs are fictional. The procedure is for a website using GA4. Use the [order test log](/downloads/ga4-order-test.csv) for individual attempts, the [six-page audit worksheet](/downloads/ga4-order-audit.pdf) for the investigation and the [offline calculators](/downloads/ecommerce-events-tools.html) if you want to check the amounts away from this page.
+Keep the receipt. We’ll need it again when one of the bags comes back. The order, prices and IDs are fictional. The procedure is for a website using GA4. Use the [order test log](/downloads/ga4-order-test.csv) for individual attempts, the [six-page audit worksheet](/downloads/ga4-order-audit.pdf) for the investigation and the [offline calculators](/downloads/ecommerce-events-tools.html) if you want to check the amounts away from this page.
 
 ## 1. Write the expected purchase before opening Analytics
 
@@ -69,7 +69,7 @@ Reset the form. For the discount test, put $5 in the discount box and $50 in the
 
 ![The cart shows product BAG-BLK with a quantity of two.](/media/ecommerce-events/02-items.webp)
 
-Ask who sends each event. A storefront integration might send the product view, a tag container might send the cart and a checkout extension might send the purchase. Put the responsible system beside each row. If two people both say they own the purchase, leave room for two observations.
+Ask who sends each event. A storefront integration might send the product view, a tag container might send the cart and a checkout extension might send the purchase. Put the responsible system beside each row. If the storefront team and the person who runs the tag container both claim the purchase, ask each to show you the submission for the same order.
 
 Start with an empty cart. Select the black bag, add one, then change the quantity to two. Stop before you pay. Use [Google’s ecommerce implementation guide](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce) to compare the actions with the events the store has agreed to collect.
 
@@ -196,7 +196,7 @@ Repeat the failed route after the fix. Keep the original observation, the change
 
 The [order-cost guide](/blog/what-can-you-afford-to-spend-on-an-order/) takes you from reported merchandise to what the business kept. For more checks, see the [measurement guides](/blog/category/business-intelligence/).
 
-I’d close TEST-1001 with the original $70 receipt, the $60 purchase and the $30 merchandise refund on separate lines. Anyone who opens the record next month should be able to explain all three.`,
+My last entry for TEST-1001 would read “Customer paid $70. Purchase value $60. One bag refunded for $30. Net merchandise $30.” Add the report date and the evidence for each number. That’s what I’d want to find if the question came back at month end.`,
   },
   {
     id: 90002,

@@ -372,7 +372,7 @@ ZINC Digital audited the new campaign daily. For this article, we matched dated 
   layer: 'Build',
   related: ['apps', 'business-intelligence'],
   dateGmt: '2026-12-13T01:24:31Z',
-  modifiedGmt: '2027-01-01T12:25:14Z',
+  modifiedGmt: '2027-01-01T12:59:05Z',
   markdown: `The technician taps **Complete**. The visit disappears from the schedule. The customer calls the next morning to ask when somebody is coming.
 
 The gate was locked.
@@ -385,7 +385,7 @@ Open the [six-page service visit worksheet](/downloads/service-visit-acceptance.
 
 ![A clipboard for visit V-101 lists the service request and the need for access.](/media/service-visit/01-visit-boundary.webp)
 
-On a field service app our team built, technicians needed their assignments and the service history for the equipment in front of them. Supervisors needed to see what still required attention. They were looking at the same visit.
+On a field service app our team built, technicians needed to see their assignments and the service history for the equipment on site. Their supervisor needed a different answer from that same visit record. If the repair was still open, who was going back?
 
 For the rest of this exercise we’ll use a fictional maintenance call. Bring a blank work order, a copy of the schedule and a recent example of an unfinished job with the customer details removed. Ask the dispatcher, one technician and the person responsible for billing to sit down with you. Have each of them finish this sentence on their own.
 
@@ -501,7 +501,7 @@ The confirmation on the phone tells you nothing about that third entry. Open the
 
 Give somebody who missed the design meeting a clean copy of the test log. Ask them to run the same sequence with new IDs. For each row, write down the starting state, the person acting, what you expected, what actually happened and where another person can verify it. Keep failed observations when you retest. Add a dated row for the second attempt.
 
-Here’s a small release review I’d use with the owner. The numbers are illustrative. Agree on the cases and which failures would stop real work before anybody starts testing.
+Before the first test, ask the owner which mistakes would make them put the paper schedule back on the desk. I’d start with these six.
 
 | Test | Evidence required | Decision if it fails |
 |---|---|---|
@@ -514,7 +514,7 @@ Here’s a small release review I’d use with the owner. The numbers are illust
 
 <!-- coverage -->
 
-If ten cases passed, one failed and one hasn’t run, you’ve exercised eleven of twelve. Ten passed out of the twelve planned. The percentage won’t tell you whether the failed case sent two invoices. Read the failed row aloud and have the person who would deal with it decide what happens next.
+Suppose you plan to check those six cases on each of the two phone models the crew uses. That gives you 12 planned tests. Ten pass, one fails and one is still waiting for the second phone. You’ve run 11 tests and passed 10. I’d be far more interested in whether that one failure sent a second invoice. Read the failed row aloud and have the person who would deal with it decide what happens next.
 
 I’d leave automatic invoicing, route optimisation and a management dashboard out of this first [business app](/services/apps/). Collecting a signature belongs in it if the office cannot accept the work without one. The distinction comes from watching the handoff.
 
@@ -544,18 +544,18 @@ My last question for dispatch would be the one the customer asked the next morni
     "seo"
   ],
   "dateGmt": "2026-11-04T15:06:39Z",
-  modifiedGmt: '2027-01-01T12:25:14Z',
+  modifiedGmt: '2027-01-01T12:59:05Z',
   markdown: `The kitchen designer has made you a lovely little drawing. There’s a place for the coffee machine, a drawer for the baking trays and, rather miraculously, somewhere for all the lids.
 
 There’s just one thing you’d quite like to know before you agree to anything. How long will you be without a sink?
 
 Imagine you’ve been asked to look after the blog for this kitchen showroom. You’ve a free Tuesday in the diary and a piece on kitchen trends pencilled in. Then you discover that the showroom’s installation page says the team will ‘take care of everything’.
 
-Suppose an AI answer quotes the showroom and tells your prospective customer that the fitter will arrange the plumbing. You know it depends on the quotation. Where, on the showroom’s website, could anybody find that out?
+A customer has just rung to ask why there’s no plumber on her quotation. She’d asked an AI search service and it told her the showroom arranged everything. You know it depends on the quotation. Where, on the showroom’s website, could she have found that out?
 
 I think we’ve found a better use for Tuesday.
 
-Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) and the [six-page worksheet](/downloads/editorial-plan-review.pdf). There are [two offline calculators](/downloads/editorial-plan-tools.html) for the figures we’ll come to. You can use them here as well. Bring one service page, a question somebody asked the business and the name of the person who could give you a straight answer.
+Open the [editorial decision register](/downloads/ai-editorial-decision-register.csv) and the [six-page worksheet](/downloads/editorial-plan-review.pdf). The [two calculators](/downloads/editorial-plan-tools.html) work here and offline. Bring one service page, a question somebody asked the business and the name of the person who could give you a straight answer.
 
 Our kitchen showroom is fictional. You can do this with a delivery, a first appointment or an awkward bit of a quotation. Choose something a customer needs to arrange, preferably before they part with any money.
 
@@ -569,7 +569,7 @@ Suppose the first answer is, ‘She was worried about disruption.’ Write it do
 
 Take the identifying details out of your notes. Leave in the circumstances that change the answer. A family planning a few meals out has a different problem from somebody who needs a working sink every day.
 
-I’d sort the first few notes according to who can answer the question.
+I’d start a short list beside the telephone.
 
 | What somebody asks | What they need to decide | Where I’d look first |
 |---|---|---|
@@ -702,7 +702,7 @@ Here’s how I’d use the next appointment in the diary.
 | Families understand the arrangements and want help preparing | Brief the practical preparation article |
 | Too few comparable enquiries have come in | Keep the notes, agree a later review and deal with any factual error now |
 
-Keep the [AI search guides](/blog/category/ai-search-optimization/) beside the register. For a wider [review of search visibility](/services/ai-search-optimization/), bring one actual question and the pages you’ve checked. Include the date of the last change so you know which version you’re looking at.
+If the same promise keeps turning up elsewhere, take the question, the dated examples and the pages you checked to your next [search visibility review](/services/ai-search-optimization/). The [AI search guides](/blog/category/ai-search-optimization/) cover the other places to look.
 
 And if I were the customer, I’d have one last question for the showroom. ‘When the old sink comes out on Tuesday, where can I fill the kettle?’ I’d quite like to know that before Tuesday.`,
 },
@@ -917,8 +917,8 @@ And if our reader can put the vacuum cleaner away and sit down with a cup of tea
   "id": 94003,
   "slug": "what-can-you-afford-to-spend-on-an-order",
   "primaryService": "business-intelligence",
-  "title": "What can you afford to spend on an order?",
-  description: "Work out customer acquisition cost, margin and break-even ROAS on a $100 order. Test discounts, shipping and returns with four calculators and a fillable worksheet.",
+  "title": "How much can you afford to spend on ads per order?",
+  description: "Calculate your ad spend per order, customer acquisition cost and break-even ROAS. Check how refunds, discounts and shipping change the answer with four calculators.",
   "keywords": [
     "ecommerce acquisition cost",
     "order contribution margin",
@@ -935,22 +935,24 @@ And if our reader can put the vacuum cleaner away and sit down with a cup of tea
     "business-intelligence"
   ],
   "dateGmt": "2026-11-02T15:13:34Z",
-  modifiedGmt: '2027-01-01T12:25:14Z',
-  markdown: `Ten kettles came back to the warehouse last week. All ten still count as sales in the advertising report. Before I answer the ad manager’s question, I want to know what happened to those kettles.
+  modifiedGmt: '2027-01-01T12:59:05Z',
+  markdown: `“Can we spend $25 on ads to sell a $100 kettle?”
 
-If they’re unopened and can go straight back on the shelf, the store has recovered some of what it paid for them. If the enamel has chipped and the supplier won’t take them back, we’ve paid for ten kettles we can’t sell again.
+Before I answer, I’d like to see the order where the customer got a refund and kept the kettle.
 
-**Can we spend $25 to sell another $100 kettle?**
+The store ran a sale a few days after she bought it. She called, the store matched the new price and $20 went back on her card. Nobody at the warehouse saw that kettle again.
 
-In this example I’d allow $18. At $25 the store would still have $5 left from each first order, but the owner needs $12. Across 100 orders that’s a $700 shortfall. Here’s how I’d check the $18, starting with the orders behind it.
+If I give the store credit for every kettle on the refund list, I’ve just added $34 to inventory for a kettle that’s sitting in somebody else’s kitchen.
 
-I made up these US dollar amounts for the exercise. ZINC and client financials stay private. Follow along with the [fillable order worksheet](/downloads/order-acquisition-worksheet.pdf), [Excel calculator](/downloads/order-acquisition-calculator.xlsx) or [four offline calculators](/downloads/order-acquisition-tools.html). The same four calculators work in the article. The worksheet is for recording the source of each figure. You’ll want that the first time somebody says the shipping estimate looks low.
+For this offer I’d set the **ad limit at $18 per first order**. Paying $25 would still leave $5 from each sale. The owner needs $12 to cover overhead and profit. Across 100 orders, that’s $700 we’d have to find somewhere else.
+
+The store and the figures are fictional. I’ve used US dollars throughout and kept client figures out of the example. Follow along with the [fillable order worksheet](/downloads/order-acquisition-worksheet.pdf), [Excel calculator](/downloads/order-acquisition-calculator.xlsx) or [four offline calculators](/downloads/order-acquisition-tools.html). Have your costs handy? Enter them in step 4 and the break-even ROAS calculator in step 6 will use your numbers.
 
 ## 1. Pick the orders the next ad is supposed to win
 
 ![A tablet shows 100 first orders and 100 customers beside a packing slip for the yellow kettle.](/media/order-acquisition/01-first-orders.webp)
 
-We’re pricing a first purchase from a new customer. The average order value for the whole store would be a poor starting point. A restaurant buying a dozen kettles on account could make a fairly ordinary Tuesday look exceptional.
+Pull up the orders behind last month’s sales. If a hotel bought 40 kettles for its rooms, leave that order on a separate line. It tells you very little about what you can afford to spend to get one new customer to buy one kettle.
 
 Get someone from operations and someone who can read the settlement statements. Agree on the market, currency, time zone, channel and exact offer. Use a group old enough that customers have had time to send things back and the warehouse has had time to inspect them.
 
@@ -960,7 +962,7 @@ Get someone from operations and someone who can read the settlement statements. 
 4. Separate tests, duplicates and unpaid checkouts. List cancellations, replacements and chargebacks separately until you know what actually happened. A replacement can cost you a second delivery without earning a second sale.
 5. Count the first orders and distinct new customers independently. Write both totals on page 1. For this calculation, you want one qualifying first order for each new customer. Resolve ties, guest checkouts and merged accounts before assigning a cost per customer.
 
-Our group contains 100 paid first orders from 100 people. Each order was for one kettle. A fully refunded order remains in the original count. We spent money to win that order and ship it. Taking it out of the denominator won’t persuade the carrier to revise its invoice.
+Our group contains 100 paid first orders from 100 people. Each order was for one kettle. A fully refunded order remains in the original count. We spent money to win that order and ship it. Removing the customer would change what we call acquisition cost without changing a cent of the invoice.
 
 If you’re working with bundles, include the whole basket and all its costs. Split materially different offers before averaging. You can always combine the totals later.
 
@@ -978,7 +980,9 @@ Here’s how to make the match without multiplying the refund.
 - Sum the reversals by original order ID before joining them to the orders. If you have two refunds and three item lines on one order, joining the raw tables can give you six rows.
 - Keep unmatched IDs visible. Pick one partial refund and one full refund and compare the amounts to their receipts. Check whether a chargeback replaced a refund you’ve already counted.
 
-For the whole group, assume eight customers received full merchandise refunds of $90 and two received $40 each. That’s $720 plus $80. The ten returned kettles produced $800 in merchandise refunds. In this fictional arrangement the two partial refunds followed an agreed deduction. Use the actual amounts on your credit records.
+When you open the orders export, treat **Refunded Amount** as a place to start. It won’t tell you how many units the warehouse received. Open the order and read the refund details. Separate the item amount, shipping and tax. Follow the return record through to receiving. [Shopify allows a refund without a return](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders), as in the price match above.
+
+In this group, eight people sent a kettle back and received the full $90 merchandise price. Four other customers got the $20 price adjustment and kept the kettle. That gives us 12 refunds, eight units back and $800 to take out of merchandise sales. The $80 in price adjustments goes in the refund column in this example. If your export already includes it in discounts, leave it out of refunds.
 
 | Sales record | All 100 orders | Average per original order |
 |---|---:|---:|
@@ -988,7 +992,7 @@ For the whole group, assume eight customers received full merchandise refunds of
 | Shipping collected after shipping refunds | $400 | $4 |
 | Revenue retained | $8,600 | $86 |
 
-If you start from net merchandise sales of $8,200, add the $400 in retained shipping once. Discounts and reversals are already in that $8,200. If your number comes out to $6,800, look for a second deduction of the $1,000 and $800.
+If your report already shows $8,200 in net merchandise sales for those orders, add the $400 in retained shipping once. Discounts and reversals are already in that $8,200. If your number comes out to $6,800, look for a second deduction of the $1,000 and $800.
 
 Keep sales tax and duties collected for others outside this example. Have the person responsible for your books confirm how your own charges should be treated.
 
@@ -996,9 +1000,9 @@ Keep sales tax and duties collected for others outside this example. Have the pe
 
 ![A returned yellow enamel kettle beside its open carton, ready for inspection.](/media/order-acquisition/03-inspect-returns.webp)
 
-I’d take the list of ten returns to the person who put them away. Ask them to mark each one as available to sell, awaiting inspection, written off or covered by a supplier credit. Get the receiving reference and date. A carrier scan saying “delivered” won’t tell you whether the lid was in the box.
+Give the receiving clerk the eight return references. Ask them to mark each one as available to sell, awaiting inspection, written off or covered by a supplier credit. Get the receiving reference and date. A carrier scan saying “delivered” won’t tell you whether the lid was in the box.
 
-Suppose the original landed cost was $34 per kettle. That puts $3,400 of product into the shipments. Five returned units are worth their full $34 cost. One can be sold as an open-box item and the store verifies a $30 recovery value. The other four have no recoverable value in this example. That gives us $170 plus $30 back.
+Suppose the original landed cost was $34 per kettle. That puts $3,400 of product into the shipments. Five returned units are worth their full $34 cost. One can be sold as an open-box item and the store verifies a $30 recovery value. Two came back damaged and the supplier declined the credit. We assigned them no recovery value. That gives us $170 plus $30 back.
 
 The product cost for these orders is now $3,200. We’ve already taken the refunds out of sales. Here we’re crediting the value of stock the business has again. Crediting the $100 retail price would give us the benefit of a sale we haven’t made.
 
@@ -1013,7 +1017,11 @@ The product cost for these orders is now $3,200. We’ve already taken the refun
 
 Open [Shopify’s profit reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/profit-reports) and check whether the variants had a cost recorded when they sold. Compare the number of costed items with the number shipped. If 96 of 100 are costed, pull the missing four invoices. A blank cost isn’t evidence of free stock.
 
-Do the same with the freight bill. Match tracking numbers, then look for later charges for oversize packages, residential delivery or address corrections. Here customers paid $4 toward shipping and the carrier billed $8. We included the $4 in revenue, so we deduct the full $8.
+Take order 1042 back to the payments report. The customer got the merchandise price back. Did the store get the processing fee back? With [Shopify Payments](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds) the original card fee stays with the processor. If you use another provider, read the settlement before you fill in that row.
+
+Match the tracking number to the freight bill. A carrier can remeasure the parcel and [adjust the label charge later](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/billing-and-taxes). For a Shopify shipping label, check the order timeline and the next bill. If the label was $7 and the adjustment was $1, put $8 in the sheet. Don’t add the dollar again when you import the final bill. Here customers paid $4 toward shipping and the final carrier bill averaged $8. We included the $4 in revenue, so we deduct the full $8.
+
+There’s a trap in that $3 return cost. Say return freight, inspection and handling totaled $300. Divide by the eight parcels that came back and you get $37.50. That’s useful if you’re negotiating the cost of processing a return. For the bid decision, spread the $300 over all 100 orders we paid to acquire. Put $3 in the calculator. I’d want to see what the warehouse charged for those eight returns before taking $37.50 as the going rate.
 
 If none of the $200 inventory recovery can be verified today, run the example at $34 product cost. That takes $2 off the per-order ad limit. Record who will resolve it. You can make a conservative decision while the receiving ticket is missing.
 
@@ -1023,7 +1031,7 @@ If none of the $200 inventory recovery can be verified today, run the example at
 
 Subtract $50 of order costs from $86 of retained revenue. The $36 left is the contribution before acquisition costs. That’s about 41.86% of retained revenue. Dividing by the $100 tag price would give you a different percentage.
 
-The owner wants $12 per first order for overhead and profit. Ask how that number was set. One way to check it is to take the overhead these orders must support, add the intended profit and divide by a realistic number of orders. If the forecast assumes twice last year’s volume, run the calculation at last year’s volume as well.
+For this offer the owner wants $12 per first order for overhead and profit. Ask where the $12 came from. One way to check it is to take the overhead these orders must support, add the intended profit and divide by a realistic number of orders. If the forecast assumes twice last year’s volume, run the calculation at last year’s volume as well.
 
 That leaves $24 for acquiring each customer. We’ve committed $600 to creative and agency costs for this group. Spread over the 100 orders, that’s $6 each. Keep a note of how you allocated shared costs. Remove those same fees from the overhead calculation if they’re already here.
 
@@ -1061,7 +1069,7 @@ Now try 80 first orders, 80 customers and the original $1,800 spend. If the crea
 
 Restore the example in both steps. In Excel, the counts go in B5 and B6, and the **total** media invoice goes in B18. Check the last dollar of the difference against B31. If you’re regularly reconciling several systems, agree on these [reporting definitions](/blog/business-intelligence-basics/) before automating the calculation.
 
-## 6. Translate the limit into the return your account reports
+## 6. Calculate break-even ROAS and the return you need
 
 ![A $90 merchandise purchase on the phone sits beside the $86 retained average after refunds and shipping.](/media/order-acquisition/06-compare-roas.webp)
 
@@ -1077,7 +1085,7 @@ Return on ad spend, or ROAS, is the chosen purchase value divided by ad spend. U
 | Discounted merchandise of $90 | 5.00× | 3.00× |
 | List price of $100, if mistakenly sent | 5.56× | 3.33× |
 
-Why $30? That’s the entire $36 contribution less $6 of other acquisition costs. Spend all $30 and there’s nothing left for overhead or profit. I’d call that break-even before overhead. An ad buyer working to that target would have nothing left to put toward rent or payroll.
+The $30 in the last column comes from the $36 contribution less the $6 for creative and agency work. Spend all $30 and there’s nothing left for overhead or profit. I’d call that break-even before overhead. An ad buyer working to that target would have nothing left to put toward rent or payroll.
 
 <!-- returns -->
 
@@ -1089,7 +1097,7 @@ Read [Google’s explanation of Target ROAS](https://support.google.com/google-a
 
 ![A $5 discount tag and a delivery tag hang from the same parcel.](/media/order-acquisition/07-promotion.webp)
 
-The store owner wants to offer a $5 coupon. The carrier also wants another $2 because the promotional packaging pushes the parcel into a different rate. Put the actual packed box on the scales, measure it and ask for the rate to a postcode you regularly ship to.
+A week later the store owner asks about a $5 coupon. The carrier also wants another $2 because the promotional packaging pushes the parcel into a different rate. Put the actual packed box on the scales, measure it and ask for the rate to a postcode you regularly ship to.
 
 Open Downside test in Excel or use the calculator below. Enter only the changes from your starting figures. Keep everything else fixed long enough to see what that one decision costs.
 
@@ -1131,8 +1139,8 @@ For the kettle, my note to the ad manager would read like this.
 
 > Keep the existing offer below $18 in media per paid first order. Use $16 while the inventory credit is unverified. Hold the $25 proposal. Before the coupon goes live, get a packed shipping quote and recalculate the limit.
 
-Set a date to replace estimates with invoices and a second date after the return window. Save the old calculation beside the new one. That gives the next [business intelligence review](/services/business-intelligence/) a way to tell a pricing problem from an acquisition problem. Keep the [other measurement guides](/blog/category/business-intelligence/) with the file.
+Set a date to replace estimates with invoices and a second date after the return window. Save the old calculation beside the new one. That gives the next [business intelligence review](/services/business-intelligence/) a way to tell a pricing problem from an acquisition problem. The [measurement guides](/blog/category/business-intelligence/) cover the tracking checks if the store and the ad account still disagree.
 
-If somebody expects a second purchase to make up the difference, ask them to pull the last group of first-time buyers. Count how many came back, how long it took and how much those repeat orders actually left after costs. Include the customers who never ordered again. Until we have that answer, I’d price the ad on the kettle we shipped.`,
+If somebody expects a second purchase to make up the difference, ask them to pull the last group of first-time buyers. Count how many came back, how long it took and how much those repeat orders left after costs. Include the customers who never ordered again. Until we have that answer, I’d price the ad on the kettle we shipped.`,
 }
 ];
