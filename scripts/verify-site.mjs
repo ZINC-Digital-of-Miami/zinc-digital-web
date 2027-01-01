@@ -303,6 +303,25 @@ try {
     check(await driver.executeScript(`const copy=[...document.querySelectorAll('#work .project .meta p')];return copy.length===4 && copy.every(el=>{const s=getComputedStyle(el);return parseFloat(s.fontSize)>=16 && s.textTransform==='none' && s.textAlign==='left'})`), 'readable project summaries @'+w);
     check(await driver.executeScript('return getComputedStyle(document.querySelector("#work")).backgroundColor') === 'rgb(255, 255, 255)', 'white selected work background @'+w);
     await capture('home--' + w + '--reduced-motion');
+    await load('/work/', w);
+    const workReady = async (index, slug) => driver.wait(() => driver.executeScript(`
+      const root = document.getElementById('work-showcase');
+      const selected = root.querySelector('[data-choice][aria-pressed=true]');
+      const visible = root.querySelectorAll('[data-shot].on');
+      return selected?.dataset.choice === '${index}' &&
+        root.querySelector('[data-story][aria-hidden=false]')?.dataset.story === '${index}' &&
+        visible.length === 2 && Array.from(visible).every(screen => screen.dataset.shot === '${index}' && screen.querySelector('img').naturalWidth > 0) &&
+        root.querySelector('.wk-case')?.getAttribute('href') === '/work/${slug}/' &&
+        root.querySelector('[data-pause]')?.getAttribute('aria-label') === 'Play rotation';
+    `), 5000, 'Work slide ' + slug + ' out of sync @' + w);
+    await workReady(0, 'bear-claw-usa');
+    const carla = await driver.findElement(By.css('#work-showcase [data-choice="1"]'));
+    await carla.click();
+    await workReady(1, 'carla-funk-photography');
+    await carla.sendKeys(Key.ARROW_RIGHT);
+    await workReady(2, 'the-lampstand-va');
+    await driver.findElement(By.css('#work-showcase [data-next]')).click();
+    await workReady(0, 'bear-claw-usa');
     await load('/work/las-vegas-safety/', w); await reachAll('reduced motion @' + w + ' LVS:');
     check((await driver.findElements(By.css('.compare-grid figure'))).length === 2, 'LVS retains both original before/after presentations');
   }
@@ -345,6 +364,10 @@ try {
   check(await driver.executeScript(`return document.activeElement.id==='inquiry-email'&&document.querySelector('#inquiry-email').getAttribute('aria-invalid')==='true'&&document.querySelector('#inquiry-email-error').textContent.includes('email')&&document.querySelector('#inquiry-message').value.length>0`), 'server field error returns focus to the invalid step and preserves values');
   result.states.push({ contact: 'steps, validation, pending control and stubbed server field recovery verified; no inquiry sent' });
   if (mode === 'full') { await driver.sendAndGetDevToolsCommand('Emulation.setScriptExecutionDisabled', { value: true }); await driver.get(base + '/contact/'); check((await Promise.all((await driver.findElements(By.css('fieldset'))).map((f) => f.isDisplayed()))).every(Boolean), 'no-JS: all fieldsets visible'); check(await driver.findElement(By.css('[data-nojs-submit]')).isDisplayed(), 'no-JS: fallback control visible'); check(!(await driver.findElement(By.css('[data-next]')).isDisplayed()), 'no-JS: JS-only Continue hidden');
+    await driver.get(base + '/work/');
+    check(await driver.executeScript(`return document.querySelector('#work-showcase .wk-case')?.getAttribute('href') === '/work/bear-claw-usa/' &&
+      !!document.querySelector('#work-showcase a[href="#selected-projects"]') && document.querySelector('#work-showcase .wk-reel')?.hidden`),
+      'Work must expose case and gallery links without nonfunctional buttons when script is off');
     for (const w of [375, 1440]) { await viewport(w); await driver.get(base + '/work/las-vegas-safety/'); await reachAll('no-JS @' + w + ' LVS:'); check((await driver.findElements(By.css('.compare-grid figure'))).length === 2, 'no-JS LVS retains both before/after presentations'); await driver.get(base + '/'); for (const [name, sel, inner, count] of HOME_TARGETS) { const r = await driver.executeScript(REACH, sel, inner); check(r.length === count && r.every((x) => x.ok), 'no-JS @' + w + ' home: ' + name + 's unreachable'); } }
     await driver.sendAndGetDevToolsCommand('Emulation.setScriptExecutionDisabled', { value: false }); }
   // Summit's single report should move with the page and still open full-size.
