@@ -1,11 +1,12 @@
 ---
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import oilWebsite from '../assets/approved/build-oil-wide.png';
 import summitDevices from '../assets/work/smd-devices.png';
 interface Props { name: string; alt: string; caption?: string }
 const { name, alt, caption } = Astro.props;
 const scenes = import.meta.glob<{ default: ImageMetadata }>('../assets/lanes/*.png', { eager: true });
-const image = name === 'demand-summit' ? summitDevices : scenes['../assets/lanes/'+name+'.png'].default;
+const image = name === 'build-uos' ? oilWebsite : name === 'demand-summit' ? summitDevices : scenes['../assets/lanes/'+name+'.png'].default;
 ---
 <figure class="case-scene" data-scene={name}>
   <Picture src={image} formats={['avif','webp']} widths={[480,768,1100,1536]} quality={95} sizes="(max-width: 700px) 100vw, 90vw" loading="lazy" alt={alt} />

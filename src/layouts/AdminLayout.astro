@@ -13,7 +13,7 @@ const staff=requireStaff(Astro);if(staff instanceof Response)return staff;
 const shell=await shellData(Astro);
 const nav=[['dashboard','Dashboard',''],['research','Research',shell.counts.research],['inquiries','Inquiries',shell.counts.inquiries],['pages','Pages',shell.counts.pages],['posts','Posts',shell.counts.posts],['content-studio','Content Studio',''],['seo','SEO',''],['analysis','Analysis',''],['stats','Stats',''],['backend','Backend',''],['staff','Staff',shell.counts.staff]];
 ---
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title} | ZINC admin</title><link rel="icon" href="/favicon.png"/>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title} | ZINC admin</title><link rel="icon" href="/favicon.png?v=fusion"/>
 <Font cssVariable="--font-display" preload/><Font cssVariable="--font-body"/><Font cssVariable="--font-mono"/>
 <script is:inline set:html={adminThemeScript}></script>
 </head><body><a class="a-skip" href="#admin-main">Skip to content</a><div class="za">

@@ -78,6 +78,15 @@ check(['2025','2026','Portfolio Studio','carla-home-live-desktop.','carla-studio
 check(!/in progress|in development/i.test(carla.split('data-case-pages="carla-funk-photography"')[1]?.split('</article>')[0] || ''), 'Carla’s published site still reads as a proposed upgrade');
 check(['heirloom','modern-muse','blue-ridge','brand-study','portfolio-experience','meet-connect','portfolio-manager'].every(name=>carla.includes('upgrade-'+name+'.')), 'Carla needs the full original design review');
 check(['family','wedding','children','couples','maternity','senior','christmas','pets','formal-events','specialty','band-group'].every(name=>carla.includes('carla-portfolio-'+name+'.')), 'Carla needs all eleven public portfolio collections');
+const lampstand = pages.find(p => p.rel === 'work/the-lampstand-va/index.html')?.html || '';
+check(lampstand.includes('https://the-lampstand.vercel.app/') &&
+  lampstand.includes('https://claude.ai/artifact/QioF48wuNQ2eDLmejrKQ9F') &&
+  ['warm-editorial', 'bold-geometry', 'care-community', 'story-education'].every(board =>
+    lampstand.includes('href="/_astro/lampstand-' + board + '.')), 'The Lampstand needs its website preview and all four full-size design boards');
+const oilCase = pages.find(p => p.rel === 'work/us-oil-solutions/index.html')?.html || '';
+check(oilCase.includes('https://usos-website-blush.vercel.app/') &&
+  oilCase.includes('build-oil-wide.') && oilCase.includes('id="operations-app"') && oilCase.includes('id="website"'),
+  'U.S. Oil needs the new website preview and a separate operations app');
 const designPhotos = new Set([...carla.matchAll(/href="\/_astro\/carla-print-(\d+)\./g)].map(m=>m[1]));
 check(designPhotos.size === 14, 'Carla’s design studies need fourteen distinct full-size photo links');
 for(const [slug,images] of Object.entries({
@@ -262,15 +271,24 @@ if (home) {
   // Preload must select the same responsive resource as the initially visible picture.
   const imageAttrs = tag => Object.fromEntries([...String(tag || '').matchAll(/([a-z][a-z\d:-]*)="([^"]*)"/gi)].map(m => [m[1], m[2]]));
   const preload = imageAttrs(home.html.match(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/)?.[0]);
-  const buildPicture = home.html.match(/data-zn-picture="build"[^>]*>([\s\S]*?)<\/picture>/)?.[1] || '';
-  const source = imageAttrs(buildPicture.match(/<source[^>]*>/)?.[0]);
-  const image = imageAttrs(buildPicture.match(/<img[^>]*>/)?.[0]);
+  const intelligencePicture = home.html.match(/data-zn-picture="intelligence"[^>]*>([\s\S]*?)<\/picture>/)?.[1] || '';
+  const source = imageAttrs(intelligencePicture.match(/<source[^>]*>/)?.[0]);
+  const image = imageAttrs(intelligencePicture.match(/<img[^>]*>/)?.[0]);
   check(!!source.srcset && preload.type === source.type && preload.imagesrcset === source.srcset && preload.imagesizes === source.sizes, 'homepage hero preload must match its initial picture format, srcset and sizes');
   check(image.loading === 'eager' && image.fetchpriority === 'high', 'homepage visible hero must remain eager/high priority');
 
   check((home.html.match(/<section[^>]*data-case-slider/g)||[]).length === 1, 'homepage must have one case slider');
   check(!home.html.includes('class="home-case-scenes"'), 'homepage has orphan case panels');
-  check(/data-zn-picture="intelligence"[\s\S]*?intelligence-fusion-wide\./.test(home.html), 'homepage lacks the wide Fusion hero');
+  const lanes = ['intelligence', 'build', 'demand'];
+  const art = ['intelligence-forecast-wide', 'build-oil-wide', 'demand-shopping-wide'];
+  const buttons = [...home.html.matchAll(/<button[^>]*data-zn-lane[^>]*>/g)].map(m => imageAttrs(m[0]));
+  check(buttons.map(button => button['data-zn-lane']).join() === lanes.join() &&
+    buttons.every((button, i) => button['aria-pressed'] === String(i === 0)), 'homepage must open with Intelligence, followed by Build and Demand');
+  check(home.html.includes('data-zn-pause'), 'homepage lacks a rotation control');
+  const frames = [...home.html.matchAll(/data-zn-picture="([^"]+)"([^>]*)>([\s\S]*?)<\/picture>/g)];
+  check(frames.length === lanes.length && frames.every(([_, lane, attrs, picture], i) =>
+    lane === lanes[i] && imageAttrs(attrs)['aria-hidden'] === String(i !== 0) && picture.includes(art[i] + '.')),
+    'homepage copy controls and device artwork are out of sync');
   for (const scene of ['build-uos','demand-summit','intelligence-uos']) check(home.html.includes('data-scene="'+scene+'"'), 'homepage lacks approved mockup ' + scene);
   check(/class="band home-team"[\s\S]*?<details>[\s\S]*?<summary>[\s\S]*?data-team[\s\S]*?<\/details>/.test(home.html), 'full team roster must be closed by default and available without scripts');
   check(home.html.includes('href="/work/us-oil-solutions/#website"') && home.html.includes('href="/work/us-oil-solutions/#operations-app"'), 'homepage must keep U.S. Oil website and app destinations separate');
