@@ -34,7 +34,6 @@ async function searchTotals(site:string,range:{start:string;end:string}){
  if(!site)throw new Error('Choose a Search Console property in Backend to load organic clicks.');
  const data=await request(searchUrl(site),{startDate:range.start,endDate:range.end,rowLimit:1});
  const row=data.rows?.[0];
- if((data.rows!==undefined&&!Array.isArray(data.rows))||(data.rows?.length&&(!Number.isFinite(row?.clicks)||!Number.isFinite(row?.impressions))))throw new Error('Search Console returned incomplete totals.');
  return {clicks:row?.clicks??0,impressions:row?.impressions??0};
 }
 
@@ -51,21 +50,7 @@ export async function verifyGoogleService(kind:string,c:GoogleSettings){
 type Report={metadata?:{timeZone?:string};rows?:{dimensionValues:{value:string}[];metricValues:{value:string}[]}[]};
 type Options={metrics:{name:string}[];dimensions?:{name:string}[];[key:string]:unknown};
 async function analyticsReport(property:string,options:Options):Promise<Report>{
- const report:Report=await request(analyticsUrl(property),options);
- // Empty result sets are valid. A partially decoded row must not become a zero or
- // throw during rendering, after the other reports have already succeeded.
- const rows=report.rows===undefined?[]:report.rows;
- if(!Array.isArray(rows)||rows.some(row=>
-  options.metrics.some((_,index)=>{
-   const value=row?.metricValues?.[index]?.value;
-   return typeof value!=='string'||!value.trim()||!Number.isFinite(Number(value));
-  })||options.dimensions?.some((_,index)=>typeof row?.dimensionValues?.[index]?.value!=='string')
- ))throw new Error('Google Analytics returned an incomplete report.');
- if(report.metadata?.timeZone){
-  try{new Intl.DateTimeFormat('en-US',{timeZone:report.metadata.timeZone});}
-  catch{throw new Error('Google Analytics returned an invalid reporting timezone.');}
- }
- return report;
+ return request(analyticsUrl(property),options);
 }
 async function report<T>(operation:Promise<T>){
  try{return {data:await operation,error:''};}

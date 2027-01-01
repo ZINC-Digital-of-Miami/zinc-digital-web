@@ -16,11 +16,16 @@ export const GET:APIRoute=async ctx=>{
   const ttl=isIndexed?86400000:21600000;
   const previous=cached.data;
   // Rechecking the same property must invalidate earlier results, even for an in-flight read.
-  if(previous&&Date.now()-Date.parse(previous.fetched_at)<ttl&&
-   (isIndexed||previous.value?.verifiedAt===verifiedAt)){
+  if(previous&&Date.now()-Date.parse(previous.fetched_at)<ttl&&previous.value?.verifiedAt===verifiedAt){
    return reply({...previous.value,fetched_at:previous.fetched_at});
   }
-  const value=isIndexed?await indexed(config):{...await metrics(config),verifiedAt};
+  const value={...await (isIndexed?indexed(config):metrics(config)),verifiedAt};
+  // Inspections can span many batches. Discard results if the owner saved
+  // settings while they were in progress, even for the same property.
+  const current=await savedGoogleConnection(sb);
+  if(current.verifiedAt!==verifiedAt||current.settings.property!==config.property||current.settings.site!==config.site){
+   return reply({error:'The Google connection changed during this check. Refresh to try again.'},409);
+  }
   const fetched_at=new Date().toISOString();
   if('searchError' in value&&(value.searchError||value.summaryError||value.seriesError||value.topPagesError)){
    return reply({...value,fetched_at});

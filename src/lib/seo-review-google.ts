@@ -30,10 +30,9 @@ export async function reviewGoogle(c:GoogleSettings,paths:Set<string>){
    const data=await request(url,{dateRanges:[{startDate,endDate}],dimensionFilter,metrics:metricNames.map(name=>({name})),...(dimension?{dimensions:[{name:dimension}],orderBys:[{metric:{metricName:'sessions'},desc:true}],limit}:{})});
    let omittedRows=0;
    const rows=(data.rows||[]).flatMap((r:{dimensionValues?:{value:string}[];metricValues:{value:string}[]})=>{
-    const raw=r.dimensionValues?.[0]?.value||'total';
-    const dimensionValue=raw;
+    const dimensionValue=dimension?r.dimensionValues?.[0]?.value||'(not set)':'total';
     if(dimension==='landingPage'&&!paths.has(dimensionValue)){omittedRows++;return [];}
-    return [{dimension:dimensionValue,...Object.fromEntries(metricNames.map((m,i)=>[m,Number(r.metricValues[i]?.value)||0]))}];
+    return [{dimension:dimensionValue,...Object.fromEntries(metricNames.map((m,i)=>[m,Number(r.metricValues[i].value)]))}];
    });
    return {period:{startDate,endDate},timeZone:data.metadata?.timeZone||null,metadata:data.metadata,rows,omittedRows,rowCount:data.rowCount,limit:dimension?limit:null};
   };

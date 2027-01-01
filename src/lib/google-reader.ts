@@ -1,4 +1,5 @@
 import {setTimeout as delay} from 'node:timers/promises';
+import {validateGoogleReport} from './google-reports';
 
 type Credential={value:string;expires:number};
 const retryable=new Set([408,500,502,503,504]);
@@ -36,7 +37,7 @@ export function createGoogleReader(authorize:()=>Promise<Credential>){
    let session:Credential;
    try{session=await token();}
    catch{throw new Error(service+' could not sign in to Google. Check the Google connection in Backend.');}
-   let response:Response;
+   let response:Response,result;
    try{
     response=await fetch(url,{
      method:body===undefined?'GET':'POST',redirect:'error',
@@ -44,14 +45,17 @@ export function createGoogleReader(authorize:()=>Promise<Credential>){
      body:JSON.stringify(body),signal:AbortSignal.timeout(10000)
     });
     if(response.ok){
-     const result=await response.json();
+     result=await response.json();
      if(!result||typeof result!=='object'||Array.isArray(result)||result.error)throw new Error();
-     return result;
     }
    }catch(error){
     const timeout=error instanceof Error&&(error.name==='TimeoutError'||error.name==='AbortError');
     if(!attempt&&(timeout||error instanceof TypeError)){await backoff();continue;}
     throw failure(service,timeout?408:0);
+   }
+   if(response.ok){
+    validateGoogleReport(url,body,result);
+    return result;
    }
    // Never relay a provider payload or an OAuth token to the admin or review evidence.
    await response.body?.cancel().catch(()=>{});

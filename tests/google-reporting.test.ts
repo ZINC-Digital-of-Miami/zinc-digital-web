@@ -33,7 +33,7 @@ async function fixture(t:TestContext){
  const rows=new Map<string,{key:string,value:any,fetched_at:string}>();
  rows.set('google_connection',{key:'google_connection',value:settings,fetched_at:'2026-12-01T08:00:00Z'});
  const calls:Kind[]=[];
- const override:Partial<Record<Kind,()=>Response>>={};
+ const override:Partial<Record<Kind,()=>Response|Promise<Response>>>={};
  const db={from:(table:string)=>{
   assert.equal(table,'admin_cache');
   let key='';
@@ -54,16 +54,18 @@ async function fixture(t:TestContext){
   if(url.endsWith(encodeURIComponent(settings.site)))return mock('property',entry);
   if(url.endsWith('/searchAnalytics/query')){
    const dimension=JSON.parse(String(init.body)).dimensions?.[0];
-   if(dimension==='device')return mock('top',{rows:[]});
-   return mock('search',{rows:dimension?[]:[{clicks:7,impressions:210}]});
+   if(dimension==='device')return mock('top',{responseAggregationType:'byPage',rows:[]});
+   return mock('search',{responseAggregationType:dimension?'byPage':'byProperty',rows:dimension?[]:[{clicks:7,impressions:210,ctr:7/210,position:11}]});
   }
   if(url.endsWith(':runFunnelReport'))return ok({rows:[]});
   if(url.endsWith('index:inspect'))return mock('inspection',{inspectionResult:{indexStatusResult:{verdict:'PASS'}}});
   assert.match(url,/:runReport$/);
-  const dim=JSON.parse(String(init.body)).dimensions?.[0].name;
-  if(dim&&dim!=='deviceCategory'&&dim!=='date'&&dim!=='pagePath')return ok({rows:[]});
-  const fields=dim==='date'?['3']:dim?['9']:['12','240','6'];
-  return mock(dim==='date'?'series':dim?'top':'summary',{metadata:{timeZone:'America/Chicago'},rows:[{metricValues:fields.map(value=>({value})),dimensionValues:dim?[{value:dim==='date'?'20261228':'/work/'}]:[]}]});
+  const options=JSON.parse(String(init.body)),dim=options.dimensions?.[0]?.name;
+  const headers={metricHeaders:options.metrics,dimensionHeaders:options.dimensions||[],metadata:{timeZone:'America/Chicago'}};
+  if(dim&&dim!=='deviceCategory'&&dim!=='date'&&dim!=='pagePath')return ok({...headers,rows:[]});
+  const values:Record<string,string>={sessions:dim==='date'?'3':'12',userEngagementDuration:'240',activeUsers:'6',screenPageViews:'9',engagedSessions:'6',engagementRate:'0.5',keyEvents:'2',eventCount:'3'};
+  const metricValues=options.metrics.map(({name}:{name:string})=>({value:values[name]}));
+  return mock(dim==='date'?'series':dim?'top':'summary',{...headers,rowCount:1,rows:[{metricValues,dimensionValues:dim?[{value:dim==='date'?'20261228':dim==='deviceCategory'?'mobile':'/work/'}]:[]}]});
  });
  return {api,rows,calls,override,read,status,save};
 }
@@ -132,6 +134,54 @@ test('incomplete Google responses cannot suppress another service or become a ca
  assert.match(data.seriesError,/Analytics/);
  assert.match((await read('?kind=indexed')).error,/inspection/i);
  assert.equal(rows.size,1);
+});
+test('incomplete envelopes cannot verify access, save settings or cache zeros',async t=>{
+ const {status,save,read,override,rows}=await fixture(t);
+ override.summary=()=>ok({rowCount:1});
+ override.search=()=>ok({});
+ const checks=await status();
+ assert.equal(checks.ga4.connected,false);
+ assert.equal(checks.gsc.connected,false);
+ for(const kind of ['ga4','gsc'])assert.equal((await save(kind)).status,502);
+ const data=await read();
+ assert.equal(data.sessions,null);
+ assert.equal(data.clicks,null);
+ assert.equal(data.series[0].sessions,3);
+ assert.equal(rows.size,1);
+ assert.equal(rows.get('google_connection')!.fetched_at,'2026-12-01T08:00:00Z');
+});
+const metricHeaders=['sessions','userEngagementDuration','activeUsers'].map(name=>({name}));
+test('zero-row Google responses can omit repeated fields when the report metadata is present',async t=>{
+ const {read,override,rows}=await fixture(t);
+ override.summary=()=>ok({metricHeaders,metadata:{timeZone:'America/Chicago'}});
+ override.search=()=>ok({responseAggregationType:'byProperty'});
+ const data=await read();
+ assert.equal(data.sessions,0);
+ assert.equal(data.clicks,0);
+ assert.equal(data.summaryError,'');
+ assert.equal(data.searchError,'');
+ assert.equal(rows.size,2);
+});
+test('reject missing rows, inconsistent counts and shuffled columns but preserve explicit zeros',async t=>{
+ const {read,override,rows}=await fixture(t);
+ const row={metricValues:['0','0','0'].map(value=>({value}))};
+ for(const invalid of [
+  {metricHeaders,rowCount:1,rows:[]},
+  {metricHeaders,rowCount:2,rows:[row]},
+  {metricHeaders:metricHeaders.toReversed(),rows:[row]},
+  {metricHeaders,rowCount:-1,rows:[]}
+ ]){
+  override.summary=()=>ok(invalid);
+  assert.equal((await read()).sessions,null);
+  assert.equal(rows.size,1);
+ }
+ override.summary=()=>ok({metricHeaders,rowCount:1,rows:[row]});
+ override.search=()=>ok({responseAggregationType:'byProperty',rows:[{clicks:0,impressions:0,ctr:0,position:0}]});
+ const data=await read();
+ assert.equal(data.sessions,0);
+ assert.equal(data.engagement,0);
+ assert.equal(data.clicks,0);
+ assert.equal(rows.size,2);
 });
 test('an isolated report outage keeps working reports, retries once and is not cached',async t=>{
  const {read,override,calls,rows}=await fixture(t);
@@ -208,7 +258,22 @@ test('weekly failures in device breakdowns preserve comparable totals with expli
  }
  const comparison=trafficComparisons(reports);
  assert.equal(comparison.find(x=>x.label==='Sessions')?.current,12);
+ assert.equal(comparison.find(x=>x.label==='Engagement rate')?.current,0.5);
+ assert.equal(comparison.find(x=>x.label==='Key events')?.current,2);
  assert.equal(comparison.find(x=>x.label==='Search clicks')?.previous,7);
+});
+test('partial weekly rows cannot invent engagement or key events or hide healthy breakdowns',async t=>{
+ const {api,override}=await fixture(t);
+ const headers=['sessions','engagedSessions','engagementRate','keyEvents'].map(name=>({name}));
+ override.summary=()=>ok({metricHeaders:headers,metadata:{timeZone:'America/Chicago'},rowCount:1,rows:[{metricValues:[{value:'44'}]}]});
+ const reports=await api.reviewGoogle(settings,new Set(['/']));
+ assert.equal(reports[0].available,true);
+ assert.match(reports[0].gap,/summary/);
+ assert.equal(reports[0].periods[0].summary,null);
+ assert.equal(reports[0].periods[0].devices.rows[0].sessions,12);
+ const comparison=trafficComparisons(reports);
+ for(const item of comparison.filter(x=>x.source==='GA4'))assert.equal(item.current,null);
+ assert.equal(comparison.find(x=>x.label==='Search clicks')?.current,7);
 });
 test('a missing weekly summary is not converted to a zero and a full outage stays unavailable',async t=>{
  const {api,override}=await fixture(t);
@@ -223,7 +288,7 @@ test('a missing weekly summary is not converted to a zero and a full outage stay
  assert.deepEqual(trafficComparisons(deniedReports),[]);
 });
 test('return only complete URL inspection counts and reuse the daily cache',async t=>{
- const {read,calls,override}=await fixture(t);
+ const {read,calls,override,save}=await fixture(t);
  override.inspection=denied;
  assert.match((await read('?kind=indexed')).error,/Search Console/);
  delete override.inspection;
@@ -232,4 +297,27 @@ test('return only complete URL inspection counts and reuse the daily cache',asyn
  assert.equal(report.total,2);
  assert.deepEqual(await read('?kind=indexed'),report);
  assert.equal(calls.filter(k=>k==='inspection').length,4);
+ assert.equal((await save('gsc')).status,200);
+ override.inspection=denied;
+ assert.match((await read('?kind=indexed')).error,/Search Console/);
+ assert.equal(calls.filter(k=>k==='inspection').length,6);
+});
+test('an in-progress inspection cannot return or cache a stale count after reverification',async t=>{
+ const {read,override,save,rows}=await fixture(t);
+ const started=Promise.withResolvers<void>(),release=Promise.withResolvers<void>();
+ override.inspection=async()=>{
+  started.resolve();
+  await release.promise;
+  return ok({inspectionResult:{indexStatusResult:{verdict:'PASS'}}});
+ };
+ const pending=read('?kind=indexed');
+ await started.promise;
+ try{assert.equal((await save('gsc')).status,200);}
+ finally{release.resolve();}
+ const result=await pending;
+ assert.equal(result.count,undefined);
+ assert.match(result.error,/changed|rechecked/i);
+ assert.equal(rows.size,1);
+ override.inspection=denied;
+ assert.match((await read('?kind=indexed')).error,/Search Console/);
 });
