@@ -129,9 +129,9 @@ form{scroll-margin-top:18px}
 <p class="tag">Worksheet / Step 6</p>
 <h3 id="mix-title">Can this mix of orders pay for the ads?</h3>
 <p>Enter one complete baseline period. Use distinct single-bag orders from the same group as the spend. The order values and deductions come from step 4.</p>
-<div class="fields"><label>Earlier tan orders<input type="number" name="oldTan" step="1" min="0" max="1000000" inputmode="numeric" required value="12"></label>
-<label>Earlier black orders<input type="number" name="oldBlack" step="1" min="0" max="1000000" inputmode="numeric" required value="4"></label>
-<label>Earlier ad spend ($)<input type="number" name="oldSpend" step="0.01" min="0" max="1000000" inputmode="decimal" required value="180"></label></div>
+<div class="fields"><label>Earlier tan orders<input type="number" name="oldTan" step="1" min="0" max="1000000" inputmode="numeric" required value="1200"></label>
+<label>Earlier black orders<input type="number" name="oldBlack" step="1" min="0" max="1000000" inputmode="numeric" required value="400"></label>
+<label>Earlier ad spend ($)<input type="number" name="oldSpend" step="0.01" min="0" max="1000000" inputmode="decimal" required value="18000"></label></div>
 <div class="outputs"><div><label for="mix-0">Merchandise value</label><output id="mix-0" aria-live="off">—</output></div>
 <div><label for="mix-1">Actual ROAS</label><output id="mix-1" aria-live="off">—</output></div>
 <div><label for="mix-2">Available before ads</label><output id="mix-2" aria-live="off">—</output></div>
@@ -147,9 +147,9 @@ form{scroll-margin-top:18px}
 <p class="tag">Worksheet / Step 7</p>
 <h3 id="change-title">Did spending more leave more money?</h3>
 <p>Compare an equally long period using the same costs, prices and reporting rules. Step 6 supplies the earlier period. The differences below describe what changed, without assigning a cause.</p>
-<div class="fields"><label>Later tan orders<input type="number" name="newTan" step="1" min="0" max="1000000" inputmode="numeric" required value="12"></label>
-<label>Later black orders<input type="number" name="newBlack" step="1" min="0" max="1000000" inputmode="numeric" required value="8"></label>
-<label>Later ad spend ($)<input type="number" name="newSpend" step="0.01" min="0" max="1000000" inputmode="decimal" required value="240"></label></div>
+<div class="fields"><label>Later tan orders<input type="number" name="newTan" step="1" min="0" max="1000000" inputmode="numeric" required value="1200"></label>
+<label>Later black orders<input type="number" name="newBlack" step="1" min="0" max="1000000" inputmode="numeric" required value="800"></label>
+<label>Later ad spend ($)<input type="number" name="newSpend" step="0.01" min="0" max="1000000" inputmode="decimal" required value="24000"></label></div>
 <div class="outputs"><div><label for="change-0">Merchandise value</label><output id="change-0" aria-live="off">—</output></div>
 <div><label for="change-1">Actual ROAS</label><output id="change-1" aria-live="off">—</output></div>
 <div><label for="change-2">Ad allowance</label><output id="change-2" aria-live="off">—</output></div>
