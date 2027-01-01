@@ -1,43 +1,149 @@
 ---
-import PageRail from "../PageRail.astro";
+import PageRail from '../PageRail.astro';
 import heroLettering from '../../assets/brand/zinc-digital-balgin.svg?raw';
 import ApprovedImage from '../ApprovedImage.astro';
-import Img from '../Img.astro';
-const slides=[{name:'build',image:'build-bear-claw-wide.png',alt:'Bear Claw USA website on a laptop and phone'},{name:'demand',image:'smd-devices',alt:'Retained ZINC-built Summit Marine Development website across devices'},{name:'intelligence',image:'intelligence-fusion-wide.png',alt:'ZINC Fusion v16 forecasting dashboard on desktop and tablet; private figures removed'}];
+
+const slides = [
+  {
+    name: 'intelligence',
+    image: 'intelligence-forecast-wide.png',
+    alt: 'Weekly sales forecast on a monitor and a seasonal demand chart on a tablet',
+    copy: 'When will demand peak? Our BI dashboards combine your sales history with market forecasts to predict seasonal shifts and help you plan inventory.',
+  },
+  {
+    name: 'build',
+    image: 'build-oil-wide.png',
+    alt: 'U.S. Oil Solutions homepage and fresh oil delivery page on desktop and tablet',
+    copy: 'We build custom websites, Shopify stores and web apps that make it easy to book a job, request a quote or place an order.',
+  },
+  {
+    name: 'demand',
+    image: 'demand-shopping-wide.png',
+    alt: 'Google Shopping campaign dashboard with revenue, daily orders and cost per order',
+    copy: 'We manage Google Shopping and search ads so you can see which products sell, what each order costs and where to spend next.',
+  },
+];
 ---
-<section aria-label="ZINC Digital and our work" class="zn-hero" id="hero">
- <div class="wrap">
-  <div class="zn-stage" data-lane="build">
-   {slides.map((slide,i)=><div class="zn-hero-picture" data-zn-picture={slide.name} hidden={i!==0}>{slide.name==='demand' ? <Img k="smd-devices" alt={slide.alt} loading={i===0?'eager':'lazy'} fetchpriority="low" quality={95} sizes="(max-width: 760px) calc(100vw - 48px), 46vw" /> : <ApprovedImage name={slide.image} alt={slide.alt} loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'low'} quality={100} formats={i===0?['webp']:undefined} sizes={i===0?'(max-width: 760px) 142vw, 84vw':'(max-width: 760px) 142vw, 70vw'} widths={[480,768,1100,1536,1672]} />}</div>)}
-   <div class="zn-home-copy">
-    <div class="zn-mast">
-     <h1 aria-label="ZINC Digital — web design, AI search optimization and business intelligence in Panama City and Miami"><span class="sr-only">ZINC DIGITAL</span><span class="zn-stable-word" aria-hidden="true" set:html={heroLettering}></span></h1>
-     <p>We build websites, help customers find you and show you which marketing brings in sales.</p>
+<section aria-label="ZINC Digital and our work" aria-roledescription="carousel" class="zn-hero" id="hero">
+  <div class="zn-stage">
+    <div class="zn-home-copy">
+      <h1 aria-label="ZINC Digital — web design, AI search optimization and business intelligence in Panama City and Miami">
+        <span class="sr-only">ZINC DIGITAL</span>
+        <span class="zn-stable-word" aria-hidden="true" set:html={heroLettering}></span>
+      </h1>
+      <div class="zn-messages" aria-live="off">
+        {slides.map((slide, i) => (
+          <div class="zn-message" aria-hidden={i !== 0} id={'zn-' + slide.name}>
+            <h2>{slide.name}<span>.</span></h2>
+            <p>{slide.copy}</p>
+          </div>
+        ))}
+      </div>
+      <a class="zn-inquiry" href="/contact/">Start an inquiry</a>
     </div>
-    <div class="zn-copy" aria-live="polite">
-     <h2 id="zn-title">BUILD<span>.</span></h2>
-     <p id="zn-description">Websites, Shopify stores and custom apps.</p>
-     <a class="zn-inquiry" href="/contact/">Start an inquiry</a>
+    <div class="zn-art">
+      {slides.map((slide, i) => (
+        <div class="zn-hero-picture" data-zn-picture={slide.name} aria-hidden={i !== 0}>
+          <ApprovedImage name={slide.image} alt={slide.alt} loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'low'} quality={100} formats={['webp']}
+            sizes="(max-width: 560px) min(147vw, 70svh), (max-width: 1100px) and (max-aspect-ratio: 1/1) min(147vw, 84svh), min(80vw, 145svh)" widths={[480, 768, 1100, 1536, 1672]} />
+        </div>
+      ))}
     </div>
-   </div>
   </div>
   <div role="group" aria-label="Explore our three lanes" class="zn-tabs">
-   <button aria-pressed="true" data-zn-lane="build" type="button">BUILD </button>
-   <button aria-pressed="false" data-zn-lane="demand" type="button">DEMAND </button>
-   <button aria-pressed="false" data-zn-lane="intelligence" type="button">INTELLIGENCE </button>
+    {slides.map((slide, i) => (
+      <button aria-pressed={i === 0} aria-controls={'zn-' + slide.name} data-zn-lane={slide.name} type="button">
+        {slide.name}<span class="zn-progress"></span>
+      </button>
+    ))}
+    <button data-zn-pause type="button" aria-label="Pause rotation">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+        <path class="zn-pause" d="M4 2h4v16H4zm8 0h4v16h-4z"/>
+        <path class="zn-play" d="M4 2v16l13-8z"/>
+      </svg>
+    </button>
   </div>
- </div>
 </section>
 <PageRail path="/" title="Home" />
 <script>
-const root=document.querySelector('.zn-hero');
-if(root){
-// Defer hidden slides; warm them after the visible image decodes and two frames.
-const warmSlides=()=>root.querySelectorAll<HTMLImageElement>('[data-zn-picture][hidden] img').forEach(image=>image.loading='eager');
-const afterPaint=()=>requestAnimationFrame(()=>requestAnimationFrame(warmSlides));
-const firstImage=root.querySelector<HTMLImageElement>('[data-zn-picture="build"] img');
-firstImage?.decode().then(afterPaint,afterPaint);
-const content={build:['BUILD','Websites, Shopify stores and custom apps.'],demand:['DEMAND','SEO, Google Maps and paid campaigns.'],intelligence:['INTELLIGENCE','Reporting, forecasting and business intelligence.']};
-root.querySelectorAll<HTMLButtonElement>('[data-zn-lane]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.znLane as keyof typeof content;root.querySelector<HTMLElement>('.zn-stage')!.dataset.lane=key;root.querySelector('#zn-title')!.innerHTML=content[key][0]+'<span>.</span>';root.querySelector('#zn-description')!.innerHTML=content[key][1];root.querySelectorAll<HTMLElement>('[data-zn-picture]').forEach(p=>p.hidden=p.dataset.znPicture!==key);root.querySelectorAll('[data-zn-lane]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}));
-}
+  const root = document.querySelector<HTMLElement>('.zn-hero');
+  if (root) {
+    const controls = [...root.querySelectorAll<HTMLButtonElement>('[data-zn-lane]')];
+    const pictures = root.querySelectorAll<HTMLElement>('[data-zn-picture]');
+    const messages = root.querySelectorAll<HTMLElement>('.zn-message');
+    const pause = root.querySelector<HTMLButtonElement>('[data-zn-pause]')!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let paused = motion.matches;
+    let inView = true;
+    let timer: Animation;
+
+    // The progress line doubles as the clock so pausing never loses the elapsed time.
+    const messagesBox = root.querySelector('.zn-messages')!;
+    const carousel = root;
+    function syncPlayback() {
+      carousel.classList.toggle('zn-stopped', paused);
+      pause.setAttribute('aria-label', paused ? 'Resume rotation' : 'Pause rotation');
+      messagesBox.setAttribute('aria-live', paused ? 'polite' : 'off');
+      if (paused || document.hidden || !inView) timer.pause();
+      else timer.play();
+    }
+
+    function show(index: number) {
+      current = (index + controls.length) % controls.length;
+      timer?.cancel();
+      controls.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === current));
+        pictures[i].setAttribute('aria-hidden', String(i !== current));
+        messages[i].setAttribute('aria-hidden', String(i !== current));
+      });
+      timer = controls[current].querySelector('.zn-progress')!.animate(
+        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: 7000, fill: 'forwards' }
+      );
+      timer.onfinish = () => show(current + 1);
+      syncPlayback();
+    }
+
+    controls.forEach((button, index) => {
+      button.addEventListener('click', () => show(index));
+      button.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        show(index + (event.key === 'ArrowRight' ? 1 : -1));
+        controls[current].focus({ preventScroll: true });
+      });
+    });
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      syncPlayback();
+    });
+    root.addEventListener('focusin', event => {
+      // Give keyboard users time to read, then let them restart explicitly.
+      if (event.target instanceof HTMLElement && event.target !== pause && event.target.matches(':focus-visible')) {
+        paused = true;
+        syncPlayback();
+      }
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        paused = true;
+        syncPlayback();
+      }
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncPlayback();
+    }).observe(root);
+
+    // Give the first paint priority over the other two scenes.
+    const warm = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.add('zn-warm');
+      pictures.forEach(picture => picture.querySelector('img')!.loading = 'eager');
+    }));
+    pictures[0].querySelector('img')!.decode().then(warm, warm);
+    show(0);
+  }
 </script>

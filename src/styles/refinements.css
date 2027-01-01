@@ -1,5 +1,5 @@
 /* A restrained lift: retain the black-on-black coin, reveal its etched face. */
-.home-loop .circ-core .bimg{filter:brightness(0) invert(.18)!important;opacity:.95}
+.home-loop .circ-core .bimg{filter:brightness(0);opacity:1}
 .home-notes .home-notes-title{font-family:var(--fd),sans-serif;text-transform:none;letter-spacing:-.035em;font-size:clamp(60px,8vw,120px);line-height:.92}
 .home-notes .home-notes-title span{color:#fa268c}
 /* Same slider geometry and controls for both detailed case studies. */

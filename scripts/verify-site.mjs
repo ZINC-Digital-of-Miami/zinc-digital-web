@@ -272,6 +272,21 @@ try {
   await driver.sendAndGetDevToolsCommand('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   for (const w of [375, 1440]) {
     await load('/', w); const rm = await observe(); check(rm.animated === 0, 'reduced motion @' + w + ': ' + rm.animated + ' elements still animate'); check(await driver.executeScript('return Array.from(document.querySelectorAll(".rv")).every(e=>getComputedStyle(e).opacity==="1")'), 'reduced motion @' + w + ': reveals visible');
+    const heroState = () => driver.executeScript(`
+      const active = document.querySelector('[data-zn-lane][aria-pressed=true]');
+      const picture = document.querySelector('[data-zn-picture][aria-hidden=false]');
+      const message = document.querySelector('.zn-message[aria-hidden=false]');
+      return [active?.dataset.znLane, picture?.dataset.znPicture, message?.id,
+        document.querySelector('[data-zn-pause]')?.getAttribute('aria-label')].join('/');
+    `);
+    check(await heroState() === 'intelligence/intelligence/zn-intelligence/Resume rotation', 'hero starts on Intelligence with reduced motion @' + w);
+    const buildControl = await driver.findElement(By.css('[data-zn-lane="build"]'));
+    await buildControl.click();
+    check(await heroState() === 'build/build/zn-build/Resume rotation', 'manual Build selection stays paused @' + w);
+    await buildControl.sendKeys(Key.ARROW_RIGHT);
+    check(await heroState() === 'demand/demand/zn-demand/Resume rotation', 'keyboard selection keeps Demand aligned @' + w);
+    await driver.findElement(By.css('[data-zn-lane="intelligence"]')).click();
+    await driver.executeScript('window.scrollTo({top:0,behavior:"instant"})');
     if (w === 375) { await openMenu(); check(await driver.executeScript('return document.getAnimations().filter(a=>a instanceof CSSTransition).length === 0'), 'drawer honours reduced motion'); await driver.actions().sendKeys(Key.ESCAPE).perform(); await menuClosed(); }
     for (const [name, sel, inner, count] of HOME_TARGETS) { const r = await driver.executeScript(REACH, sel, inner); check(r.length === count && r.every((x) => x.ok), 'reduced motion @' + w + ' home: ' + name + 's unreachable ' + JSON.stringify(r.filter((x) => !x.ok).slice(0, 3))); }
     const preview=await driver.findElement(By.css('#uso [data-case-next]'));
