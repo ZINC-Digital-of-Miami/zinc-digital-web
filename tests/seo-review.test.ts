@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {reviewSlot,cronAuthorized,reviewWithClaude,validateReview,savedReview,reviewsEnabled,REVIEW_AREAS,parseReviewResponse} from '../src/lib/seo-review.ts';
+import {reviewSlot,cronAuthorized,reviewWithClaude,validateReview,savedReview,reviewsEnabled,REVIEW_AREAS,parseReviewResponse,reviewInstructions} from '../src/lib/seo-review.ts';
 import {scoreSnapshot,SCORING_VERSION} from '../src/lib/seo-review-dashboard.ts';
 import {storeReview} from '../src/lib/seo-review-store.ts';
 import {reviewSignals} from '../src/lib/seo-review-signals.ts';
@@ -34,6 +34,32 @@ test('public signals preserve deployed canonical/social settings and exclude exe
  assert.equal(data.title,'Page | ZINC');assert.deepEqual(data.imagesMissingAlt,['/missing-alt.png']);assert.equal(data.metadata[0].content,'A useful diagram');assert.doesNotMatch(JSON.stringify(data),/private/);
 });
 const valid=()=>({summary:'Review complete; traffic access unavailable.',checks:REVIEW_AREAS.map(area=>({area,status:'unavailable',detail:'Further evidence is required.',evidenceIds:['settings']})),recommendations:[{priority:'high',area:'settings',path:'/',problem:'Connection unverified.',action:'Verify the native Google connection.',reason:'Traffic conclusions require verified evidence.',evidenceIds:['settings'],validation:'Read the verified property details.'}]});
+test('sitewide file recommendations must match a supplied and cited public file on both validation paths',()=>{
+ for(const path of ['/sitemap.xml','/robots.txt','/llms.txt']){
+  const report=valid(),recommendation=report.recommendations[0];
+  recommendation.path=path;
+  const entries=[{id:'settings'},{id:path,path,status:200}];
+  const stored={status:'complete',startedAt:new Date().toISOString(),completedAt:new Date().toISOString(),model:'claude-fable-5-2',effort:'high',report,evidence:entries};
+  assert.throws(()=>savedReview(stored),/invalid priority or page/);
+  recommendation.evidenceIds.push(path);
+  assert.equal(savedReview(stored).report?.recommendations[0].path,path);
+  entries[1].path='/something-else/';
+  assert.throws(()=>savedReview(stored),/invalid priority or page/);
+ }
+ for(const path of ['/admin/staff/','/private.xml','/sitemap.xml?x=1','//host/robots.txt']){
+  const report=valid();
+  report.recommendations[0].path=path;report.recommendations[0].evidenceIds.push(path);
+  const evidence=new Map([['settings',{}],[path,{path}]]);
+  assert.throws(()=>validateReview(report,evidence,new Set(['/'])),/invalid priority or page/);
+ }
+});
+test('weekly instructions reserve room for a complete report and every mandatory check',()=>{
+ const instructions=reviewInstructions('fixture');
+ for(const area of REVIEW_AREAS)assert.ok(instructions.includes(area));
+ assert.match(instructions,/compact JSON/i);
+ assert.match(instructions,/characters/i);
+ assert.match(instructions,/\/sitemap\.xml/);
+});
 test('model output must cover every review area and cite only supplied evidence and paths',()=>{
  assert.ok(validateReview(valid(),new Map([['settings',{}]]),new Set(['/'])));
  const missing=valid();missing.checks.pop();assert.throws(()=>validateReview(missing,new Map([['settings',{}]]),new Set(['/'])));
@@ -43,6 +69,7 @@ test('model output must cover every review area and cite only supplied evidence 
  assert.throws(()=>validateReview(falsePass,new Map([['settings',{}],['performance',{available:false}]]),new Set(['/'])),/Performance/);
  const falseTraffic=valid();falseTraffic.checks.find(c=>c.area==='traffic behavior')!.status='checked';
  assert.throws(()=>validateReview(falseTraffic,new Map([['settings',{}],['ga4',{available:false}],['gsc',{available:false}]]),new Set(['/'])),/Google/);
+ assert.throws(()=>validateReview(falseTraffic,new Map([['settings',{}],['ga4',{available:true,gap:'devices missing'}],['gsc',{available:true}]]),new Set(['/'])),/Google/);
  const stored={status:'complete',startedAt:new Date().toISOString(),completedAt:new Date().toISOString(),model:'claude-fable-5-2',effort:'high',report:valid(),evidence:[{id:'settings'}]};
  assert.equal(savedReview(stored).status,'complete');
  assert.throws(()=>savedReview({...stored,report:{}}),/review/);

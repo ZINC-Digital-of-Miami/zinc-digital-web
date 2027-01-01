@@ -30,14 +30,14 @@ The new `www.zincdigital.co`: one Astro project on Vercel that replaces the Word
 - **Git (Kiro flow):**
   - Work runs in the spec's Kiro worktree on its `spec/<spec-slug>` branch. Milestones are the task groups in `tasks.md`.
   - Each milestone reaches `main` by squash-merged PR, with a fresh agent review of the final head using specific, non-generic instructions for the actual changes. The branch is then reset to `main`.
-  - Milestone merges are automatic once the required checks pass and the review is answered (owner, 4 Oct 2026; decision recorded 5 Oct 2026).
+  - Milestones and owner-requested fixes outside a milestone follow the same protected squash PR workflow. Merge once the required checks pass and the fresh review of the final head is addressed. No separate milestone approval is needed for those fixes (owner, 1 Jan 2027).
   - Pushes always name the branch.
 - **Code scanning and review:** CodeQL stays off in every ZINC Digital repo (owner, 5 Oct 2026). Do not add CodeQL workflows or turn on code scanning default setup or Code Quality. Owner, 10 Oct 2026: do not request Codex or Copilot reviews. Use a fresh agent with specific, non-generic instructions naming the change scope, owner requirements, known risks and behaviors to verify.
 - **Irreversible or production actions** need the owner's explicit go for that exact action:
   - DNS cutover;
   - production secrets;
   - applying database migrations or Auth settings;
-  - merging to `main` outside a milestone PR, and the HSTS merge;
+  - the HSTS merge;
   - closing PRs;
   - deleting anything.
 - **Runtime:** Node 24. This Mac's default `node` is 26, so run commands with `/opt/homebrew/opt/node@24/bin` first on `PATH`.
