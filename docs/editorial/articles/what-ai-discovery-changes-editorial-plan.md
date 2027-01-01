@@ -35,7 +35,7 @@ I wouldn’t promise the last answer in a blog. I would tell the reader how to g
 
 Now open the page you’d send that family. Start on a phone. Give yourself the same information the caller had, which probably doesn’t include the name of your installation package. Can you get to the relevant paragraph from the page you landed on? Copy the sentence where you run out of help. If you put ‘improve the installation page’ in the register, you’ll have to do this bit again next Tuesday.
 
-## 2. Find out which page is turning up in an answer
+## 2. Check which pages appear in AI search reports
 
 ![Impressions and clicks have separate columns in the search report.](/media/editorial-plan/02-report-evidence.webp)
 
@@ -157,4 +157,4 @@ Here’s how I’d use the next appointment in the diary.
 
 If the same promise keeps turning up elsewhere, take the question, the dated examples and the pages you checked to your next [search visibility review](/services/ai-search-optimization/). The [AI search guides](/blog/category/ai-search-optimization/) cover the other places to look.
 
-And if I were the customer, I’d have one last question for the showroom. ‘When the old sink comes out on Tuesday, where can I fill the kettle?’ I’d quite like to know that before Tuesday.
+And if I were the customer, I’d have one last question for the showroom. ‘When the old sink comes out on Tuesday, where can I fill the kettle?’

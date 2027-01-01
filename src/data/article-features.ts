@@ -372,7 +372,7 @@ ZINC Digital audited the new campaign daily. For this article, we matched dated 
   layer: 'Build',
   related: ['apps', 'business-intelligence'],
   dateGmt: '2026-12-13T01:24:31Z',
-  modifiedGmt: '2027-01-01T12:59:05Z',
+  modifiedGmt: '2027-01-01T14:40:55Z',
   markdown: `The technician taps **Complete**. The visit disappears from the schedule. The customer calls the next morning to ask when somebody is coming.
 
 The gate was locked.
@@ -397,7 +397,7 @@ Now walk through the last awkward job in order. Who took the call? What did they
 
 Write down a start and an end that you can demonstrate. For our example, the first release begins when dispatch accepts a service request. It ends when the office can verify the work and pass one completion to its existing billing process. If the visit can’t be completed, a named person must still have the next action.
 
-If requests arrive through your website, compare the form with the [service page checklist](/blog/service-page-content-checklist/). A page promising a confirmed appointment when the form only sends an enquiry has created a problem before the dispatcher even sees it. Decide who confirms the time and what the customer hears in the meantime.
+If requests arrive through your website, compare the form with the [service page checklist](/blog/service-page-content-checklist/). A page promising a confirmed appointment when the form only sends an inquiry has created a problem before the dispatcher even sees it. Decide who confirms the time and what the customer hears in the meantime.
 
 Before drawing a screen, ask the office to reject an incomplete paper order. Write down what was missing. If nobody will accept a job without an equipment number, that number has earned a place in the app.
 
@@ -431,23 +431,23 @@ Then put your finger on the rows that have to work for that sentence to be true.
 
 ![Dispatch, technician and office passes represent separate accounts for the exercise.](/media/service-visit/03-who-can-edit.webp)
 
-Make a copy of the table for each role. Put a tick beside the actions that person can perform. For every tick, add a condition. If the rule says “Technicians can complete visits,” ask whether A should be able to complete a job that now belongs to B.
+Make a copy of the table for each role. Put a check mark beside the actions that person can perform. For every check mark, add a condition. If the rule says “Technicians can complete visits,” ask whether A should be able to complete a job that now belongs to B.
 
 | Role | Allowed in this example | Action to refuse |
 |---|---|---|
 | Dispatcher | Create, schedule and reassign an open visit | Record work as though they performed it |
 | Assigned technician | Read relevant history, add work and return or complete the current assignment | Move another technician’s appointment |
 | Former technician | See that the job has left their schedule | Save a change from an old screen |
-| Office | Read completion evidence, flag a discrepancy and acknowledge receipt | Turn an attempted visit into a completed one |
+| Office | Read completion evidence, flag missing evidence and approve the handoff to billing | Turn an attempted visit into a completed one |
 | Supervisor | Record a reasoned correction under the agreed policy | Silently replace the original account of the work |
 
-Use real job titles from your organisation. Somebody may hold two roles on a Friday afternoon. Find out whether they need both sets of permissions on that shift and whose name will appear in the history if they use them.
+Use real job titles from your organization. Somebody may hold two roles on a Friday afternoon. Find out whether they need both sets of permissions on that shift and whose name will appear in the history if they use them.
 
 Now agree on the smallest amount of information each person needs. A technician may need the service entrance and the model number. That doesn’t establish a need for the customer’s billing history. Show each person a sample record and ask them to cross out anything they don’t use. Put access details in the approved system, well away from a shared test worksheet.
 
 For the demonstration, arrange separate test accounts for dispatch, technicians A and B, the office and a supervisor. Use made-up customer details and a test billing destination. Confirm the exercise can’t send a real invoice or appointment message. Each participant should use the same kind of device they use at work.
 
-Have the supervisor correct a fictional completion time. Record the old time, new time, person making the change, reason and when it happened. Ask the office to read back the correction. If the item has already been invoiced, route the discrepancy to whoever owns adjustments in that billing system. The app shouldn’t quietly change the evidence that supported the invoice.
+For the correction test, give the supervisor a separate completed visit, V-105, still waiting for office review. The work slip says 2:15 p.m. and the app says 2:50 p.m. Ask them to correct the time. Record the old time, new time, person making the change, reason and when it happened. Ask the office to read back the correction. If the item has already been invoiced, route the discrepancy to whoever owns adjustments in that billing system. The app shouldn’t quietly change the evidence that supported the invoice.
 
 ## 4. Hand over the phone at the locked gate
 
@@ -487,13 +487,14 @@ Ask the developer to show where the application checks the current assignment wh
 
 Try the same exercise with a short loss of connection on the test device, if offline work is part of the proposed release. Have A queue the note, let dispatch reassign the visit and reconnect A’s phone. The user needs to know whether the note is pending, accepted or refused. Don’t offer offline completion until the crew can tell the difference.
 
-Go back to V-101. This time B gets in and records the work. Ask B to press Complete twice and refresh. Then have the office refresh its own queue. Count the following independently.
+Go back to V-101. This time B gets in, does the work and taps Complete twice. Refresh both the phone and the office queue. I’d ask the person in the office to keep their hands off the approval button for a minute.
 
-- One visit with the original failed attempt still in its history.
-- One accepted completion, with the work, technician and time intact.
-- One entry available to the office for billing.
+1. Open V-101 in the office. You should see two attempts, one completion by B and one item waiting for review. Check the work and time against B’s entry.
+2. Search the test billing system for V-101. There should be **no billing reference yet**. If one already exists, save its timestamp and stop. Something sent the job through before the office had a say.
+3. Ask the office to check B’s evidence and accept it. Wait for the handoff to finish. Open the test billing system again. Copy the one reference you find into the log beside V-101.
+4. Ask the developer to repeat that same handoff in the test environment, as if billing had received it but the reply never made it back. Search again. You should find exactly one entry with the original reference. A second reference or two entries carrying the same number both fail the test.
 
-The confirmation on the phone tells you nothing about that third entry. Open the receiving system or its test log and find the reference. If the office received two items, keep copies of both references and leave the test open. When a technician retries after losing the connection, the office should still receive one completion.
+When the phone says “Complete,” the technician can leave. The person who signs off on billing needs to see what arrived at the other end.
 
 ## 6. Decide whether the crew can use the first release
 
@@ -501,28 +502,34 @@ The confirmation on the phone tells you nothing about that third entry. Open the
 
 Give somebody who missed the design meeting a clean copy of the test log. Ask them to run the same sequence with new IDs. For each row, write down the starting state, the person acting, what you expected, what actually happened and where another person can verify it. Keep failed observations when you retest. Add a dated row for the second attempt.
 
-Before the first test, ask the owner which mistakes would make them put the paper schedule back on the desk. I’d start with these six.
+Give the tester two more work orders. I want to know what happens on an ordinary call and what happens when the work is good but the paperwork isn’t.
+
+**V-103, first trip.** Dispatch assigns A. A finds the customer, completes the repair, attaches a legible test work slip and taps Complete once. Check for one attempt and one completion in the office. Look for the visit in test billing before and after the office accepts it. You should go from zero entries to one.
+
+**V-104, unreadable work slip.** Dispatch assigns B. B finishes the repair and attaches a test slip with the equipment number obscured. Have the office flag the missing number and send the paperwork to the supervisor. Check that dispatch still sees completed work, nobody has a new trip on the schedule and billing has received nothing. The supervisor gets a legible copy from B, attaches it beside the original and returns it to the office. Check the history, then have the office accept the corrected evidence. Billing should receive one reference, with one physical visit still on record.
+
+Before running the tests, ask the owner which mistakes would make them put the paper schedule back on the desk. Here are the six decisions I’d write down.
 
 | Test | Evidence required | Decision if it fails |
 |---|---|---|
-| Normal completion | Work and time visible in the office | Hold the pilot |
+| Normal completion | One visit and one billing entry after approval | Hold the pilot |
 | Locked gate | Returned visit has an owner and no completion | Hold the pilot |
 | Reassignment | B can work and A’s late edit is refused | Hold the pilot |
 | Repeat submission | One accepted completion and one handoff | Hold the pilot |
 | Correction | Office can see the original and the change | Resolve before using that process |
-| Missing paperwork | Work remains done and the missing evidence has an owner | Agree on the follow-up before launch |
+| Missing paperwork | No new trip and no billing entry until the office accepts the correction | Hold the pilot |
 
 <!-- coverage -->
 
-Suppose you plan to check those six cases on each of the two phone models the crew uses. That gives you 12 planned tests. Ten pass, one fails and one is still waiting for the second phone. You’ve run 11 tests and passed 10. I’d be far more interested in whether that one failure sent a second invoice. Read the failed row aloud and have the person who would deal with it decide what happens next.
+Suppose you plan to check those six cases on each of the two phone models the crew uses. That gives you 12 planned tests. Ten pass, one fails and one is still waiting for the second phone. You’ve run 11 tests and passed 10. I’d be far more interested in whether that one failure sent the same job to billing twice. Read the failed row aloud and have the person who would deal with it decide what happens next.
 
-I’d leave automatic invoicing, route optimisation and a management dashboard out of this first [business app](/services/apps/). Collecting a signature belongs in it if the office cannot accept the work without one. The distinction comes from watching the handoff.
+I’d leave automatic invoicing, route optimization and a management dashboard out of this first [business app](/services/apps/). Collecting a signature belongs in it if the office cannot accept the work without one. The distinction comes from watching the handoff.
 
 For a pilot, pick one crew and a short list of visits. Agree who will compare the schedule with the open and completed lists at the end of the day. Keep the existing dispatch method available and decide which record is authoritative if you have to switch back. Reconcile every outstanding ID before moving the rest of the crew.
 
 Once the team trusts the records, use the [business intelligence guide](/blog/business-intelligence-basics/) to define a repeat visit and the time it takes to rebook one. The [business app guides](/blog/category/apps/) can help with the next part of the specification.
 
-My last question for dispatch would be the one the customer asked the next morning. When is somebody coming? Give the dispatcher V-101 and see whether they can answer it.`,
+My last question for dispatch would be the one the customer asked the next morning. When is somebody coming? Show the dispatcher V-101 as it stood just after the gate was locked. Can they tell you who owes the customer a call and when?`,
 }, {
   "id": 94004,
   "slug": "what-ai-discovery-changes-editorial-plan",
@@ -544,7 +551,7 @@ My last question for dispatch would be the one the customer asked the next morni
     "seo"
   ],
   "dateGmt": "2026-11-04T15:06:39Z",
-  modifiedGmt: '2027-01-01T12:59:05Z',
+  modifiedGmt: '2027-01-01T14:40:55Z',
   markdown: `The kitchen designer has made you a lovely little drawing. There’s a place for the coffee machine, a drawer for the baking trays and, rather miraculously, somewhere for all the lids.
 
 There’s just one thing you’d quite like to know before you agree to anything. How long will you be without a sink?
@@ -582,7 +589,7 @@ I wouldn’t promise the last answer in a blog. I would tell the reader how to g
 
 Now open the page you’d send that family. Start on a phone. Give yourself the same information the caller had, which probably doesn’t include the name of your installation package. Can you get to the relevant paragraph from the page you landed on? Copy the sentence where you run out of help. If you put ‘improve the installation page’ in the register, you’ll have to do this bit again next Tuesday.
 
-## 2. Find out which page is turning up in an answer
+## 2. Check which pages appear in AI search reports
 
 ![Impressions and clicks have separate columns in the search report.](/media/editorial-plan/02-report-evidence.webp)
 
@@ -704,7 +711,7 @@ Here’s how I’d use the next appointment in the diary.
 
 If the same promise keeps turning up elsewhere, take the question, the dated examples and the pages you checked to your next [search visibility review](/services/ai-search-optimization/). The [AI search guides](/blog/category/ai-search-optimization/) cover the other places to look.
 
-And if I were the customer, I’d have one last question for the showroom. ‘When the old sink comes out on Tuesday, where can I fill the kettle?’ I’d quite like to know that before Tuesday.`,
+And if I were the customer, I’d have one last question for the showroom. ‘When the old sink comes out on Tuesday, where can I fill the kettle?’`,
 },
 {
   id: 94001,
@@ -935,7 +942,7 @@ And if our reader can put the vacuum cleaner away and sit down with a cup of tea
     "business-intelligence"
   ],
   "dateGmt": "2026-11-02T15:13:34Z",
-  modifiedGmt: '2027-01-01T12:59:05Z',
+  modifiedGmt: '2027-01-01T14:40:55Z',
   markdown: `“Can we spend $25 on ads to sell a $100 kettle?”
 
 Before I answer, I’d like to see the order where the customer got a refund and kept the kettle.
@@ -1067,13 +1074,13 @@ Change total media spend to $2,500. The store keeps $500, or $5 a sale. That $70
 
 Now try 80 first orders, 80 customers and the original $1,800 spend. If the creative invoice stays at $600, the allocation in step 4 must change to $7.50. Your ad limit becomes $16.50, or $1,320 for the group. The $480 gap is easy to miss if you leave the old fee allocation in the sheet.
 
-Restore the example in both steps. In Excel, the counts go in B5 and B6, and the **total** media invoice goes in B18. Check the last dollar of the difference against B31. If you’re regularly reconciling several systems, agree on these [reporting definitions](/blog/business-intelligence-basics/) before automating the calculation.
+Restore the example in both steps. In Excel, the counts go in B5 and B6, and the **total** media invoice goes in B18. Check the last dollar of the difference against B31. If your [business intelligence team](/services/business-intelligence/) reconciles several systems, agree on the [reporting definitions](/blog/business-intelligence-basics/) before automating the calculation.
 
 ## 6. Calculate break-even ROAS and the return you need
 
 ![A $90 merchandise purchase on the phone sits beside the $86 retained average after refunds and shipping.](/media/order-acquisition/06-compare-roas.webp)
 
-Ask the person managing the account to show you the conversion action and the value it receives. Follow the [GA4 purchase walkthrough](/blog/ga4-ecommerce-event-validation/) for the store event. Check the Ads action separately. An integration can send the discounted merchandise total while your store report includes shipping, tax and later refunds.
+Ask the person managing the account to show you the conversion action and the value it receives. Follow the [GA4 purchase walkthrough](/blog/ga4-ecommerce-event-validation/) for the store event. Check the Ads action separately. The [measurement guides](/blog/category/business-intelligence/) cover the tracking checks if the records disagree. An integration can send the discounted merchandise total while your store report includes shipping, tax and later refunds.
 
 In our example each checkout sends $90 of merchandise. Across the original 100 orders we ultimately retain $86 per order on average. The $86 isn’t what order 1042 paid. It’s the outcome across the entire group.
 
@@ -1097,7 +1104,7 @@ Read [Google’s explanation of Target ROAS](https://support.google.com/google-a
 
 ![A $5 discount tag and a delivery tag hang from the same parcel.](/media/order-acquisition/07-promotion.webp)
 
-A week later the store owner asks about a $5 coupon. The carrier also wants another $2 because the promotional packaging pushes the parcel into a different rate. Put the actual packed box on the scales, measure it and ask for the rate to a postcode you regularly ship to.
+A week later the store owner asks about a $5 coupon. The carrier also wants another $2 because the promotional packaging pushes the parcel into a different rate. Put the actual packed box on the scales, measure it and ask for the rate to a ZIP code you regularly ship to.
 
 Open Downside test in Excel or use the calculator below. Enter only the changes from your starting figures. Keep everything else fixed long enough to see what that one decision costs.
 
@@ -1139,7 +1146,7 @@ For the kettle, my note to the ad manager would read like this.
 
 > Keep the existing offer below $18 in media per paid first order. Use $16 while the inventory credit is unverified. Hold the $25 proposal. Before the coupon goes live, get a packed shipping quote and recalculate the limit.
 
-Set a date to replace estimates with invoices and a second date after the return window. Save the old calculation beside the new one. That gives the next [business intelligence review](/services/business-intelligence/) a way to tell a pricing problem from an acquisition problem. The [measurement guides](/blog/category/business-intelligence/) cover the tracking checks if the store and the ad account still disagree.
+Set a date to replace estimates with invoices and a second date after the return window. Save the old calculation beside the new one. Circle the first figure that changed and see what it did to the $18.
 
 If somebody expects a second purchase to make up the difference, ask them to pull the last group of first-time buyers. Count how many came back, how long it took and how much those repeat orders left after costs. Include the customers who never ordered again. Until we have that answer, I’d price the ad on the kettle we shipped.`,
 }

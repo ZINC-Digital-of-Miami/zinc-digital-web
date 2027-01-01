@@ -29,7 +29,7 @@ export const articleAdditions: AddedArticle[] = [
     layer: 'Intelligence',
     related: ['business-intelligence', 'shopify'],
     dateGmt: '2026-10-06T12:00:00',
-    modifiedGmt: '2027-01-01T12:59:05Z',
+    modifiedGmt: '2027-01-01T14:40:55Z',
     markdown: `Your customer pays $70. Google Analytics 4 records a purchase value of $60. Before anyone “fixes” the missing $10, pull the order.
 
 In this example, the customer bought two bags at $30 each. Shipping was $6 and tax was $4. Both systems have the right number. If your tag sent $70 as the merchandise value and also reported shipping and tax separately, you have a measurement problem.
@@ -179,8 +179,8 @@ Before searching for the order, ask whether you should expect it to appear. An a
 Google’s [data freshness guidance](https://support.google.com/analytics/answer/11198161?hl=en) says processing can take 24 to 48 hours. Record when you looked and when you’ll check again. Don’t use a still-changing intraday total to overrule a completed receipt.
 
 1. Confirm property, time zone, reporting currency and the dates covering the purchase. For the refund check, extend the range to include its processing date.
-2. In Explore, start a [free-form exploration](https://support.google.com/analytics/answer/9327972?hl=en). Import Transaction ID. Put it in Rows, use a compatible purchase measure in Values and filter to the exact order ID. Check whether your chosen metric is counting transactions or measuring revenue.
-3. Examine the items separately. Use the [Ecommerce purchases report](https://support.google.com/analytics/answer/12924131?hl=en) or a compatible item-level exploration to check Item ID, items purchased and item revenue. Keep transaction totals out of a sum over item rows. If the dimensions can’t be combined in your property, use separate checks and label what each establishes.
+2. In Explore, start a [free-form exploration](https://support.google.com/analytics/answer/9327972?hl=en). Import **Transaction ID**, put it in Rows and filter to TEST-1001. In Values, start with **Ecommerce purchases**. For this web order you’re looking for one purchase, even though there were two bags. Add **Gross purchase revenue** to check the $60 purchase value before refunds. Use [Google’s metric definitions](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema) to check what each column includes.
+3. Examine the items separately. Use the [Ecommerce purchases report](https://support.google.com/analytics/answer/12924131?hl=en) or a compatible item-level exploration to look for BAG-BLK. For this order, **Items purchased** should be two, **Gross item revenue** $60 and **Item revenue** $30 after the one-bag refund has been processed. Isolate the test order before you compare those amounts. If you can’t combine Item ID and Transaction ID in your report, a storewide total for BAG-BLK won’t prove what happened on this receipt. Use a test property with the order isolated or mark the item check unresolved.
 4. Record whether the metric is before or after refunds. Compare merchandise with merchandise in one currency. If your report converts currency, document the basis or use a suitable source-currency export before comparing amounts.
 5. For a wider check, export the in-scope paid orders and the observed transaction rows. Group each side by ID, preserve the original rows and compare the lists both ways. Keep unmatched orders, unexpected IDs and amount differences separate.
 
@@ -196,7 +196,7 @@ Repeat the failed route after the fix. Keep the original observation, the change
 
 The [order-cost guide](/blog/what-can-you-afford-to-spend-on-an-order/) takes you from reported merchandise to what the business kept. For more checks, see the [measurement guides](/blog/category/business-intelligence/).
 
-My last entry for TEST-1001 would read “Customer paid $70. Purchase value $60. One bag refunded for $30. Net merchandise $30.” Add the report date and the evidence for each number. That’s what I’d want to find if the question came back at month end.`,
+My last entry for TEST-1001 would read “Customer paid $70. Purchase value $60. One bag refunded for $30. Net merchandise $30.” Add the report date and the evidence for each number.`,
   },
   {
     id: 90002,
