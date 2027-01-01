@@ -28,6 +28,16 @@ const completeFonts = { name: 'zinc-complete-font-output', hooks: { 'astro:build
   for (const entry of await readdir(dir, { recursive: true })) {
     if (!entry.endsWith('.html')) continue;
     const html = await readFile(new URL(entry, dir), 'utf8');
+    // This download must work without a connection. All three faces travel with it.
+    if (entry === 'downloads/shopping-bid-calculator.html') {
+      const faces = [...html.matchAll(/@font-face\{font-family:([^;]+);src:url\(data:font\/woff2;base64,([^)]+)\)/g)];
+      const names = new Set(faces.map(match => match[1]));
+      if (faces.length !== 3 || !['Manrope','DM','Plex'].every(name => names.has(name)) ||
+          faces.some(match => Buffer.from(match[2], 'base64').toString('ascii',0,4) !== 'wOF2')) {
+        throw new Error('FONT_OUTPUT_INCOMPLETE: the Shopping calculator needs all three embedded fonts');
+      }
+      continue;
+    }
     const flat = html.replaceAll('"', '');
     const missing = fontFamilies.filter((f) => !flat.includes(f.cssVariable + ':' + f.name + '-'));
     if (missing.length) throw new Error('FONT_OUTPUT_INCOMPLETE: ' + entry + ' is missing declared families: ' + missing.map((f) => f.name).join(', '));

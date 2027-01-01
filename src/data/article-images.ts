@@ -4,6 +4,7 @@ import siteAssets from './assets.site.json';
 import type { ArticleIllustration } from './article-illustrations.ts';
 
 const topicArtwork: Record<string, ArticleIllustration> = {
+  'google-shopping-item-bids': {asset:'article-shopping-bidding',alt:'A laptop on a white desk shows lower Google Shopping bids and the same budget beside a ZINC Fusion mug and black code() notebook.'},
   'scope-first-business-app-workflow': {asset:'article-service-visit',alt:'A tablet shows visit V-101 still assigned at a locked gate. The worksheet shows how the technician can return it to dispatch.'},
   "what-ai-discovery-changes-editorial-plan": {"asset": "article-ai-editorial-planning", "alt": "An open black editorial folio, clipped source notes and a paper calendar beside a laptop on a light studio desk."},
   "what-can-you-afford-to-spend-on-an-order": {asset:"article-order-economics",alt:"Light studio still life with a packed ecommerce order, black laptop, calculator and label printer beside an order-cost worksheet."},

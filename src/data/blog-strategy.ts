@@ -55,6 +55,7 @@ export const readingGuides = [
       'shopify-seo-problems-real-fixes',
       'shopify-google-merchant-center-checklist',
       'google-shopping-ad-management-2026',
+      'google-shopping-item-bids',
       'merchant-center-feed-diagnostics',
       'shopify-product-page-seo',
       'google-shopping-variant-feed-checklist',

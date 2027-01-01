@@ -1,5 +1,6 @@
 /** Reader takeaways, deliberately separate from archive and search descriptions. */
 export const articleSummaries: Record<string,string> = {
+  'google-shopping-item-bids': 'After you lower a bid, check the other products in the group. One item fell from 56 clicks to three. Its neighbors picked up 59 clicks, and the group spent just as much as before.',
   'scope-first-business-app-workflow': 'Pick one job and follow it until somebody can act on the result. Test the day the technician can’t get in. Dispatch should get the same visit back with a reason, and the office should see nothing to bill.',
   "what-ai-discovery-changes-editorial-plan": "Take one customer question to your next editorial meeting. Find the existing answer and the person who can check it. You may have a perfectly good article in need of one small correction.",
   "ai-search-results-and-generative-search-optimization": "Ask a question a buyer might put to an AI assistant. Open the cited page and check the answer against what your business actually offers. A mention that sends people to an office you don’t have needs correcting.",

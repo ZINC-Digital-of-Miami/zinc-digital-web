@@ -25,7 +25,11 @@ const check = (ok, m) => { if (!ok) fail(m); };
 for (const f of ['src/styles/site.css', 'src/styles/home.css']) { const css = await readFile(path.join(root, f), 'utf8'); check(!/mix-blend-mode:\s*difference/.test(css), f + ' still uses mix-blend-mode:difference (mauve cursor tint)'); check(/prefers-reduced-motion/.test(css), f + ' lacks the prefers-reduced-motion block'); }
 const exists = async (p) => { try { await access(p); return true; } catch { return false; } };
 
-const htmlFiles = (await readdir(distDir, { recursive: true })).filter((e) => e.endsWith('.html')).sort();
+// This standalone HTML download runs offline and is not a site route.
+const calculatorFile = 'downloads/shopping-bid-calculator.html';
+const calculator = await readFile(path.join(distDir,calculatorFile),'utf8');
+check(calculator.includes('noindex,nofollow') && (calculator.match(/<form id=/g)||[]).length===3, 'missing offline Shopping calculators');
+const htmlFiles = (await readdir(distDir, { recursive: true })).filter((e) => e.endsWith('.html') && e!==calculatorFile).sort();
 check(htmlFiles.length > 0, 'dist/ contains no built HTML files — run npm run build first');
 const pages = [];
 for (const rel of htmlFiles) pages.push({ rel, html: await readFile(path.join(distDir, rel), 'utf8') });
@@ -350,6 +354,9 @@ for(const file of ['order-acquisition-calculator.xlsx','order-acquisition-worksh
   check(economics?.html.includes('/downloads/'+file),'order article lacks '+file);
 }
 check(economics?.html.includes('/media/order-economics/spending-bridge.svg'),'order article lacks instructional diagram');
+const shoppingGuide=pages.find(p=>p.rel==='blog/google-shopping-item-bids/index.html')?.html || '';
+check(shoppingGuide.includes('/'+calculatorFile) && shoppingGuide.includes('/downloads/google-shopping-bidding-review.pdf'), 'Shopping guide lacks its downloads');
+check(['calc','bid','incremental'].every(id=>shoppingGuide.includes('<form id="'+id+'"')), 'Shopping guide lacks a calculator');
 const appsPage=pages.find(p=>p.rel==='blog/scope-first-business-app-workflow/index.html');
 check(await exists(path.join(distDir,'downloads','service-visit-workflow.csv')) && appsPage?.html.includes('/downloads/service-visit-workflow.csv'),'missing Apps worksheet or link');
 const articleSocialImages = new Set();
