@@ -70,15 +70,21 @@ export async function metrics(c:GoogleSettings=googleConfig()){
  ]);
  const timeZone=summary.data?.metadata?.timeZone||daily.data?.metadata?.timeZone||top.data?.metadata?.timeZone;
  const range=googleReportRange(requestedAt,timeZone||'UTC');
+ // Resolve GA4's relative request dates in the property timezone before drawing the series.
+ const first=range.start.replaceAll('-',''),last=range.end.replaceAll('-','');
+ const outside=daily.data?.rows?.some(row=>{
+  const date=row.dimensionValues[0].value;
+  return date<first||date>last;
+ });
  const source={analyticsProperty:c.property,analyticsTimeZone:timeZone||null,searchConsoleProperty:c.site,searchConsoleTimeZone:pacific,inspectionOrigin:SITE};
  const values=summary.data?.rows?.[0]?.metricValues.map(x=>Number(x.value))||[0,0,0];
  return {
   source,range,searchRange,
   sessions:summary.data?values[0]:null,engagement:summary.data?(values[2]?values[1]/values[2]:0):null,
   clicks:search.data?.clicks??null,impressions:search.data?.impressions??null,
-  series:daily.data?(daily.data.rows||[]).map(r=>({date:r.dimensionValues[0].value,sessions:Number(r.metricValues[0].value)})):null,
+  series:daily.data&&!outside?(daily.data.rows||[]).map(r=>({date:r.dimensionValues[0].value,sessions:Number(r.metricValues[0].value)})):null,
   topPages:top.data?(top.data.rows||[]).map(r=>({path:r.dimensionValues[0].value,views:Number(r.metricValues[0].value)})):null,
-  summaryError:summary.error,seriesError:daily.error,topPagesError:top.error,searchError:search.error
+  summaryError:summary.error,seriesError:outside?'Google Analytics returned dates outside the requested period.':daily.error,topPagesError:top.error,searchError:search.error
  };
 }
 export async function indexed(c:GoogleSettings=googleConfig()){

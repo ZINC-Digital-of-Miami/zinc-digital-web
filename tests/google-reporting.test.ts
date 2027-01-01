@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 import {trafficComparisons} from '../src/lib/seo-review-dashboard.ts';
 import {RFP_STEPS} from '../src/lib/rfp-metrics.ts';
+import {validateGoogleReport} from '../src/lib/google-reports.ts';
 
 const settings={property:'494489814',site:'https://www.zincdigital.co/'};
+const recentDay=new Date(Date.now()-7*86400000).toISOString().slice(0,10).replaceAll('-','');
 const env={GOOGLE_AUTHORIZED_USER_JSON:JSON.stringify({type:'authorized_user',client_id:'test',client_secret:'test',refresh_token:'test'})};
 // Run the real handlers, including OAuth, validation, source selection and caching, against local fixtures.
 const bundle=await build({
@@ -70,7 +72,7 @@ async function fixture(t:TestContext,timeZone:string|null='America/Chicago'){
   if(dim&&dim!=='deviceCategory'&&dim!=='date'&&dim!=='pagePath')return ok({...headers,rowCount:0,rows:[]});
   const values:Record<string,string>={sessions:dim==='date'?'3':'12',userEngagementDuration:'240',activeUsers:'6',screenPageViews:'9',engagedSessions:'6',engagementRate:'0.5',keyEvents:'2',eventCount:'3'};
   const metricValues=options.metrics.map(({name}:{name:string})=>({value:values[name]}));
-  return mock(dim==='date'?'series':dim?'top':'summary',{...headers,rowCount:1,rows:[{metricValues,dimensionValues:dim?[{value:dim==='date'?'20261228':dim==='deviceCategory'?'mobile':'/work/'}]:[]}]});
+  return mock(dim==='date'?'series':dim?'top':'summary',{...headers,rowCount:1,rows:[{metricValues,dimensionValues:dim?[{value:dim==='date'?recentDay:dim==='deviceCategory'?'mobile':'/work/'}]:[]}]});
  });
  return {api,rows,calls,override,read,status,save};
 }
@@ -205,6 +207,53 @@ test('reject missing rows, inconsistent counts and shuffled columns but preserve
  assert.equal(data.clicks,0);
  assert.equal(rows.size,2);
 });
+test('invalid, repeated or out-of-window dates cannot become a cached organic series',async t=>{
+ const {read,override,rows}=await fixture(t);
+ for(const days of [['20269999'],['20260229'],['20000101'],[recentDay,recentDay]]){
+  override.series=()=>ok({
+   dimensionHeaders:[{name:'date'}],metricHeaders:[{name:'sessions'}],metadata:{timeZone:'America/Chicago'},rowCount:days.length,
+   rows:days.map(value=>({dimensionValues:[{value}],metricValues:[{value:'7'}]}))
+  });
+  const data=await read();
+  assert.equal(data.series,null);
+  assert.match(data.seriesError,/Analytics/);
+  assert.equal(data.sessions,12);
+  assert.equal(data.clicks,7);
+  assert.equal(rows.size,1);
+ }
+});
+test('a paged GA4 report can repeat a real date across pages inside its requested window',()=>{
+ const url='https://analyticsdata.googleapis.com/v1beta/properties/123:runReport';
+ const dimensions=[{name:'pagePath'},{name:'date'}],metrics=[{name:'screenPageViews'}];
+ const query={dimensions,metrics,dateRanges:[{startDate:'2024-02-01',endDate:'2024-02-29'}],limit:2};
+ const report={dimensionHeaders:dimensions,metricHeaders:metrics,rowCount:19,rows:['/','/work/'].map(value=>({
+  dimensionValues:[{value},{value:'20240229'}],metricValues:[{value:'1'}]
+ }))};
+ assert.doesNotThrow(()=>validateGoogleReport(url,query,report));
+ report.rows[0].dimensionValues[1].value='20240301';
+ assert.throws(()=>validateGoogleReport(url,query,report),/Analytics/);
+});
+test('daily and query ranking reports must include real dates and usable positions',()=>{
+ const url='https://www.googleapis.com/webmasters/v3/sites/abc/searchAnalytics/query';
+ const check=(dimension:string,key:string,position?:number)=>validateGoogleReport(url,{dimensions:[dimension]},{
+  responseAggregationType:'byPage',rows:[{keys:[key],clicks:4,impressions:20,ctr:0.2,position}]
+ });
+ for(const [dimension,key] of [['date','2024-02-29'],['query','AI SEO']]){
+  assert.throws(()=>check(dimension,key),/Search Console/);
+  assert.throws(()=>check(dimension,key,0),/Search Console/);
+  assert.doesNotThrow(()=>check(dimension,key,3.4));
+ }
+ assert.throws(()=>check('date','2026-02-29',2),/Search Console/);
+});
+test('a missing position identifies an unavailable query source instead of zero matching terms',async t=>{
+ const {api,override}=await fixture(t);
+ override.search=()=>ok({responseAggregationType:'byPage',rows:[{keys:['AI SEO'],clicks:4,impressions:20,ctr:0.2}]});
+ const [ga4,,language]=await api.reviewGoogle(settings,new Set(['/']));
+ assert.equal(language.available,false);
+ assert.match(language.gap,/Search Console/);
+ assert.equal(language.periods,undefined);
+ assert.equal(ga4.available,true);
+});
 test('an isolated report outage keeps working reports, retries once and is not cached',async t=>{
  const {read,override,calls,rows}=await fixture(t);
  override.series=()=>{throw new DOMException('test','TimeoutError');};
@@ -219,7 +268,7 @@ test('an isolated report outage keeps working reports, retries once and is not c
  assert.equal(rows.size,1);
  delete override.series;
  const healthy=await read();
- assert.deepEqual(healthy.series,[{date:'20261228',sessions:3}]);
+ assert.deepEqual(healthy.series,[{date:recentDay,sessions:3}]);
  const prior=calls.length;
  assert.deepEqual(await read(),healthy);
  assert.equal(calls.length,prior);
