@@ -12,7 +12,8 @@ jobs:
   build:
     name: build
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # A cold build can exceed an hour before the image cache is saved.
+    timeout-minutes: 90
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
       CHROMEDRIVER_SKIP_DOWNLOAD: 'true'
@@ -26,12 +27,19 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Cache generated public images
+        # The homepage CSS/font release changed both input hashes, but all 3,334
+        # image filenames and the encoder versions matched the last main build.
+        # Allow only that exact cache as a fallback for this input pair.
+        env:
+          HOME_STYLE_INPUTS: '34b9947b19a04aefc34db3e9d6fd2688616583c69e09334e6fce168533ed3cfc'
+          COMPATIBLE_MAIN_IMAGES: 'Linux-astro-images-v1-3a5566e4742f3b4532bd0956b86b6407d47fe7bfdd86ae709823c69b9f47d003-75b3543495ac104fceee5fae25502640bc3d8c72'
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5, Node 24
         with:
           path: node_modules/.astro/assets
           key: ${{ runner.os }}-astro-images-v1-${{ hashFiles('package-lock.json', 'astro.config.mjs') }}-${{ github.sha }}
           restore-keys: |
             ${{ runner.os }}-astro-images-v1-${{ hashFiles('package-lock.json', 'astro.config.mjs') }}-
+            ${{ runner.os == 'Linux' && hashFiles('package-lock.json', 'astro.config.mjs') == env.HOME_STYLE_INPUTS && env.COMPATIBLE_MAIN_IMAGES || '' }}
       - run: npm test
       - run: npm run check
       - run: npm run build
