@@ -29,7 +29,7 @@ const completeFonts = { name: 'zinc-complete-font-output', hooks: { 'astro:build
     if (!entry.endsWith('.html')) continue;
     const html = await readFile(new URL(entry, dir), 'utf8');
     // This download must work without a connection. All three faces travel with it.
-    if (entry === 'downloads/shopping-bid-calculator.html') {
+    if (entry === 'downloads/shopping-bid-calculator.html' || entry === 'downloads/shopping-management-calculators.html') {
       const faces = [...html.matchAll(/@font-face\{font-family:([^;]+);src:url\(data:font\/woff2;base64,([^)]+)\)/g)];
       const names = new Set(faces.map(match => match[1]));
       if (faces.length !== 3 || !['Manrope','DM','Plex'].every(name => names.has(name)) ||

@@ -2,13 +2,18 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-interface Props { html: string }
+interface Props { html: string; management?: boolean }
+const { management } = Astro.props;
+const filename = management ? 'shopping-management-calculators.html' : 'shopping-bid-calculator.html';
+const slots = management
+  ? [['unit','unit'],['mix','mix'],['change','change']]
+  : [['economics','calc'],['bid','bid'],['incremental','incremental']];
 
 // The reviewed offline download supplies both the forms and their calculations.
 // Only the three static slots in this guide receive markup. Article HTML stays escaped.
-const offline = readFileSync(join(process.cwd(), 'public/downloads/shopping-bid-calculator.html'), 'utf8');
+const offline = readFileSync(join(process.cwd(), 'public/downloads', filename), 'utf8');
 let html = Astro.props.html;
-for (const [slot, id] of [['economics', 'calc'], ['bid', 'bid'], ['incremental', 'incremental']]) {
+for (const [slot, id] of slots) {
   const marker = '&lt;!-- ' + slot + ' --&gt;';
   const start = offline.indexOf('<form id="' + id + '"');
   const end = offline.indexOf('</form>', start);
@@ -16,10 +21,10 @@ for (const [slot, id] of [['economics', 'calc'], ['bid', 'bid'], ['incremental',
   html = html.replace(marker, () => offline.slice(start, end + '</form>'.length));
 }
 html = html.replaceAll('<a href="/downloads/', '<a download href="/downloads/')
-  .replaceAll('<img src="/media/shopping-bids/', '<img width="1536" height="1024" src="/media/shopping-bids/');
+  .replaceAll('<img src="/media/shopping-', '<img width="1536" height="1024" src="/media/shopping-');
 ---
 <div class="shopping-bid-guide" set:html={html} />
-<script is:inline type="module" src="/media/shopping-bids.js"></script>
+<script is:inline type="module" src={management ? '/media/shopping-management.js' : '/media/shopping-bids.js'}></script>
 <style is:global>
   .shopping-bid-guide img {display:block;width:100%;height:auto;margin:2rem 0;border-radius:12px}
   .shopping-bid-guide .calc {

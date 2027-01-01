@@ -27,9 +27,12 @@ const exists = async (p) => { try { await access(p); return true; } catch { retu
 
 // This standalone HTML download runs offline and is not a site route.
 const calculatorFile = 'downloads/shopping-bid-calculator.html';
+const managementFile = 'downloads/shopping-management-calculators.html';
+const managementTools = await readFile(path.join(distDir,managementFile),'utf8');
+check(managementTools.includes('noindex,nofollow') && (managementTools.match(/<form id=/g)||[]).length===3, 'missing offline Shopping management calculators');
 const calculator = await readFile(path.join(distDir,calculatorFile),'utf8');
 check(calculator.includes('noindex,nofollow') && (calculator.match(/<form id=/g)||[]).length===3, 'missing offline Shopping calculators');
-const htmlFiles = (await readdir(distDir, { recursive: true })).filter((e) => e.endsWith('.html') && e!==calculatorFile).sort();
+const htmlFiles = (await readdir(distDir, { recursive: true })).filter((e) => e.endsWith('.html') && e!==calculatorFile && e!==managementFile).sort();
 check(htmlFiles.length > 0, 'dist/ contains no built HTML files — run npm run build first');
 const pages = [];
 for (const rel of htmlFiles) pages.push({ rel, html: await readFile(path.join(distDir, rel), 'utf8') });
@@ -359,6 +362,9 @@ check(shoppingGuide.includes('/'+calculatorFile) && shoppingGuide.includes('/dow
 check(['calc','bid','incremental'].every(id=>shoppingGuide.includes('<form id="'+id+'"')), 'Shopping guide lacks a calculator');
 const appsPage=pages.find(p=>p.rel==='blog/scope-first-business-app-workflow/index.html');
 check(await exists(path.join(distDir,'downloads','service-visit-workflow.csv')) && appsPage?.html.includes('/downloads/service-visit-workflow.csv'),'missing Apps worksheet or link');
+const managementGuide=pages.find(p=>p.rel==='blog/google-shopping-ad-management-2026/index.html')?.html || '';
+check(managementGuide.includes('/'+managementFile) && managementGuide.includes('/downloads/shopping-management-review.pdf'), 'Shopping management guide lacks its downloads');
+check(['unit','mix','change'].every(id=>managementGuide.includes('<form id="'+id+'"')), 'Shopping management guide lacks a calculator');
 const articleSocialImages = new Set();
 for (const s of POST_SLUGS) {
   const p = pages.find((x) => x.rel === 'blog/' + s + '/index.html');
