@@ -1,6 +1,365 @@
 import type { AddedArticle } from './article-additions.ts';
 
 export const articleFeatures: AddedArticle[] = [{
+  id: 94007,
+  format: 'feature',
+  slug: 'google-shopping-item-bids',
+  primaryService: 'shopping-ads',
+  title: 'How to cut Google Shopping costs one product at a time',
+  description: 'Find costly products, set individual Google Shopping bids and check the return on extra spend. Follow a daily audit with three calculators and a fillable worksheet.',
+  keywords: ['Google Shopping bids', 'Standard Shopping', 'product group bidding', 'Target ROAS'],
+  authorName: 'Jaymie Wilhoit',
+  authorId: 2,
+  layer: 'Demand',
+  related: ['shopping-ads', 'shopify', 'business-intelligence'],
+  dateGmt: '2027-01-01T06:48:58Z',
+  markdown: `Google Ads was telling us we needed more budget. We wanted to know where the money we were already spending was going.
+
+It didn't take long to find something interesting.
+
+One product had received 56 of its ad group's 58 clicks in a single day. It accounted for 96% of that group's advertising cost and nearly a quarter of the entire campaign's spend.
+
+We lowered its bid and left the other products alone.
+
+Over the next three full days, the average cost of a click on that product fell 83%. That gave us a reason to start working through the rest of the catalog, one product at a time.
+
+We paid for 11 clicks on that item over those three days. Google didn’t credit it with a single sale.
+
+We audited this campaign every day. After a bid cut, we’d pull up the whole ad group to see where the money went. On the third day, the item we’d been watching got three clicks. The other products picked up 59 between them. The ad group was already spending as much as it had before the cut.
+
+The campaign averaged two purchases a day over its first 23 days. We expected the daily return to move around in that first month. A shopper who clicked on Wednesday might buy on Friday, so we’d go back each day to see which earlier clicks had turned into sales.
+
+We kept the daily budget steady while we worked through the catalog. Our plan was to move to [Target ROAS](https://support.google.com/google-ads/answer/6268637?hl=en), where Google adjusts bids to try to reach the return on ad spend you set. To choose a target, we needed to know how much the store could spend on an order and whether Google was counting it correctly.
+
+[Download the eight-page Google Shopping worksheet](/downloads/google-shopping-bidding-review.pdf). Keep it open beside Google Ads. Use one copy for the campaign and an extra copy of page 3 for each item you want to test.
+
+[Download all three calculators for offline use](/downloads/shopping-bid-calculator.html). They follow steps 2, 3 and 5. Open the saved file in your browser and print your results before closing it.
+
+## 1. Find the product that’s spending your budget
+
+![A bidding checklist beside the ZINC mug covers purchase tracking, campaign history, product links and budget.](/media/shopping-bids/01-find-the-item.webp)
+
+Open **Products** in your Shopping campaign and sort **Cost** from highest to lowest. Look at the first ten rows. Which product cost you the most to advertise yesterday?
+
+The one with 56 clicks caught our eye. On the last full day before the bid change, Google credited it with one purchase. The sale covered about 83% of the ad cost, and the store still had to pay for the product and ship it.
+
+Before you touch the bid, check four things.
+
+1. **Check the account and campaign.** This store had two Google Ads accounts with Shopping history. Match the customer ID, then open **Settings → Bidding**. The individual bid instructions here apply to Standard Shopping with Manual CPC, where you set a maximum cost per click.
+2. **Identify the exact offer.** Add item ID, clicks, average CPC, purchases, purchase value and conversion value divided by cost. Match the item ID to the variant in Merchant Center. Two sizes can share a title and have different costs. Our [Shopping variant checklist](/blog/google-shopping-variant-feed-checklist/) shows what to compare.
+3. **Measure how much it matters.** Divide item cost by ad group cost for the same dates. Then divide item cost by campaign cost. Our answers were 96% and 24%. Cutting the entire ad group would have lowered the bids on products that, between them, had received just two clicks.
+4. **Check what shoppers could buy.** Follow the product link. Is the advertised size available at the price shown? Can it arrive when a customer needs it? If someone clicks this item and buys a different one, include that order’s contribution when you judge the click.
+
+It’s worth adding up the clicks in your export. Ours showed 2,936 of the campaign’s 5,039 clicks. That left 2,103 unaccounted for, and the most expensive item in the ad group was missing altogether.
+
+We found its item ID in [Change history](https://support.google.com/google-ads/answer/2454137?hl=en), looked it up in **Product groups** and checked each day’s clicks against the ad group total. If an item disappears from your report, check the dates, filters and IDs before you put a zero beside it.
+
+### Would a larger budget help?
+
+In **Campaigns → Columns → Modify columns → Competitive metrics**, add **Search lost IS (budget)**, **Search lost IS (rank)** and **Search impr. share**. Read the campaign row. These [impression share figures](https://support.google.com/google-ads/answer/7103314?hl=en) estimate how often your ads missed an eligible impression because of budget or rank, and how often they appeared.
+
+Google estimated we’d missed 69.64% of eligible impressions because of budget in the first week and 65.10% in the second. If you want to know whether your ads stopped showing early in the day, segment by hour and compare similar weekdays. The weekly percentage can’t tell you when that happened.
+
+If profitable products are missing customers, a bigger budget may be worth testing. In our case, nearly a quarter of the money was going to an item whose last sale hadn’t covered the ads. How much could we afford to pay for its next click?
+
+## 2. Work backward from an order to an affordable click
+
+![A store receipt and an order confirmation show the same sample order ID, 1042.](/media/shopping-bids/02-match-the-order.webp)
+
+Pull up a paid order in your store. We’ll use order 1042 in the illustration. Find the value Google recorded for that sale, then work out how much of it you kept.
+
+### Make sure Google is counting the right sale
+
+1. Open **Goals → Conversions → Summary**. List each purchase, cart and checkout action, its source, [primary or secondary status](https://support.google.com/google-ads/answer/11461796?hl=en), counting rule, value and conversion window. Check which [goals the campaign uses](https://support.google.com/google-ads/answer/9143218?hl=en), including custom goals.
+2. Filter **Change history** to conversions. In our account, cart and checkout actions had briefly been primary. A second purchase source had also been added and removed. By the time we checked, one primary purchase action remained. The [enhanced conversions](https://support.google.com/google-ads/answer/9888656?hl=en) notice we’d seen concerned measurement. The bidding setting was still Manual CPC.
+3. Match two paid orders with different totals to their purchase events. Check [transaction IDs](https://support.google.com/google-ads/answer/6386790?hl=en), currency, discounts, shipping and tax. Confirm each sale enters the bidding figures once. Compare order dates with the [conversion-time columns](https://support.google.com/google-ads/answer/6270625?hl=en) in Ads and check the time zones. If you use Analytics, follow our [GA4 ecommerce order check](/blog/ga4-ecommerce-event-validation/).
+
+We were still waiting to compare the figures with the store’s paid orders when we finished the review. The purchases and sales values in this guide are the ones Google Ads credited to the campaign. We’d need the store’s records to work out profit.
+
+### Put a price on the next 100 clicks
+
+Choose similar orders from a period far enough back that customers have had time to return purchases. Include packing, payment fees and any other costs that come out of each sale. Our [order cost calculator](/blog/what-can-you-afford-to-spend-on-an-order/) can help with the math.
+
+Here’s an example you can try in any currency. Google records a sale worth 100. The store keeps 90 after discounts and refunds. The product, fulfillment, fees and returns cost 55. Other acquisition costs take 5. You want 10 left for overhead and profit.
+
+That leaves **20 per order for ads**. If 100 clicks bring in two orders, you can spend 40 on those clicks, or **0.40 per click on average**. At one sale per 100 clicks, you can afford only 0.20.
+
+<!-- economics -->
+
+In this example, the return on ad spend (ROAS) you need is **100 ÷ 20 = 5×**, or 500%. If your tag sends 90 instead, you need 4.5× in the report. You’re shipping the same box. The difference is what Google sees.
+
+On page 2, write down the average click cost you can afford and the return you need. Use the click cost to plan your bid in step 3. You’ll come back to the return in step 5 to judge the extra spend and in step 8 to choose a bidding target.
+
+## 3. Lower one bid and leave the other products alone
+
+![Two carts compare an item bid of 18 with the other products at 100, relative to the original bid.](/media/shopping-bids/03-item-bids.webp)
+
+Counting launch as day 1, we gave that first variant its own bid on day 5. To show the size of the cut while keeping the store’s bids private, we’ll call the original bid 100. We lowered the bid on that one item to about 18 and left the rest of the category at 100.
+
+That small bid kept the item eligible for cheaper clicks. To find out whether shoppers actually searched for it by name, open the search terms report. The bid alone can’t tell you that.
+
+### Try your bid before saving it
+
+Suppose your clicks average 0.50 and you can afford 0.40. Try a maximum bid of 0.40 for that item in the calculator. Leave the device adjustment at zero for now. If clicks end up costing 0.35 on average, the same 70 could buy 200 clicks instead of 140, provided enough shoppers are searching.
+
+Now change the [device adjustment](https://support.google.com/google-ads/answer/2732132?hl=en) to −60% and watch both bids. The 0.40 base bid becomes 0.16 on that device. It’s easy to cut twice without meaning to.
+
+<!-- bid -->
+
+On page 3, write down how much you’re willing to spend on the test and the bid you’d go back to. Divide that spending limit by your expected average CPC. At 0.35 a click, a limit of 7 buys about 20 clicks.
+
+Look back over several weeks of comparable orders. If it usually takes 100 clicks to get a sale, 20 clicks without an order tell you very little. When you reach your limit, check for orders that may still come through before committing more.
+
+### Make the change in Google Ads
+
+1. Open the campaign, choose the ad group and select **Product groups**. Expand **All products** until you reach the included group that contains your item. Write down its maximum CPC and any exclusions.
+2. If the item already has a row, edit that bid directly. Otherwise, click **+** beside the included group. Choose **Item ID** under **Subdivide by** and select the exact Merchant Center ID.
+3. Choose the option to review bids before saving. Enter the new maximum CPC on the selected item. Once you [subdivide a group](https://support.google.com/google-ads/answer/6275317?hl=en), you set bids on the rows beneath it.
+4. Find **Everything else** under that same parent. Keep the previous bid there for the other products you want to advertise. Future items that match this branch can use it too. Leave deliberately excluded categories alone.
+5. Save and reopen the group. Check the new item bid, the catch-all and one other product in the category. Confirm the before and after values in **Change history**. Keep that record in case you need to put the old bid back.
+
+### What happened over the next three days
+
+| Day | Item clicks | Ad group clicks | Item share of group cost |
+| --- | ---: | ---: | ---: |
+| 4 · Before | 56 | 58 | 96.2% |
+| 5 · Both bids in effect | 12 | 15 | 78.4% |
+| 6 · First full day | 5 | 6 | 57.5% |
+| 7 · Second full day | 3 | 4 | 33.1% |
+| 8 · Third full day | 3 | 62 | 0.9% |
+
+On day 6, the item still took five of the group’s six clicks. That share looked high until we checked the cost. The entire group had spent just 2.4% of what it spent on day 4.
+
+By day 8, the item accounted for less than 1% of the group’s cost. Once we counted those 59 clicks on the other products, the group had spent **1% more than it had on day 4**. Google credited the group with one purchase on day 4 and one on day 8. The second was worth 20% less.
+
+After your next bid change, open the parent group, sort its other items by cost and check what those clicks brought in.
+
+To judge the item itself, we left out day 5 because the bid changed partway through it. Across days 6–8, it took **11 of 72 clicks and 3% of the ad group’s spend**.
+
+We excluded it on day 9. The lower bid had limited what we spent while the item was still eligible. Before you decide whether to keep yours running, check how long orders usually take to come through, what shoppers actually bought and how much of your test allowance is left.
+
+## 4. Work through the rest of the catalog
+
+![A calendar compares the best three days at 5.9× with the 23-day campaign return of 0.94×.](/media/shopping-bids/04-compare-all-23-days.webp)
+
+By the second week, the same question had come up across the campaign. We were buying a lot more clicks. How many of them turned into orders?
+
+| Campaign results | Days 1–6 | Days 7–13 |
+| --- | ---: | ---: |
+| Clicks per day | 160 | 293 |
+| Purchases per day | 2.50 | 1.71 |
+| Return on ad spend | 0.86× | 0.58× |
+
+The opening week was a day shorter, so we compared daily averages. Spend was down slightly. In the ad group we hoped to grow, a click cost about 60% less. Across the campaign we’d gone from 160 clicks a day to 293, yet we were getting fewer orders.
+
+### How to run the daily audit
+
+Start with yesterday’s spend, then reopen the dates you checked earlier in the week. In our campaign, about 36 of the 46 purchases Google credited came within a day of the click. Ten came later.
+
+Across ten ad groups, we had 208 daily rows to check. For each date, we added up the clicks, cost, purchases and purchase value and checked them against the campaign report. All four totals matched on all 23 days. You can use page 4 of the worksheet to do the same audit.
+
+1. In **Campaigns**, choose **Segment → Time → Day**. Export cost, clicks, purchases and purchase value. Do the same for your ad groups. Keep impression share on the campaign sheet. If your [segmented report](https://support.google.com/google-ads/answer/2454072?hl=en) limits the date range, use consecutive windows. We pulled nine days and then 14.
+2. Add up the ad group figures for each date and compare them with the campaign totals. A missing day can look a lot like a successful bid cut. When you get down to individual products, leave the parent total out of the sum so you don’t count the same clicks twice.
+3. In **Change history**, select the same dates. Filter by bidding, budget, conversions and status in turn. Expand each relevant row and record the time, affected item, previous setting and new setting. Add device, network and negative keyword changes. Leave space for promotions, stock problems and shipping cutoffs.
+4. Use the usual interaction-date columns to match ad costs with the orders Google credited to those clicks. Choose an older period and open **Segment → Conversions → Days to conversion**. Check the [delay between a click and a sale](https://support.google.com/google-ads/answer/6239119?hl=en). Note how many purchases came in after the first day. Most days we had fewer than five purchases, so one late sale could change our view of a bid.
+5. Find the item on page 3. Subtract everything it’s spent since the bid change from the limit you set for the test. Sort the whole ad group by cost again. Which item moved up the list?
+6. If the item has hit its limit, pause the test and check for late orders. If it’s still within the limit and you’re waiting on sales, leave the bid alone. Write down how much you have left to spend and when you’ll check again.
+
+### Days 11–14 · Find out when the budget stopped limiting traffic
+
+On day 11 we reduced mobile bids by 60%. By day 13, **Search lost IS (budget)** had reached zero. It stayed there on every later day with a reported figure. We left the last day out because the field was blank.
+
+If we’d only looked at the weekly report, we could easily have credited the next round of product changes for that drop. The daily figures showed budget loss had already reached zero. We left the budget alone.
+
+On day 14 we gave more products their own bids. Where an item still had a reasonable chance of selling at a lower click price, we kept a small positive bid. The rest of the category stayed at its existing rate.
+
+### Days 15–17 · See where the money went
+
+The next morning we spent about 38 minutes separating **41 products across five ad groups**. On the same scale where the original bid was 100, we set 20 of the new item bids at about 12 and the other 21 at about 47.
+
+We also reduced tablet bids by 60% and switched off Search Partners. To check those changes in your own account, segment by device and network separately. Look for an ad group adjustment that could override the campaign setting. If mobile shoppers add to cart but rarely pay, try checking out on a phone before you lower every mobile bid.
+
+Compare the three days before those changes with the three days starting that morning.
+
+| Campaign results | Days 12–14 | Days 15–17 |
+| --- | ---: | ---: |
+| Clicks | 1,100 | 261 |
+| Purchases credited by Google | 4 | 6 |
+| Purchases per 100 clicks | 0.36 | 2.30 |
+| Return on ad spend | 0.67× | 5.86× |
+
+We spent 77% less. The average click cost only 3% less, so most of the savings came from buying fewer clicks.
+
+We could have stopped when the campaign returned 5.9 times what we spent on ads. It would have made a lovely number to put in a client report.
+
+But we still needed to understand why it happened, whether we could repeat it and how much of the client's money we could responsibly put behind it.
+
+So we kept digging.
+
+We spent almost the same amount each day. Google credited us with two purchases from 90 clicks on day 15, four from 87 clicks on day 16 and none from 84 clicks on day 17.
+
+The return went from 11.45× to zero in a day. We went back to the ad group report to see where those six orders came from.
+
+One group’s share of campaign spend had jumped from 12% to 58%.
+
+To see how much more we’d actually spent, put **Cost** and **Purchases** side by side for both periods in the ad group report. Divide each group’s cost by campaign cost and look for the biggest jump in share. For each period, subtract that group’s cost and purchases from the campaign totals to see what happened everywhere else.
+
+That group’s own spend rose just 8%. Google credited it with four purchases, up from two. Across the other nine groups combined, spend fell **89%**. Google credited those nine groups with two purchases in each period.
+
+Google estimated we’d missed 82% to 84% of eligible impressions because of rank during those three days. There was room to bid for more traffic. With six purchases on less than a quarter of our previous spend, we still had to work out what the next few orders might cost.
+
+## 5. Measure what the extra spend bought
+
+![A card beside three parcels compares the ad group’s 1.12× average return with 0.32× on the extra spend.](/media/shopping-bids/05-extra-spend.webp)
+
+We wondered if we’d been too cautious with the group that brought in four of those six purchases. Over a full week, days 11–17, it had returned 4.26 times its ad cost.
+
+**Days 18–19.** We removed the mobile and tablet bid reductions on day 18. Over those two days, the group spent **3.46 times** as much per day as it had the previous week. We hadn’t touched the six product bids yet.
+
+**Day 20.** We raised six bids in that group to the same ceiling. This is why it’s worth expanding an entry like “six bids increased” in **Change history**. Two bids went up about 21%. Two others were now almost six times what they’d been.
+
+**Days 20–21.** On day 20 we also cut 31 product group bids elsewhere. Thirteen came down by half and five more fell about 53%. Over the two days we added generic searches as negative keywords.
+
+To check yours, sort **Search terms** by cost and compare the search with what the product page offers. Someone looking for “how to repair a kettle” may need instructions. Someone looking for “replacement kettle switch” may be ready to order. Check the negative keyword’s match type and which ad groups it affects. We could see what we’d blocked, but our report didn’t show purchase value by query, so we couldn’t calculate a return for each search.
+
+### Did the higher bids earn their keep?
+
+For the group with the six increases, compare days 11–17 with days 18–23. The second period includes both the device changes and the higher product bids. Since you’re comparing seven days with six, divide each period’s spend and sales value by the number of days in that period.
+
+We’ve called the earlier daily cost 100 and scaled all four amounts by the same factor to keep the store’s figures private.
+
+| One ad group | Days 11–17 | Days 18–23 |
+| --- | ---: | ---: |
+| Cost per day | 100 | 495 |
+| Purchase value per day | 426 | 552 |
+| Average return | 4.26× | 1.12× |
+
+Google credited the group with about seven purchases in each period. We paid for 354 clicks in the first and 775 in the second.
+
+Daily spend went up almost fivefold. Daily purchase value grew about 30%. Subtract the earlier figures from the later ones and you get **126 more in purchase value** for an extra 395 in cost. Divide 126 by 395 and you get **0.32× on the extra spend**.
+
+For each additional dollar we spent, we saw about 32 cents more in sales, before the store paid for the goods or shipped them.
+
+How much of that came from the six bids? Spend had already started climbing two days earlier, when we removed the device reductions. The holiday delivery cutoff had passed, too. We couldn’t separate those effects.
+
+<!-- incremental -->
+
+Compare the calculator’s result with the return you worked out in step 2. If your store needs 5×, even 2× on the extra spend leaves you short.
+
+We’d handle those six bids differently today. The group’s return told us very little about how much more we could afford to pay for each product. We’d start with a small increase on one proven seller, leave the other bids and device settings alone, and give orders time to come through before deciding whether to keep the increase.
+
+### Day 23 · Run the high-cost list again
+
+By the last three days, four of the weaker groups were spending a fraction of what they’d spent in week two. We set each group’s own earlier daily spend to 100. Read across each row to see how much of that group’s spend remained.
+
+| Ad group | Days 7–13 | Days 21–23 | Daily cost fell by |
+| --- | ---: | ---: | ---: |
+| A | 100 | 12.9 | 87.1% |
+| B | 100 | 2.7 | 97.3% |
+| C | 100 | 1.1 | 98.9% |
+| D | 100 | 3.9 | 96.1% |
+
+It’s easy to miss the next expensive item if you leave yesterday’s filters in place. Clear the item filter and sort the whole catalog by cost again.
+
+That’s how we found another product with **158 clicks and no credited purchase in the preceding seven days**. We set its bid at about half the catch-all rate. The report ended on the day we made that change, so it was too soon to judge the result.
+
+In week two, days 7–13, clicks had cost less than they did in days 1–6. By the end of the review, that trend had reversed. Comparing **days 10–16 with days 17–23**, average CPC rose 27%, clicks fell 15% and cost rose 8%. The later week included the device changes and the six increases.
+
+To see where the return changed, split the campaign at the dates you marked on page 4. Divide each period’s total purchase value by its total cost. If you average the daily returns, a quiet day counts as much as your busiest one.
+
+| Days | Campaign history | ROAS |
+| --- | --- | ---: |
+| 1–3 | Launch and move to Manual CPC | 0.93× |
+| 4–9 | First item split and later exclusion | 0.77× |
+| 10–14 | Mobile reduction and more individual bids | 0.42× |
+| 15–17 | Wider bid cuts, tablet reduction and network change | 5.86× |
+| 18–23 | Device reductions removed, then six bids raised | 1.07× |
+
+Over the full 23 days, Google credited the campaign with 46 purchases from 5,039 clicks. The return, including those three days at 5.9×, was **0.94×**. That’s 94 cents in sales for every dollar the client spent on ads.
+
+Before recommending another round of cuts, we looked up what this store had paid for clicks when the same products were selling well.
+
+## 6. Find out when a higher click price makes sense
+
+![The older account’s ratio of 1.58 purchases per checkout start, shown as 158 purchases per 100 starts.](/media/shopping-bids/06-checkout-counts.webp)
+
+The second account we found in step 1 held eleven months of Shopping history. If we’d gone by the new campaign alone, we might have kept bids low and cut mobile traffic again. The older campaign paid more per click, did well on mobile and recorded about 14 cart additions per 100 clicks. The newer one recorded about five.
+
+You can run the same comparison with an older campaign or a similar season in your current account.
+
+1. Match the same products and variants. Flag price changes, stockouts and replacement item IDs. Separate ordinary weeks from promotions. Compare mobile with mobile and desktop with desktop.
+2. Divide cart additions by clicks and multiply by 100. Repeat for checkout starts. If those actions are secondary, look under **All conversions** by conversion action. You’re counting events, and one shopper can add several products.
+3. Divide purchases by checkout starts. Check that both actions cover the same buying paths and dates. Our older account recorded 1.58 purchases per start. The newer one recorded 0.88.
+
+How do you get 158 purchases for every 100 checkout starts? An express checkout could bypass a tracked step. The purchase tag could fire twice. We couldn’t pin down the cause, so we checked how much the discrepancy mattered to the bidding decision.
+
+Over its last eleven full weeks, the older campaign reported about 4.5× on Target ROAS. We recalculated that return using the newer account’s rate of purchases per checkout start.
+
+Holding cost, checkout starts and average order value steady gives **4.5 × (0.88 ÷ 1.58) ≈ 2.5×**. Even at that estimate, we had a reason to consider a split test. We still had to check whether the store could tell a paid visit from a free one.
+
+## 7. Trace a paid click the store called organic
+
+![A paid Shopping visit carries an organic label in the store report.](/media/shopping-bids/07-paid-click-organic-tag.webp)
+
+More than half the paid clicks we sampled in the older campaign carried the store platform’s organic tag. If the store credits those visits to free search, a product that’s selling through ads can look like a good candidate for a bid cut.
+
+You can check this as part of your [Google Shopping and Merchant Center review](/services/shopping-ads/) without clicking your own ad.
+
+1. In Google Ads, open **Landing pages** and inspect **expanded landing pages**. Export the URLs and clicks for the dates you’re reviewing. Filter for the exact parameter your store uses for free listings. Count the clicks attached to those URLs.
+2. Check a high-traffic product, an item in another category and a recent feed change. In Merchant Center, compare the processed **link**, **mobile_link** and [ads_redirect](https://support.google.com/merchants/answer/6324450?hl=en) values. Use our [feed diagnostics guide](/blog/merchant-center-feed-diagnostics/) if they differ from what you submitted.
+3. Read the account and campaign [tracking templates](https://support.google.com/google-ads/answer/6273460?hl=en) and final URL suffix. Look for the same parameter arriving with two values. Use the [URL test](https://support.google.com/google-ads/answer/6328603?hl=en) where available. Check the variant and tags after redirects.
+4. Match a paid visit to the channel the store assigned it. Compare the incoming values with your [campaign naming conventions](/blog/ga4-utm-naming-conventions/). The channel label and the purchase count need separate checks. We couldn’t tie the tag to the mismatch in step 6.
+
+This store used a separate advertising destination in Merchant Center and a campaign-level URL suffix. Free listings kept their own tag.
+
+We checked two product records in Merchant Center, then filtered the latest week’s paid landing pages again. One product still carried the organic tag. It had received no clicks that week, so the paid click count for that tag was zero. We sent the item to the feed owner for correction.
+
+## 8. Decide which bid you’d change next
+
+![A calendar and phone mark day 14 as a review date with the result still pending.](/media/shopping-bids/08-first-review.webp)
+
+Go back to the ten products you sorted by cost in step 1. Pick one. On page 8, write down what would convince you to change the bid and what would make you put it back. Do this before you save the change.
+
+- **One product is taking most of the money.** Check its margin, availability and purchase history. Give it a separate bid and a spending limit. Confirm the catch-all still covers the products you want to keep advertising.
+- **A good seller looks short of traffic.** Try one small increase. Compare the value of the additional orders with the extra cost after the usual delay. If the return falls short of what the orders need, restore the previous bid.
+- **The store and Google disagree about a sale.** Hold the change. Match the transaction and value first. If you’re unsure which products are eligible, work through our [Google Shopping management guide](/blog/google-shopping-ad-management-2026/).
+- **The problem keeps moving from one item to the next.** Look at the longer bidding history. If you’re considering a split test, check eligibility and estimate purchases per side. At 36 purchases a month, an even split might give you only 18 on each side. Decide how long you can afford to wait for a useful comparison.
+
+### How we worked toward Target ROAS
+
+In its strongest months, the older campaign used one return target across all the ad groups. Results weakened when each group got its own target, although we also saw a cut to the best seller around that time. The older campaign had run efficiently at roughly half the newer daily budget. We excluded the week when the budget doubled because a holiday promotion and a tracking interruption made it hard to tell what the extra money bought.
+
+Our plan was to move to **one campaign-level Target ROAS** once the store confirmed the purchase values. We were considering a split test against manual bidding. At the end of the review, the campaign was still on manual bids, just as it had been during those three days at 5.9×.
+
+To work out a starting target for your store, pull out the figures from pages 2 and 4.
+
+1. **Check what Google will bid on.** Match purchase values to paid orders as you did in step 2. If an order is counted twice, resolve that before you let its value influence the next bid.
+2. **Calculate what the campaign has earned.** Use comparable weeks with the same purchase tracking. Leave out the recent days still affected by the order delay you measured in step 4. Divide total credited purchase value by total ad cost and multiply by 100 to get a percentage.
+3. **Put that beside what the store needs.** Suppose the campaign has been returning 400%. On an order worth 100, that’s an average ad cost of 25. Our example store can afford 20. You’ve got a gap of 5 per order to investigate. Go back to the most expensive items and see where you could close it.
+4. **Choose a target you can explain.** Say the store needs 500% and comparable weeks have delivered 520%. You could test 500% and see whether that little bit of room brings in more orders at a cost you can afford. Check whether you can run a [Shopping experiment](https://support.google.com/google-ads/answer/11204214?hl=en) against manual bidding. Keep the products and total budget steady. Record your spending limit and what would make you stop on page 8.
+
+Check tracking and delivery as soon as you save an edit. Keep auditing spend and orders daily, even on days you leave the bids alone. Review a manual bid after a week, or sooner if it reaches your spending limit.
+
+If you’re [testing a bidding strategy](https://support.google.com/google-ads/answer/6167141?hl=en), use day 14 to check that orders are still coming through and the right products are showing. Allow time for the strategy to learn and late orders to arrive before you judge the result.
+
+### What did the store keep?
+
+Take the revenue you kept from paid orders and subtract fulfillment, product costs, fees, other acquisition costs and ad spend. Compare what’s left per day alongside the number of paid orders you shipped.
+
+In the example from step 2, each order leaves 30 before ads. Ship 100 orders at an ad cost of 20 each and you keep 1,000 toward overhead and profit.
+
+Now suppose you cut the ad cost to 15 but ship only 60 orders in the same number of days. You keep 900. At that lower cost, you’d need at least **67 orders** to come out ahead.
+
+Save the report with its dates and filters, then put the account view back as you found it. On page 8, note which item you’ll check first next time and when you’ll look at it.
+
+For us, the first item on that list would be the one with 158 clicks and no sale. We’d add up what the client had spent since we lowered the bid and look for orders tied to those clicks. If we’d reached the spending limit on page 3 without a sale, we’d pause the test and check for late orders before spending any more.
+
+### How we checked the numbers
+
+ZINC Digital audited the new campaign daily. For this article, we matched dated changes to Google Ads reports and checked earlier results in a second account belonging to the same store. The campaign periods cover 23 days, including the opening strategy change. The bid and spend indices preserve relative amounts. The 2.5× historical estimate and the 0.32× comparison have different assumptions, explained above. The example order and bid scenarios are illustrative.
+
+[More Shopping and Merchant Center guides](/blog/category/shopping-ads/)`,
+}, {
   id: 94006,
   format: 'feature',
   slug: 'scope-first-business-app-workflow',
@@ -388,7 +747,7 @@ And if our reader can put the vacuum cleaner away and sit down with a cup of tea
     "business-intelligence"
   ],
   "dateGmt": "2026-11-02T15:13:34Z",
-  modifiedGmt: '2026-12-12T14:10:00Z',
+  modifiedGmt: '2027-01-01T06:48:58Z',
   markdown: `You sold a $100 item. Can you spend $25 on ads to get another order just like it?
 
 I’d love to say yes. In the little store we’re about to run together, $25 is seven dollars too much. And we haven’t done anything particularly wild. We gave the customer a discount, shipped a box and had a few returns.
@@ -491,6 +850,8 @@ Open the downside example in the [calculator](/downloads/order-acquisition-calcu
 | Give another $5 off and pay $2 more for delivery | $11 |
 
 Now try the basket you expect people to buy. Maybe your bundle changes the product mix or pushes the box into a different shipping rate. If you’re launching a [Shopping campaign](/services/shopping-ads/), use the [Shopify launch checks](/blog/shopify-seo-launch-checklist/) to confirm that the price, product and checkout agree with the offer you just worked through.
+
+Once you know how much you can spend on an order, [work backward to an affordable Google Shopping bid](/blog/google-shopping-item-bids/). You’ll need the clicks and purchases for the same products.
 
 ## A twelve-point check before you raise the budget
 

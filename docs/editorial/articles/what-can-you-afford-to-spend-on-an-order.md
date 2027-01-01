@@ -101,6 +101,8 @@ Open the downside example in the [calculator](/downloads/order-acquisition-calcu
 
 Now try the basket you expect people to buy. Maybe your bundle changes the product mix or pushes the box into a different shipping rate. If you’re launching a [Shopping campaign](/services/shopping-ads/), use the [Shopify launch checks](/blog/shopify-seo-launch-checklist/) to confirm that the price, product and checkout agree with the offer you just worked through.
 
+Once you know how much you can spend on an order, [work backward to an affordable Google Shopping bid](/blog/google-shopping-item-bids/). You’ll need the clicks and purchases for the same products.
+
 ## A twelve-point check before you raise the budget
 
 Bring the [worksheet](/downloads/order-acquisition-worksheet.pdf) to the meeting. Mark each line as you work through it. If something needs fixing, write down who’ll come back with the answer.

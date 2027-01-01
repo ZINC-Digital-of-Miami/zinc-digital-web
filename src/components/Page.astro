@@ -29,6 +29,7 @@ import { caseScreens } from '../data/case-screens';
 import AuthorCard from './AuthorCard.astro';
 import ArticleShare from './ArticleShare.astro';
 import LocalMarket from './LocalMarket.astro';
+import ShoppingBidGuide from './ShoppingBidGuide.astro';
 import ArticleSources from './ArticleSources.astro';
 import ArticleIllustration from './ArticleIllustration.astro';
 import { articleSummaries } from '../data/article-summaries';
@@ -330,7 +331,9 @@ const legal = t === 'terms' ? terms : t === 'privacy' ? privacy : [];
     <aside class="p-aside p-article-sidebar"><AuthorCard name={post.author.name} description={post.author.description}/><div class="p-article-date"><p class="lab">Published</p><p class="p-muted">{dateLabel(post.dateGmt)}</p></div>{articleSections.length > 0 && <nav class="p-article-nav" aria-label="Article sections"><details><summary>In this article</summary><ol>{articleSections.map((section) => <li><a href={'#' + section.id}>{section.label}</a></li>)}</ol></details></nav>}<a class="arrow" href="/blog/" style="margin-top:6px;align-self:flex-start">Back to articles </a></aside>
     <article class="p-prose" data-source-id={post.id}>
       <section class="p-article-summary" aria-label="Article summary" data-article-summary><span class="kick">TL;DR</span><p>{articleSummaries[post.slug] || excerpt(post)}</p></section>
-      {markdownArticle && <div set:html={markdownArticle.html} />}
+      {markdownArticle && (post.slug === 'google-shopping-item-bids'
+        ? <ShoppingBidGuide html={markdownArticle.html} />
+        : <div set:html={markdownArticle.html} />)}
       <ArticleSources post={post} />
     </article>
     {nextArticles.length > 0 && <nav class="p-reading" aria-label="Related articles"><span class="kick">{articleGuide?.slug === post.slug ? 'Put the framework to work' : 'Keep the pieces connected'}</span><h2 class="disp p-sec">Read next.</h2>{publishedGuide && articleGuide?.slug !== post.slug && <p class="p-muted">This article is part of the <a href={'/blog/' + publishedGuide.slug + '/'}>{articleGuide?.title} guide</a>.</p>}<ul class="p-links">{nextArticles.map(p => <li><a href={'/blog/' + p.slug + '/'}><span>{p.title}</span></a></li>)}</ul></nav>}

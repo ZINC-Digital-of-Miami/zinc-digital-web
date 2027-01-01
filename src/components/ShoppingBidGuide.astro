@@ -1,0 +1,58 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props { html: string }
+
+// The reviewed offline download supplies both the forms and their calculations.
+// Only the three static slots in this guide receive markup. Article HTML stays escaped.
+const offline = readFileSync(join(process.cwd(), 'public/downloads/shopping-bid-calculator.html'), 'utf8');
+let html = Astro.props.html;
+for (const [slot, id] of [['economics', 'calc'], ['bid', 'bid'], ['incremental', 'incremental']]) {
+  const marker = '&lt;!-- ' + slot + ' --&gt;';
+  const start = offline.indexOf('<form id="' + id + '"');
+  const end = offline.indexOf('</form>', start);
+  if (start < 0 || end < 0 || html.split(marker).length !== 2) throw new Error('Missing or repeated Shopping calculator: ' + slot);
+  html = html.replace(marker, () => offline.slice(start, end + '</form>'.length));
+}
+html = html.replaceAll('<a href="/downloads/', '<a download href="/downloads/')
+  .replaceAll('<img src="/media/shopping-bids/', '<img width="1536" height="1024" src="/media/shopping-bids/');
+---
+<div class="shopping-bid-guide" set:html={html} />
+<script is:inline type="module" src="/media/shopping-bids.js"></script>
+<style is:global>
+  .shopping-bid-guide img {display:block;width:100%;height:auto;margin:2rem 0;border-radius:12px}
+  .shopping-bid-guide .calc {
+    padding:clamp(16px,3vw,28px);
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:var(--bg);
+    margin:1.6em 0;
+    scroll-margin-top:100px;
+  }
+  .shopping-bid-guide .calc p {font-size:16px;line-height:1.5;margin:0 0 1em}
+  .shopping-bid-guide .calc .tag {font:13px/1.4 var(--fm);letter-spacing:.05em;text-transform:uppercase;color:var(--tealt)}
+  .shopping-bid-guide .calc h3 {margin:.25em 0 .5em;font-size:clamp(20px,3vw,26px)}
+  .shopping-bid-guide .compare {border-inline-start:3px solid var(--teal);padding-inline-start:12px}
+  .shopping-bid-guide .fields,.shopping-bid-guide .outputs {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px
+  }
+  .shopping-bid-guide label {display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:1.4}
+  .shopping-bid-guide input {
+    min-width:0;width:100%;height:46px;margin-top:6px;
+    font:16px/1.35 var(--fb);color:var(--ink);background:var(--bg2);
+    padding:8px 12px;border:1px solid var(--muted);border-radius:6px
+  }
+  .shopping-bid-guide .outputs {margin:24px 0 16px;border-block:1px solid var(--line);padding:18px 0;font:14px/1.45 var(--fm)}
+  .shopping-bid-guide output {display:block;overflow-wrap:anywhere;margin-top:5px;font:800 clamp(19px,2vw,26px)/1.28 var(--fd);color:var(--tealt)}
+  .shopping-bid-guide .reset {cursor:pointer;min-height:44px;color:var(--ink);font:15px var(--fb);padding:0;border:none;border-bottom:2px solid var(--teal);background:none}
+  .shopping-bid-guide :is(input,button):focus-visible {outline:2px solid var(--tealt);outline-offset:3px}
+  @media(max-width:510px) {
+    .shopping-bid-guide .fields {grid-template-columns:1fr}
+    .shopping-bid-guide .outputs {gap:14px 8px}
+  }
+  @media print {
+    .shopping-bid-guide .calc {break-inside:avoid}
+    .shopping-bid-guide .reset {display:none}
+  }
+</style>
