@@ -315,6 +315,27 @@ try {
         root.querySelector('[data-pause]')?.getAttribute('aria-label') === 'Play rotation';
     `), 5000, 'Work slide ' + slug + ' out of sync @' + w);
     await workReady(0, 'bear-claw-usa');
+    // Finish the rotation interval while the next phone image is still decoding.
+    // One manual step must start from Bear Claw, the project actually on screen.
+    const arrow = w === 375 ? '[data-next]' : '[data-back]';
+    await driver.executeAsyncScript(`
+      const done = arguments[arguments.length - 1];
+      const root = document.getElementById('work-showcase');
+      const phone = root.querySelector('.wk-handset [data-shot="1"] img');
+      const decode = phone.decode.bind(phone);
+      phone.decode = () => new Promise(resolve => {
+        phone.decode = decode;
+        root.querySelector('${arrow}').click();
+        resolve();
+        done();
+      });
+      root.querySelector('[data-pause]').click();
+      root.querySelector('[aria-pressed=true] .wk-meter span').getAnimations()[0].finish();
+    `);
+    if (w === 375) await workReady(1, 'carla-funk-photography');
+    else await workReady(2, 'the-lampstand-va');
+    await driver.findElement(By.css('#work-showcase [data-choice="0"]')).click();
+    await workReady(0, 'bear-claw-usa');
     const carla = await driver.findElement(By.css('#work-showcase [data-choice="1"]'));
     await carla.click();
     await workReady(1, 'carla-funk-photography');

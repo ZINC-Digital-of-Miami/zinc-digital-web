@@ -8,7 +8,9 @@ const cta = root.querySelector('.wk-case');
 const device = root.querySelector('.wk-device');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
-let requested = 0;
+// Arrows accumulate rapid manual steps, but autoplay only counts once it is visible.
+let manualTarget = 0;
+let selectionVersion = 0;
 let paused = motion.matches;
 let inView = true;
 let hovering = false;
@@ -29,7 +31,7 @@ function syncPlayback() {
     if (timer?.playState === 'finished') {
       timer.cancel();
       timer = undefined;
-      requested = current;
+      selectionVersion++;
     }
     timer?.pause();
     return;
@@ -42,7 +44,9 @@ function syncPlayback() {
       ? [{ opacity: 1 }, { opacity: 1 }]
       : [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }];
     timer = meter.animate(frames, { duration: 9000, fill: 'both' });
-    timer.onfinish = () => select(current + 1, false);
+    timer.onfinish = (event) => {
+      if (event.target === timer && !suspended()) select(current + 1, false);
+    };
   } else if (timer.playState === 'paused') {
     timer.play();
   }
@@ -57,20 +61,22 @@ async function select(index, manual = true) {
   if (manual) {
     paused = true;
     syncPlayback();
+    manualTarget = next;
   }
-  requested = next;
+  const version = ++selectionVersion;
   if (next === current) return;
 
   // Keep the previous pair visible until the incoming monitor and phone
   // are ready. A newer click or swipe wins even on a slow connection.
   revealScreens();
   const pair = shots.filter((shot) => Number(shot.dataset.shot) === next);
-  const images = pair.map(shot => shot.querySelector('img'));
+  const images = pair.map((shot) => shot.querySelector('img'));
   for (const image of images) image.loading = 'eager';
-  await Promise.allSettled(images.map(image => image.decode()));
-  if (requested !== next || (!manual && suspended()) || current === next) return;
-  if (images.some(image => !image.naturalWidth)) {
+  await Promise.allSettled(images.map((image) => image.decode()));
+  if (version !== selectionVersion || (!manual && suspended()) || current === next) return;
+  if (images.some((image) => !image.naturalWidth)) {
     // A broken asset must never replace a working screen or change its case link.
+    manualTarget = current;
     paused = true;
     syncPlayback();
     return;
@@ -79,6 +85,7 @@ async function select(index, manual = true) {
   timer?.cancel();
   timer = undefined;
   current = next;
+  manualTarget = next;
   root.dataset.at = String(next);
   const { name, path, description } = choices[next].dataset;
   choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === next)));
@@ -94,8 +101,8 @@ async function select(index, manual = true) {
 }
 
 choices.forEach((button, index) => button.addEventListener('click', () => select(index)));
-root.querySelector('[data-back]').addEventListener('click', () => select(requested - 1));
-root.querySelector('[data-next]').addEventListener('click', () => select(requested + 1));
+root.querySelector('[data-back]').addEventListener('click', () => select(manualTarget - 1));
+root.querySelector('[data-next]').addEventListener('click', () => select(manualTarget + 1));
 pause.addEventListener('click', () => {
   paused = !paused;
   syncPlayback();
@@ -103,15 +110,15 @@ pause.addEventListener('click', () => {
 root.addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const moves = {
-    ArrowLeft: requested - 1,
-    ArrowRight: requested + 1,
+    ArrowLeft: manualTarget - 1,
+    ArrowRight: manualTarget + 1,
     Home: 0,
     End: choices.length - 1,
   };
   if (!Object.hasOwn(moves, event.key)) return;
   event.preventDefault();
   select(moves[event.key]);
-  if (event.target.closest('[data-choice]')) choices[requested].focus({ preventScroll: true });
+  if (event.target.closest('[data-choice]')) choices[manualTarget].focus({ preventScroll: true });
 });
 root.addEventListener('focusin', (event) => {
   if (event.target !== pause && event.target.matches(':focus-visible')) {
@@ -148,7 +155,8 @@ root.addEventListener(
     const touch = event.changedTouches[0];
     const dx = touch.clientX - origin.clientX;
     const dy = touch.clientY - origin.clientY;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.55) select(requested + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.55)
+      select(manualTarget + (dx < 0 ? 1 : -1));
     origin = null;
   },
   { passive: true },
