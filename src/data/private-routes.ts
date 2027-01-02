@@ -9,9 +9,16 @@ export type PrivateRoute = { path: string; kind: 'page' | 'api'; role: Role; fil
 export const PUBLIC_ADMIN_PATHS = ['/admin/login/', '/admin/auth/confirm/', '/api/admin/signout/'];
 
 /** Path prefixes that need a staff session. */
-export const PRIVATE_PREFIXES = ['/admin/', '/api/admin/', '/api/research/'];
+export const PRIVATE_PREFIXES = ['/admin/', '/api/admin/'];
 
 export const PRIVATE_ROUTES: PrivateRoute[] = [
+  {path:'/api/admin/content-studio/connection/',kind:'api',role:'owner',file:'src/pages/api/admin/content-studio/connection.ts'},
+  {path:'/api/admin/content-studio/review/',kind:'api',role:'editor',file:'src/pages/api/admin/content-studio/review.ts'},
+  {path:'/api/admin/content-studio/checks/',kind:'api',role:'editor',file:'src/pages/api/admin/content-studio/checks.ts'},
+  {path:'/admin/content-studio/',kind:'page',role:'editor',file:'src/pages/admin/content-studio.astro'},
+  {path:'/api/admin/content-studio/draft/',kind:'api',role:'editor',file:'src/pages/api/admin/content-studio/draft.ts'},
+  {path:'/api/admin/content-studio/metrics/',kind:'api',role:'editor',file:'src/pages/api/admin/content-studio/metrics.ts'},
+  {path:'/api/admin/content-studio/assist/',kind:'api',role:'editor',file:'src/pages/api/admin/content-studio/assist.ts'},
   {path:'/api/admin/quotes/',kind:'api',role:'editor',file:'src/pages/api/admin/quotes.ts'},
   {path:'/api/admin/square/',kind:'api',role:'owner',file:'src/pages/api/admin/square.ts'},
   {path:'/admin/analysis/',kind:'page',role:'editor',file:'src/pages/admin/analysis.astro'},
@@ -38,12 +45,11 @@ export const PRIVATE_ROUTES: PrivateRoute[] = [
   { path: '/api/admin/content/', kind: 'api', role: 'editor', file: 'src/pages/api/admin/content.ts' },
   { path: '/api/admin/metrics/', kind: 'api', role: 'editor', file: 'src/pages/api/admin/metrics.ts' },
   { path: '/api/admin/staff/', kind: 'api', role: 'editor', file: 'src/pages/api/admin/staff.ts' },
+  { path: '/api/admin/password/', kind: 'api', role: 'editor', file: 'src/pages/api/admin/password.ts' },
   { path: '/api/admin/publish/', kind: 'api', role: 'owner', file: 'src/pages/api/admin/publish.ts' },
   { path: '/api/admin/redeploy/', kind: 'api', role: 'owner', file: 'src/pages/api/admin/redeploy.ts' },
   { path: '/admin/', kind: 'page', role: 'editor', file: 'src/pages/admin/index.astro' },
   { path: '/api/admin/notify/', kind: 'api', role: 'editor', file: 'src/pages/api/admin/notify.ts' },
-  { path: '/api/research/chat/', kind: 'api', role: 'editor', file: 'src/pages/api/research/chat.ts' },
-  { path: '/api/research/ingest/', kind: 'api', role: 'editor', file: 'src/pages/api/research/ingest.ts' },
 ];
 
 export const isPublicAdmin = (path: string) => PUBLIC_ADMIN_PATHS.includes(path);

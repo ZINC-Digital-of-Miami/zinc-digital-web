@@ -1,32 +1,32 @@
 // Project scope comes from the owner-provided case records in site.ts.
 // Context explains the business problem; it does not assert unrecorded deliverables or metrics.
-export const engagementStories: Record<string,{title:string;intro:string;sections:[string,string][];flow:string[]}> = {
+export const engagementStories: Record<string,{title:string;intro:string;sections:[string,string][];flow?:string[]}> = {
  'ballad-health': {
-  title:'Search through a healthcare merger.',
-  intro:'A healthcare merger changes the organization behind the website. Patients still need to find care. Ballad Health’s 2018 merger brought those two realities together across thousands of pages.',
+  title:'Finding care under a new name.',
+  intro:'Someone looking for a hospital may still know it by its old name. A patient looking for a specialist may never search for the health system at all.',
   sections:[
-   ['The business context','Two regional health systems were coming together under the Ballad Health name. In that setting, search connects a changing organization with people looking for hospitals, providers and services across the Appalachian Highlands.'],
-   ['The assignment','Kirk Musick served as the SEO technician managing the merger’s enterprise SEO work. The scope spanned thousands of pages across the merging healthcare organizations, making this a search-management engagement at system scale.'],
-   ['Why the scale matters','A large healthcare website serves many distinct needs. Someone searching for a provider and someone searching for a service may enter through completely different pages. The significance of this engagement lies in that breadth: managing SEO through organizational change while the website continues to serve those different journeys.'],
-  ],flow:['Healthcare merger','Thousands of pages','Enterprise SEO'],
+   ['The merger','Two regional health systems were coming together as Ballad Health. Patients across the Appalachian Highlands still needed to find facilities, providers and services through search.'],
+   ['Kirk’s role','Kirk Musick served as the SEO technician managing enterprise search work for the merger. His assignment spanned thousands of pages across the two organizations.'],
+   ['What that scale meant','A hospital name, a physician’s name and a medical specialty can each lead a patient into the site through a different page. The search work had to account for all three ways of looking for care.'],
+  ],flow:['Two health systems','2018 merger','Thousands of pages'],
  },
  'meade-tractor': {
-  title:'An enterprise business. A local search.',
-  intro:'Equipment buyers start with a practical need and a place. For a dealership business, enterprise search has to remain relevant to that local decision.',
+  title:'Same search. Different parts counter.',
+  intro:'Two people type “John Deere parts near me.” One is in Abingdon, Virginia. The other is in Johnson City, Tennessee. They see the same name on the sign. They need different phone numbers, directions and people at the parts counter.',
   sections:[
-   ['The business context','Meade Tractor operates in equipment sales and dealership service. A customer’s search can begin with the equipment itself, a nearby dealership or support for a machine already in use. Location is part of the decision, alongside the product.'],
-   ['The assignment','ZINC’s engagement focused on enterprise local SEO for Meade Tractor. The work sits where a broad dealership business meets geographically specific demand: making local search a part of the enterprise search strategy.'],
-   ['The customer journey','The useful connection is between a search and the relevant business destination. Equipment, location and service needs give this engagement its context, with local relevance carrying as much importance as the wider company presence.'],
-  ],flow:['Equipment need','Local search','Dealership'],
+   ['Start with the town','ZINC managed local SEO for 23 Meade Tractor dealerships. A customer searching for a dealer by name and another looking for tractor service in a particular town both needed to find the individual store.'],
+   ['Put the dealership on the map','We optimized Meade’s presence on Google Maps across the network. For someone standing beside a broken tractor, the useful details fit on a phone screen. Where is the dealership, and how do I call it?'],
+   ['Give the customer a reason to call','Equipment, parts and service each start a different conversation. A parts customer may have a model number in hand. Someone arranging service needs to know where to take the machine. The local search work had to account for both.'],
+  ],
  },
  'general-shale': {
-  title:'A national business, found through search.',
-  intro:'General Shale’s engagement brought a national scope to enterprise SEO. The search challenge reaches beyond a single local market or one customer entry point.',
+  title:'One brick. Three different looks.',
+  intro:'At The Foundry Cinema and Bowl in Colorado, the builders used General Shale’s Peppermill thin brick with gray, white and black mortar. Look at the finished building and you might think they ordered three different bricks. That’s the kind of detail a product name alone can’t convey.',
   sections:[
-   ['The business context','General Shale supplies brick, stone and concrete block for residential, commercial and architectural projects. Its audience includes people selecting a material for a home as well as professionals researching a building specification. Those journeys start with different questions about products, appearance and use.'],
-   ['The assignment','ZINC worked with General Shale on enterprise SEO with a national scope. The assignment addressed the company’s wider search presence across markets, with the national business as its frame.'],
-   ['The strategic distinction','Building-material research combines visual choice with practical requirements. A homeowner may begin with a brick color or finish; an architect or builder may need a product type or technical resource. A national search presence has to make sense across those kinds of inquiry. That breadth gives the enterprise SEO assignment its business context.'],
-  ],flow:['Material selection','Enterprise search','Product discovery'],
+   ['Show the material in use','We helped General Shale introduce Thin Brick through articles and publication marketing. A photograph shows the finished wall. The article can tell a reader which product to ask for and how the architect achieved the look.'],
+   ['Make the product easy to find','ZINC handled technical SEO for General Shale’s enterprise website. The search challenge extended beyond the brand name. Someone who remembered only “thin brick” still needed a way into the right part of a national product catalog.'],
+   ['Report on the launch','Our KPI reporting helped General Shale review the launch. Consider a search for “Peppermill thin brick.” An appearance in search tells you the listing was shown. A visit to the product page tells you someone took a closer look. Neither tells you how much brick they ordered.'],
+  ],
  },
 };
 

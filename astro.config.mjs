@@ -1,10 +1,14 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { retiredArticlePaths } from './src/data/retired-articles.ts';
 import { redirects, retiredPaths } from './src/data/redirects.ts';
 import { adminThemeHash } from './src/lib/admin-theme.ts';
 import {analyticsEnabled, googleTagScript, clarityScript} from './src/lib/analytics.ts';
+import {generateAgentContent} from './scripts/generate-agent-content.mjs';
+import {markdownRoutes} from './src/lib/agent-content.ts';
 import {createHash} from 'node:crypto';
+import {trimHomeStyles} from './src/lib/home-styles.ts';
 
 const analytics = analyticsEnabled(process.env.PUBLIC_ANALYTICS, process.env.VERCEL_ENV);
 const analyticsHash = 'sha256-' + createHash('sha256').update(googleTagScript(process.env.PUBLIC_ADS_CONVERSION_LABEL)).digest('base64');
@@ -14,6 +18,14 @@ const fontFamilies = [
   { name: 'DM Sans', cssVariable: '--font-body', provider: fontProviders.google(), weights: [400], styles: ['normal'], subsets: ['latin'], fallbacks: ['sans-serif'] },
   { name: 'IBM Plex Sans', cssVariable: '--font-mono', provider: fontProviders.google(), weights: [400], styles: ['normal'], subsets: ['latin'], fallbacks: ['sans-serif'] },
 ];
+
+// Keep interior layouts out of the first response without changing any other route.
+const homeStyles = { name: 'zinc-home-styles', hooks: { 'astro:build:generated': async ({ dir }) => {
+  const file = new URL('index.html', dir);
+  const original = await readFile(file, 'utf8');
+  const optimized = trimHomeStyles(original);
+  if (optimized !== original) await writeFile(file, optimized);
+} } };
 
 // Every page uses the three configured faces: embedded display, preloaded body and mono.
 const expectedWoff2 = fontFamilies.length;
@@ -25,8 +37,28 @@ const completeFonts = { name: 'zinc-complete-font-output', hooks: { 'astro:build
   for (const entry of await readdir(dir, { recursive: true })) {
     if (!entry.endsWith('.html')) continue;
     const html = await readFile(new URL(entry, dir), 'utf8');
+    // This download must work without a connection. All three faces travel with it.
+    if (entry === 'downloads/shopping-bid-calculator.html' || entry === 'downloads/shopping-management-calculators.html' || /^downloads\/[a-z-]+-tools\.html$/.test(entry)) {
+      const faces = [...html.matchAll(/@font-face\{font-family:([^;]+);src:url\(data:font\/woff2;base64,([^)]+)\)/g)];
+      const names = new Set(faces.map(match => match[1]));
+      if (faces.length !== 3 || !['Manrope','DM','Plex'].every(name => names.has(name)) ||
+          faces.some(match => Buffer.from(match[2], 'base64').toString('ascii',0,4) !== 'wOF2')) {
+        throw new Error('FONT_OUTPUT_INCOMPLETE: the offline calculator needs all three embedded fonts');
+      }
+      continue;
+    }
     const flat = html.replaceAll('"', '');
-    const missing = fontFamilies.filter((f) => !flat.includes(f.cssVariable + ':' + f.name + '-'));
+    // The compact homepage face has its own family name under the SIL license.
+    const labels = entry === 'index.html' && html.match(/@font-face\{font-family:"ZINC Labels-home";src:url\("(\/_astro\/zinc-labels-400\.[^"/]+\.woff2(?:\?[^"]*)?)"\)/);
+    if (labels) {
+      const actual = await readFile(new URL(labels[1].split('?')[0].slice(1), dir));
+      const expected = await readFile(new URL('src/assets/fonts/zinc-labels-400.woff2', projectRoot));
+      if (!actual.equals(expected)) throw new Error('FONT_OUTPUT_INCOMPLETE: incorrect home label face');
+    }
+    const missing = fontFamilies.filter((f) => {
+      const family = labels && f.cssVariable === '--font-mono' ? 'ZINC Labels' : f.name;
+      return !flat.includes(f.cssVariable + ':' + family + '-');
+    });
     if (missing.length) throw new Error('FONT_OUTPUT_INCOMPLETE: ' + entry + ' is missing declared families: ' + missing.map((f) => f.name).join(', '));
     const sources = new Set(Array.from(html.matchAll(/url\("([^"]+\.woff2(?:\?[^"]*)?)"\)/g), (m) => m[1]));
     const preloads = Array.from(html.matchAll(/<link[^>]+rel="preload"[^>]+as="font"[^>]*>/g));
@@ -44,8 +76,10 @@ const completeFonts = { name: 'zinc-complete-font-output', hooks: { 'astro:build
 // runs its build:done hook first, so rewrite its redirect routes here: match with or without the trailing
 // slash, ahead of the 308. check-site.mjs replays the route table to prove each alias lands in one hop.
 let projectRoot;
+let publicAgentPaths=[];
 const vercelRedirects = { name: 'zinc-vercel-redirects', hooks: {
   'astro:config:done': ({ config }) => { projectRoot = config.root; },
+  'astro:build:generated': async ({dir}) => {publicAgentPaths=await generateAgentContent(dir);},
   'astro:build:done': async () => {
     const file = new URL('.vercel/output/config.json', projectRoot);
     const cfg = JSON.parse(await readFile(file, 'utf8'));
@@ -54,8 +88,8 @@ const vercelRedirects = { name: 'zinc-vercel-redirects', hooks: {
     const rest = cfg.routes.filter((r) => !isRedirect(r));
     const at = rest.findIndex((r) => r.status === 308);
     const escape = (path) => path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const gone = retiredPaths.map((path) => ({src: '^' + escape(path.replace(/\/$/, '')) + '/?$', dest: '/404.html', status: 410, headers: {'X-Robots-Tag':'noindex, nofollow'}}));
-    rest.splice(at < 0 ? 0 : at, 0, ...redirects, ...gone);
+    const gone = [...retiredArticlePaths, ...retiredPaths].map((path) => ({src: '^' + escape(path.replace(/\/$/, '')) + '/?$', dest: '/404.html', status: 410, headers: {'X-Robots-Tag':'noindex, nofollow'}}));
+    rest.splice(at < 0 ? 0 : at, 0, ...redirects, ...gone, ...markdownRoutes(publicAgentPaths));
     await writeFile(file, JSON.stringify({ ...cfg, routes: rest }, null, 2));
   },
 } };
@@ -66,7 +100,7 @@ export default defineConfig({
   trailingSlash: 'always',
   // Inline the page CSS: two render-blocking stylesheet requests delayed first paint and LCP on mobile.
   build: { inlineStylesheets: 'always' },
-  integrations: [completeFonts, vercelRedirects],
+  integrations: [homeStyles, completeFonts, vercelRedirects],
   // Astro bundles the on-demand routes together. Allow the bounded weekly crawl + High-effort review.
   adapter: vercel({maxDuration:600}),
   fonts: fontFamilies,

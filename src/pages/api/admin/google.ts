@@ -9,11 +9,15 @@ export const GET:APIRoute=async ctx=>{
  const staff=requireStaff(ctx);if(staff instanceof Response)return staff;
  try{
   const settings=await savedGoogleSettings(createServerClient(ctx));
-  const [analytics,search]=await Promise.allSettled([verifyGoogleService('ga4',settings),googleSites()]);
-  const sites=search.status==='fulfilled'?search.value:[];
-  return reply({settings,account:googleAccountEmail(),sites,
-   ga4:{connected:analytics.status==='fulfilled',error:analytics.status==='rejected'?'Google Analytics access could not be verified for this property.':''},
-   gsc:{connected:!!settings.site&&sites.includes(settings.site),error:search.status==='rejected'?'Google Search Console access could not be checked.':''}});
+  const check=async(kind:'ga4'|'gsc')=>{
+   try{await verifyGoogleService(kind,settings);return {connected:true,error:''};}
+   catch(e){return {connected:false,error:e instanceof Error?e.message:'Google report access could not be verified.'};}
+  };
+  const [ga4,gsc,discovery]=await Promise.all([
+   check('ga4'),check('gsc'),
+   googleSites().then(sites=>({sites,discoveryError:''})).catch(()=>({sites:[],discoveryError:'Search Console properties could not be listed. Check access and try again.'}))
+  ]);
+  return reply({settings,account:googleAccountEmail(),...discovery,ga4,gsc});
  }
  catch(e){return reply({error:e instanceof Error?e.message:'Google access could not be checked.'},502);}
 };

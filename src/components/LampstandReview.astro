@@ -1,0 +1,58 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+import CaseImage from './CaseImage.astro';
+import CasePagePairs from './CasePagePairs.astro';
+
+const concepts = [
+  ['lampstand-upgrade-concept', 'Warm editorial', 'The first homepage pairs a photograph of a person writing with links to services and referrals.'],
+  ['lampstand-bold-geometry', 'Bold geometry', 'The second homepage uses the shape of an open door to introduce the ministry.'],
+  ['lampstand-care-community', 'Care and community', 'The Safehome page explains how to make a referral. Get Involved gives supporters ways to help.'],
+  ['lampstand-story-education', 'Story and education', 'Our Story introduces the ministry. Professional Training helps groups arrange a session.'],
+];
+---
+<section class="p-band thin" id="website-upgrade" aria-labelledby="lampstand-design">
+  <div class="wrap">
+    <span class="kick">Website / Existing and next</span>
+    <h2 class="disp p-sec" id="lampstand-design">Finding the right kind of help.</h2>
+    <p class="p-body">A family looking for care and a teacher looking for training come to The Lampstand with different questions. The new homepage puts services and referrals up front, with separate paths to prevention, residential care and support.</p>
+    <BeforeAfter before="case-lampstand-home-desktop" after="lampstand-preview-desktop"
+      beforeName="Existing" afterName="Preview" beforeLabel="Existing website" afterLabel="Preview · In development"
+      beforeAlt="The Lampstand’s existing ministry homepage"
+      afterAlt="The Lampstand’s proposed homepage with links to explore services and make a referral"
+      aspectRatio="1440 / 1000">
+      Compare the <a href="https://www.thelampstandva.org/" target="_blank" rel="noopener noreferrer">existing website</a>
+      with the <a href="https://the-lampstand.vercel.app/" target="_blank" rel="noopener noreferrer">website in development</a>.
+    </BeforeAfter>
+    <CasePagePairs title="A page for each kind of visit." pages={[
+      ['lampstand-new-story','Our Story','https://the-lampstand.vercel.app/about-us/','The Lampstand’s Our Story page'],
+      ['lampstand-new-safehome','Safehome','https://the-lampstand.vercel.app/safehome/','Safehome program page with a phone number for referrals'],
+      ['lampstand-new-education','Prevention education','https://the-lampstand.vercel.app/prevention-education/','Prevention education page for schools and community groups'],
+      ['lampstand-new-night','Night of Hope','https://the-lampstand.vercel.app/night-of-hope/','Night of Hope gala page with the date, time and place'],
+      ['lampstand-new-volunteer','Volunteer','https://the-lampstand.vercel.app/volunteer/','Volunteer page with a link to the application'],
+      ['lampstand-new-give','Give','https://the-lampstand.vercel.app/give/','Give page with online and text giving'],
+    ]} />
+    <div class="review">
+      <h3 class="disp">Two ideas for the homepage.</h3>
+      <p class="p-body">We explored photography and illustration side by side on desktop and mobile. The next two boards show how the design carries through to the programs people come here to find.</p>
+      <div class="boards" data-gallery-group>
+        {concepts.map(([key, title, detail]) => (
+          <figure>
+            <CaseImage k={key} alt={'The Lampstand design study · ' + title} sizes="(max-width: 720px) 90vw, 45vw" />
+            <figcaption><strong>{title}</strong>{detail}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <a class="arrow" href="https://claude.ai/artifact/QioF48wuNQ2eDLmejrKQ9F" target="_blank" rel="noopener noreferrer">Open the design review </a>
+    </div>
+  </div>
+</section>
+<style>
+  .review { margin-top: clamp(48px, 6vw, 96px) }
+  .review h3 { font-size: clamp(32px, 4vw, 64px); margin: 0 0 18px }
+  .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 3vw; margin: 36px 0 }
+  figure { margin: 0; min-width: 0 }
+  figure :global(img) { width: 100% }
+  figcaption { font: 17px/1.5 var(--fb); max-width: 54ch; margin-top: 18px }
+  strong { display: block; font: 700 22px/1.15 var(--fd); margin-bottom: 8px }
+  @media (max-width: 720px) { .boards { grid-template-columns: 1fr } }
+</style>

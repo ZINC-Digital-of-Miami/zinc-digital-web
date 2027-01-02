@@ -45,9 +45,20 @@ export function trafficComparisons(evidence:readonly unknown[]){
  const periods=(e:Record<string,unknown>|undefined)=>Array.isArray(e?.periods)?e.periods.map(record).filter((p):p is Record<string,unknown>=>!!p):[];
  const ga4=source('ga4');
  if(ga4?.available===true){
-  const p=periods(ga4),current=record(p.find(x=>x.name==='current')?.summary),previous=record(p.find(x=>x.name==='previous')?.summary);
-  const total=(s:Record<string,unknown>|null)=>Array.isArray(s?.rows)?record(s.rows.find(v=>record(v)?.dimension==='total')):null;
-  const c=total(current),b=total(previous),describe=(s:Record<string,unknown>|null)=>{const period=record(s?.period);return period?`${period.startDate} → ${period.endDate} · ${typeof s?.timeZone==='string'?s.timeZone:'timezone unavailable'}`:'Period unavailable';};
+  const p=periods(ga4),current=p.find(x=>x.name==='current'),previous=p.find(x=>x.name==='previous');
+  const total=(period:Record<string,unknown>|undefined)=>{
+   const s=record(period?.summary);
+   return Array.isArray(s?.rows)?record(s.rows.find(v=>record(v)?.dimension==='total')):null;
+  };
+  const describe=(period:Record<string,unknown>|undefined)=>{
+   // Older snapshots only carry the requested dates inside a returned report.
+   const range=record(period?.range);
+   const report=record(period?.summary)??record(period?.channels)??record(period?.landingPages)??record(period?.devices);
+   const dates=record(report?.period),zone=report?.timeZone??ga4.timeZone;
+   const start=range?.start??dates?.startDate,end=range?.end??dates?.endDate;
+   return typeof start==='string'&&typeof end==='string'?`${start} → ${end} · ${typeof zone==='string'?zone:'timezone unavailable'}`:'Period unavailable';
+  };
+  const c=total(current),b=total(previous);
   for(const [metric,label,percentage] of [['sessions','Sessions',false],['engagementRate','Engagement rate',true],['keyEvents','Key events',false]] as const)rows.push({label,source:'GA4',current:finite(c?.[metric]),previous:finite(b?.[metric]),percentage,currentPeriod:describe(current),previousPeriod:describe(previous),note:metric==='keyEvents'?'Recorded key events are not verified qualified enquiries.':'ZINC host filter; source reporting periods.'});
  }
  const gsc=source('gsc');

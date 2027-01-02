@@ -11,7 +11,13 @@ test('canonical articles preserve source identities, publication dates and compl
   const original=record.observations[0].value as any;
   const article=articleGuides.find(p=>p.id===record.id)!;
   assert.ok(article,record.slug);assert.equal(article.slug,original.slug);
-  assert.equal(article.dateGmt,original.dateGmt);assert.equal(article.authorName,original.author.name);
+  assert.equal(article.dateGmt,original.dateGmt);
+  // The new analytical guide has a different byline. Preserve both credits in their own editions.
+  if(record.slug==='google-shopping-ad-management-2026'){
+   assert.equal(original.author.name,'Jaymie Wilhoit');
+   assert.equal(article.authorName,'Kirk Musick, MS, MBA');
+   assert.equal(article.authorId,1);
+  } else assert.equal(article.authorName,original.author.name);
   assert.ok(original.blocks.length>0);assert.equal(record.observations.length,2);
  }
 });

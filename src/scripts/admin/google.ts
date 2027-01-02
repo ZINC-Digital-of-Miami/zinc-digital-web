@@ -23,6 +23,7 @@ document.addEventListener('click',async e=>{
   }else{
    button.disabled=true;status.textContent='Checking your Google access…';
    const res=await fetch('/api/admin/google/'),data=await res.json();if(!res.ok)throw new Error(data.error);
+   if(data.discoveryError)throw new Error(data.discoveryError);
    const select=region.querySelector<HTMLSelectElement>('[name=site]')!;select.replaceChildren();
    const blank=new Option('Choose your property','');select.add(blank);
    for(const site of data.sites)select.add(new Option(site,site));

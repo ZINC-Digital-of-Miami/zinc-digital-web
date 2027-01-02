@@ -1,0 +1,37 @@
+---
+import { services } from '../data/site';
+interface Props { mobile?: boolean; path: string }
+const { mobile = false, path } = Astro.props;
+const id = mobile ? 'mobileServiceLinks' : 'serviceLinks';
+---
+<div class:list={['service-nav', {mobile}]} style={mobile ? '--menu-order:1' : undefined}>
+  <a class:list={['nlink',{on:path.startsWith('/services/')}]} href="/services/" aria-current={path==='/services/' ? 'page' : undefined}>Services</a>
+  <button type="button" class="service-toggle" aria-expanded="false" aria-controls={id} aria-label="Service links">
+    <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 2 6 6 6-6" stroke="currentColor" stroke-width="1.6" /></svg>
+  </button>
+  <ul class="service-links" id={id} hidden>
+    {services.map(service => <li>
+      <a href={'/services/'+service.slug+'/'} aria-current={path==='/services/'+service.slug+'/' ? 'page' : undefined}>{service.title}</a>
+    </li>)}
+  </ul>
+</div>
+
+<style>
+  .service-nav{position:relative;display:grid;grid-template-columns:auto auto;align-items:center}
+  .service-toggle{display:none;align-items:center;justify-content:center;background:none;color:inherit;border:0;padding:0;min-width:40px;min-height:44px;cursor:pointer}
+  :global(.js) .service-toggle{display:flex}
+  .service-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+  .service-nav:not(.mobile){margin-right:-16px}
+  .service-links{position:absolute;left:-20px;top:calc(100% + 8px);background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 16px 40px #0002;padding:10px;list-style:none;width:330px;max-height:calc(100dvh - 92px);overflow:auto;margin:0;overscroll-behavior:contain;z-index:3}
+  .service-links li+li{border-top:1px solid var(--line)}
+  .service-nav .service-links li a{display:flex;align-items:center;padding:10px 12px;text-transform:none;font:500 16px/1.4 var(--fb);letter-spacing:0;min-height:44px;border:none;color:inherit}
+  .service-nav .service-links li a:is(:hover,:focus-visible,[aria-current]){background:var(--ink);color:var(--bg)}
+  .service-toggle:focus-visible,.service-links a:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+  .service-nav.mobile{grid-template-columns:minmax(0,1fr) 44px}
+  .mobile>.nlink{min-width:0}
+  .mobile .service-toggle{color:var(--color-snow);height:100%;border-bottom:1px solid var(--color-line-dark)}
+  .mobile .service-links{position:static;grid-column:1/-1;padding:4px 0;width:auto;max-height:none;box-shadow:none;border:0;color:var(--color-snow);background:none}
+  .mobile .service-links li+li{border-color:var(--color-line-dark)}
+  .mobile .service-links li a:is(:hover,:focus-visible,[aria-current]){background:var(--color-snow);color:var(--color-near-black)}
+  @media(max-width:400px){.service-nav.mobile>.nlink{font-size:clamp(30px,10vw,40px)}}
+</style>

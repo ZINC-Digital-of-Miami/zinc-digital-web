@@ -1,5 +1,5 @@
 // page.ts — blog filters (layer + topic) and the three-step inquiry form.
-import {trackRfp} from '../lib/rfp-tracking';
+import {trackRfp,trackContent} from '../lib/rfp-tracking';
 import {trackLead} from '../lib/analytics';
 export function initBlog() {
   const root = document.querySelector<HTMLElement>('[data-blog]');
@@ -7,31 +7,45 @@ export function initBlog() {
   const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-blog-list] > [data-layer]'));
   const count = root.querySelector<HTMLElement>('[data-result-count]')!;
   const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  const layerSelect = root.querySelector<HTMLSelectElement>('[data-layer-select]')!;
+  const topicSelect = root.querySelector<HTMLSelectElement>('[data-topic-select]')!;
   let layer = 'All', topic = 'All';
   const apply = () => {
     let n = 0;
     cards.forEach((c) => { const show = (layer === 'All' || c.dataset.layer === layer) && (topic === 'All' || (c.dataset.topics || '').split(' ').includes(topic)); c.hidden = !show; if (show) n++; });
     count.textContent = n + ' article' + (n === 1 ? '' : 's');
     empty.hidden = n > 0;
-    root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => { const on = b.dataset.filter === layer; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-    root.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach((b) => { const on = b.dataset.topic === topic; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    layerSelect.value = layer;
+    topicSelect.value = topic;
+    root.querySelectorAll<HTMLButtonElement>('[data-clear-filter]').forEach(button => { button.disabled = layer === 'All' && topic === 'All'; });
     root.querySelector('[data-blog-list]')?.classList.add('in');
   };
-  root.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    if (b.dataset.filter) layer = b.dataset.filter;
-    else if (b.dataset.topic) topic = b.dataset.topic;
-    else if (b.hasAttribute('data-clear-filter')) { layer = 'All'; topic = 'All'; }
-    else return;
+  root.addEventListener('change', (event) => {
+    if (event.target !== layerSelect && event.target !== topicSelect) return;
+    layer = layerSelect.value;
+    topic = topicSelect.value;
     apply();
+    trackContent('blog_filter_change',{service_slug:topic==='All'?undefined:topic,content_layer:layer},window.gtag,window.clarity);
+  });
+  root.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('[data-clear-filter]')) return;
+    layer = 'All'; topic = 'All'; apply();
+    trackContent('blog_filter_reset',{},window.gtag,window.clarity);
   });
   const want = new URLSearchParams(location.search).get('layer');
   if (want && ['Build', 'Demand', 'Intelligence'].includes(want)) { layer = want; apply(); }
 }
 
 export function initForm(form = document.querySelector<HTMLFormElement>('[data-inquiry-form]')) {
-  if (!form || form.dataset.initialized || (form.closest('dialog') && !form.closest('dialog')!.open)) return;
+  if (!form || form.closest('dialog:not([open])')) return;
+  // First consent can arrive after the form opens. Count only a current view,
+  // once per form. A drawer closed before consent can still be reopened.
+  const reportView = () => {
+    if (form.dataset.viewed || form.closest('dialog:not([open])') || (!window.gtag && !window.clarity)) return;
+    form.dataset.viewed = 'true';
+    trackRfp('rfp_form_view', {service_slug: form.dataset.serviceSlug}, window.gtag, window.clarity);
+  };
+  if (form.dataset.initialized) { reportView(); return; }
   form.dataset.initialized = 'true';
   const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-step]'));
   const bars = Array.from(form.querySelectorAll<HTMLElement>('[data-step-bar]'));
@@ -69,7 +83,8 @@ export function initForm(form = document.querySelector<HTMLFormElement>('[data-i
   if (preselected && !form.closest('dialog')) { form.dataset.serviceSlug=preselected; form.querySelectorAll<HTMLInputElement>('[data-service]').forEach(f=>{f.checked=f.value===preselected;}); }
   const source = form.querySelector<HTMLInputElement>('[name=source_path]');
   if(source?.value==='/contact/')try{const ref=new URL(document.referrer);if(ref.origin===location.origin&&/^\/blog\/[a-z0-9-]+\/$/.test(ref.pathname))source.value=ref.pathname;}catch{}
-  track('rfp_form_view');
+  reportView();
+  window.addEventListener('zinc:consent', reportView, {once:true});
   const show = (focus = false) => {
     if (!seenSteps.has(step)) { seenSteps.add(step); if (step === 1) track('rfp_scope_view'); if (step === 2) track('rfp_context_view'); }
     steps.forEach((el, i) => { el.hidden = i !== step; });
@@ -117,8 +132,7 @@ export function initForm(form = document.querySelector<HTMLFormElement>('[data-i
           }
           throw new Error(result.error || (r.status === 403 ? 'This request could not be accepted. Proposal forms are available to US connections only' : 'Send failed'));
         }
-        if (result.lead === true) { try { window.clarity?.('event','generate_lead'); } catch {} }
-        await trackLead(result, window.gtag, window.zincAdsConversionLabel,form.dataset.serviceSlug); location.assign(form.dataset.thanks || '/thanks/');
+        await trackLead(result, window.gtag, window.zincAdsConversionLabel,form.dataset.serviceSlug,window.clarity); location.assign(form.dataset.thanks || '/thanks/');
       })
       .catch((e) => { if (!failureRecorded) track('rfp_submit_error','network'); next.disabled = false; back.disabled = false; show(); form.removeAttribute('aria-busy'); error.textContent = e.message + '. Please try again, or email hello@zincdigital.co.'; });
   };

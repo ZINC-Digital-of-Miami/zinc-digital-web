@@ -35,7 +35,7 @@ const MAX_FRAMES = { 375: 52, 768: 28, 1440: 28 };
 const designUrl = (base, t) => (t[2] ? base + '/' + encodeURIComponent(t[2]) : base + '/' + encodeURIComponent('ZINC Site.dc.html') + '#' + t[1]);
 
 // Interaction states, captured at 375 and 1440 in light: [template, name, steps]. Selectors and labels are the ones
-// the site and the Design share (.p-chip filters, .p-ctrls buttons, .p-faq), so the same steps drive both.
+// the site and the Design share (.p-chip filters, .p-ctrls buttons), so the same steps drive both.
 const NEXT = '.p-ctrls .btn.fill';
 const STATES = [
   ['blog', 'filter-intelligence', [['clickText', '.p-chip:not(.sm)', 'Intelligence'], ['scroll', '.p-chip']]],
@@ -43,7 +43,6 @@ const STATES = [
   ['contact', 'step-1-error', [['scroll', 'form, .p-form'], ['click', NEXT]]],
   ['contact', 'step-2', [['scroll', 'form, .p-form'], ['fill'], ['click', NEXT]]],
   ['contact', 'step-3', [['scroll', 'form, .p-form'], ['fill'], ['click', NEXT], ['select'], ['click', NEXT]]],
-  ['service-demand', 'faq-open', [['scroll', '.p-faq'], ['click', '.p-faq summary']]],
   ['home', 'mobile-nav', [['scroll-top']]],
 ];
 
@@ -70,8 +69,8 @@ if (process.env.CHROMEDRIVER_PATH) builder.setChromeService(new chrome.ServiceBu
 const d = await builder.build();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const shot = async () => Buffer.from((await d.sendAndGetDevToolsCommand('Page.captureScreenshot', { format: 'png' })).data, 'base64');
-// Finished state for capture: no transitions, every reveal/scroll-in element in, cursor and grain off.
-const FREEZE = `if (!document.getElementById('cap-freeze')) { const s = document.createElement('style'); s.id = 'cap-freeze'; s.textContent = '*,*::before,*::after{transition:none!important;caret-color:transparent!important}.zs-cur,.cur,.zs-grain,.grain{display:none!important}'; document.head.appendChild(s); }
+// Finished state for capture: no transitions, every reveal/scroll-in element in, grain off.
+const FREEZE = `if (!document.getElementById('cap-freeze')) { const s = document.createElement('style'); s.id = 'cap-freeze'; s.textContent = '*,*::before,*::after{transition:none!important;caret-color:transparent!important}.zs-grain,.grain{display:none!important}'; document.head.appendChild(s); }
   document.querySelectorAll('.rv,.rv-stag,.stamp,.commit li,.hero,.reveal').forEach((e) => e.classList.add('in'));
   document.getAnimations().forEach((a) => { if (a instanceof CSSTransition) a.finish(); });`;
 // The site's CSP meta policy would block the freeze <style> above, so CSP is bypassed for capture only.

@@ -18,7 +18,7 @@ const helpId = 'comparison-help-' + before + '-' + after;
     <div class:list={["compare-image",{crop:afterCrop}]} style={cropStyle}><slot name="after"><Img k={after} alt={afterAlt} sizes="(max-width: 900px) 92vw, 1200px" /></slot></div>
     <div class="compare-before"><div class="compare-image"><slot name="before"><Img k={before} alt={beforeAlt} sizes="(max-width: 900px) 92vw, 1200px" /></slot></div></div>
     <span class="compare-label before">{beforeLabel}</span><span class="compare-label after">{afterLabel}</span>
-    <div class="compare-divider" aria-hidden="true"><span>↔</span></div>
+    <div class="compare-divider" aria-hidden="true"><span></span></div>
     <input class="compare-range" type="range" min="0" max="100" value="50" aria-label={`Website comparison: percentage of ${beforeName.toLowerCase()} design shown`} aria-valuetext={`50% ${beforeName}, 50% ${afterName}`} aria-describedby={helpId} />
   </div>
   <div class="compare-controls"><div><button type="button" data-compare-to="100">{beforeName}</button><button type="button" data-compare-to="50">Compare</button><button type="button" data-compare-to="0">{afterName}</button></div><p id={helpId}>Drag to compare · use arrow keys or the buttons</p></div>
@@ -48,6 +48,7 @@ const helpId = 'comparison-help-' + before + '-' + after;
 .compare-image.crop> :global(picture){position:absolute;top:0;left:0;width:var(--crop-scale);height:auto;max-width:none;transform:translate(var(--crop-x),var(--crop-y))}.compare-image.crop> :global(picture)> :global(img){width:100%;height:auto;max-width:none}
 .compare-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .compare-divider{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:var(--ink);transform:translateX(-1px);pointer-events:none}
+.compare-divider span::before{content:"";width:8px;height:16px;border-inline:2px solid currentColor}
 .compare-divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);font-size:24px;box-shadow:0 4px 14px rgb(0 0 0 / .18)}
 .compare-label{position:absolute;top:16px;padding:9px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:12px var(--fm);pointer-events:none}.compare-label.before{left:16px}.compare-label.after{right:16px}
 .compare-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}

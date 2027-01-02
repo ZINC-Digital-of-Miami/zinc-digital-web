@@ -1,10 +1,13 @@
 // Topic-specific artwork in the owner's approved studio-mockup style.
 // Source files use the site's existing Astro responsive image pipeline.
 import siteAssets from './assets.site.json';
+import type { ArticleIllustration } from './article-illustrations.ts';
 
-const topicArtwork: Record<string, { asset: string; alt: string }> = {
-  "what-ai-discovery-changes-editorial-plan": {"asset": "article-ai-editorial-planning", "alt": "An open black editorial folio, clipped source notes and a paper calendar beside a laptop on a light studio desk."},
-  "what-can-you-afford-to-spend-on-an-order": {asset:"article-order-economics",alt:"Light studio still life with a packed ecommerce order, black laptop, calculator and label printer beside an order-cost worksheet."},
+const topicArtwork: Record<string, ArticleIllustration> = {
+  'google-shopping-item-bids': {asset:'article-shopping-bidding',alt:'A laptop on a white desk shows lower Google Shopping bids and the same budget beside a ZINC Fusion mug and black code() notebook.'},
+  'scope-first-business-app-workflow': {asset:'article-service-visit',alt:'A tablet shows visit V-101 still assigned at a locked gate. The worksheet shows how the technician can return it to dispatch.'},
+  "what-ai-discovery-changes-editorial-plan": {asset:"article-ai-editorial-planning",alt:"A miniature kitchen island and sink sit beside an editor’s question about when the sink can be used."},
+  "what-can-you-afford-to-spend-on-an-order": {asset:"article-order-economics",alt:"A yellow kettle with a $100 price tag sits in a packing carton beside a calculator showing the $18 media allowance."},
   "build-a-content-hub-people-can-use": {asset:"article-content-hub",alt:"Studio view of a tablet displaying a customer guide, surrounded by editorial planning cards, a black notebook and a white mug."},
   "wordpress-php-security-moving-to-astro": {asset:"article-wordpress-astro",alt:"Studio illustration of website panels leading to a clean desktop display, with a black code notebook and white mug."},
   "ga4-utm-naming-conventions": {"asset": "article-ga4-utm-naming", "alt": "Illustrated traffic acquisition report beside a UTM naming sheet, with source, medium and campaign fields."},
@@ -26,12 +29,12 @@ const topicArtwork: Record<string, { asset: string; alt: string }> = {
   "meta-ads-basics": {"asset": "article-meta-basics", "alt": "Illustrated Meta ad setup with goal, audience and creative beside a matching mobile advertisement."},
   "ai-search-content-strategy": {"asset": "article-ai-content-strategy", "alt": "Illustrated content plan connecting questions, evidence, answers and primary sources to a mobile how-to."},
   "business-intelligence-basics": {"asset": "article-bi-basics", "alt": "Illustrated business intelligence workspace connecting commerce, search, ads and products to a decision sheet."},
-  'ga4-ecommerce-event-validation': { asset: 'article-ga4-ecommerce-validation', alt: 'Illustrated GA4 DebugView following product view, cart, checkout and purchase events beside a mobile order review; values are omitted.' },
+  "ga4-ecommerce-event-validation": {asset:"article-ga4-ecommerce-validation",alt:"Two black bags with a receipt showing $70 paid and $60 of merchandise."},
   'search-console-canonical-indexing-debugging': { asset: 'article-gsc-canonical-debugging', alt: 'Illustrated Search Console URL inspection and canonical page review beside an indexing checklist.' },
   'merchant-center-feed-diagnostics': { asset: 'article-merchant-feed-diagnostics', alt: 'Illustrated Merchant Center product diagnostics beside matching mobile product listings, with private values omitted.' },
   'content-briefs-search-intent-internal-links': { asset: 'article-content-brief-map', alt: 'Illustrated content brief connecting search intent, reader questions, outlines and supporting articles to one guide.' },
   'ai-search-results-and-generative-search-optimization': { asset: 'article-ai-search-citations', alt: "Desktop search-answer mockup with cited source articles and the corresponding article on a phone." },
-  'google-shopping-ad-management-2026': { asset: 'article-google-shopping-product-feed', alt: "Product feed mockup showing catalog availability beside matching mobile shopping listings." },
+  'google-shopping-ad-management-2026': { asset: 'article-google-shopping-management', alt: "A Google Shopping ad shows the tan daypack on a laptop while the product page opens the black version on a phone." },
   'shopify-seo-launch-checklist': { asset: 'article-shopify-seo-store-launch', alt: "Desktop and mobile storefront mockups beside a Shopify SEO launch checklist." },
   'four-pillars-of-seo-operators-view': { asset: 'article-seo-four-pillars', alt: "Overhead illustration of a tablet and cards connecting technical SEO, content, authority and user experience." },
   'technical-seo-ten-fixes-that-move-rankings': { asset: 'article-technical-seo-crawl-review', alt: "Site crawl review mockup with page status and canonical checks beside a website structure diagram." },

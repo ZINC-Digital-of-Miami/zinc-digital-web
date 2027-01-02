@@ -25,7 +25,7 @@
 #zsRoot .p-title:not(.long){font-size:clamp(64px,10vw,156px)}
 #zsRoot .p-intro-article{padding-bottom:55px}
 #zsRoot .p-intro-article::after{clip-path:polygon(88% 0,100% 0,100% 100%,15% 100%)}
-#zsRoot .p-intro-article .p-title{max-width:24ch}
+#zsRoot .p-intro-article .p-title{max-width:24ch;text-wrap:balance}
 #zsRoot .p-intro-article a[rel=author]{border-bottom:1px solid currentColor;padding-bottom:3px}
 #zsRoot .p-band{border-top-width:1px}
 #zsRoot .p-sec{line-height:1;letter-spacing:-.015em}
