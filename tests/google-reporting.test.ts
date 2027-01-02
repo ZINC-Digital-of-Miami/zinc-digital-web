@@ -27,7 +27,14 @@ const bundle=await build({
  }}]
 });
 let instance=0;
-type Kind='auth'|'stream'|'sites'|'property'|'search'|'inspection'|'summary'|'series'|'top'|'proposal'|'funnel';
+type Kind='auth'|'stream'|'sites'|'property'|'search'|'inspection'|'summary'|'series'|'top'|'landing'|'proposal'|'funnel';
+const gaRow=(label:string,...values:number[])=>({dimensionValues:[{value:label}],metricValues:values.map(n=>({value:String(n)}))});
+type EventFilter={fieldName:string;stringFilter?:{value:string;matchType:string};inListFilter?:{values:string[];caseSensitive:boolean}};
+type EventQuery={
+ dateRanges:{startDate:string;endDate:string}[];
+ dimensions?:{name:string}[];
+ dimensionFilter:{andGroup:{expressions:{filter:EventFilter}[]}};
+};
 const ok=(v:unknown)=>Response.json(v);
 const denied=()=>Response.json({error:'private provider message'},{status:403});
 
@@ -36,7 +43,7 @@ async function fixture(t:TestContext,timeZone:string|null='America/Chicago'){
  const rows=new Map<string,{key:string,value:any,fetched_at:string}>();
  rows.set('google_connection',{key:'google_connection',value:settings,fetched_at:'2026-12-01T08:00:00Z'});
  const calls:Kind[]=[];
- const override:Partial<Record<Kind,(value:unknown)=>Response|Promise<Response>>>={};
+ const override:Partial<Record<Kind,(value:unknown,query?:EventQuery)=>Response|Promise<Response>>>={};
  const db={from:(table:string)=>{
   assert.equal(table,'admin_cache');
   let key='';
@@ -49,7 +56,7 @@ async function fixture(t:TestContext,timeZone:string|null='America/Chicago'){
  const status=async()=>(await api.status(context())).json();
  const save=(kind:string,role='owner')=>api.save({...context(),role,request:new Request('https://www.zincdigital.co/api/admin/google/',{method:'POST',headers:{origin:'https://www.zincdigital.co','content-type':'application/json'},body:JSON.stringify({...settings,kind})})});
  const entry={siteUrl:settings.site,permissionLevel:'siteOwner'};
- const mock=(k:Kind,value:unknown)=>{calls.push(k);return override[k]?.(value)??ok(value);};
+ const mock=(k:Kind,value:unknown,query?:EventQuery)=>{calls.push(k);return override[k]?.(value,query)??ok(value);};
  t.mock.method(globalThis,'fetch',async (url:string,init:RequestInit)=>{
   if(url==='https://oauth2.googleapis.com/token')return mock('auth',{access_token:'test',expires_in:3600});
   if(url.includes('/dataStreams'))return mock('stream',{dataStreams:[{webStreamData:{measurementId:'G-BV43HRVJ18'}}]});
@@ -68,7 +75,11 @@ async function fixture(t:TestContext,timeZone:string|null='America/Chicago'){
   assert.match(url,/:runReport$/);
   const options=JSON.parse(String(init.body)),dim=options.dimensions?.[0]?.name;
   const headers={metricHeaders:options.metrics,dimensionHeaders:options.dimensions||[],metadata:timeZone?{timeZone}:{}};
-  if(options.metrics[0].name==='eventCount')return mock('proposal',{...headers,rowCount:1,rows:[{dimensionValues:dim?[{value:'Organic Search'}]:[],metricValues:[{value:'3'}]}]});
+  if(dim==='landingPage')return mock('landing',{...headers,rowCount:0,rows:[]});
+  if(options.metrics[0].name==='eventCount'){
+   const rows=dim==='eventName'?[gaRow('page_view',50),gaRow('generate_lead',3)]:[gaRow('Organic Search',3)];
+   return mock('proposal',{...headers,rowCount:rows.length,rows},options);
+  }
   if(dim&&dim!=='deviceCategory'&&dim!=='date'&&dim!=='pagePath')return ok({...headers,rowCount:0,rows:[]});
   const values:Record<string,string>={sessions:dim==='date'?'3':'12',userEngagementDuration:'240',activeUsers:'6',screenPageViews:'9',engagedSessions:'6',engagementRate:'0.5',keyEvents:'2',eventCount:'3'};
   const metricValues=options.metrics.map(({name}:{name:string})=>({value:values[name]}));
@@ -344,6 +355,103 @@ test('failed summaries retain the requested calendar dates and timezone without 
  assert.equal(sessions.previous,12);
  assert.equal(sessions.currentPeriod,current.start+' → '+current.end+' · America/Chicago');
  assert.equal(sessions.previousPeriod,previous.start+' → '+previous.end+' · America/Chicago');
+});
+test('weekly landing pages match a missing trailing slash only on public routes and preserve native metrics',async t=>{
+ const {api,override}=await fixture(t);
+ override.landing=headers=>{
+  const rows=[
+   gaRow('/',80,20,0.25,1),gaRow('/contact',8,6,0.75,2),gaRow('/work/intelligence',5,2,0.4,0),
+   ...['(not set)','/contact//','/admin/','/retired','/contact?email=private','https://example.org/contact'].map(path=>gaRow(path,1,0,0,0))
+  ];
+  return ok({...headers as object,rowCount:rows.length,rows});
+ };
+ const [ga]=await api.reviewGoogle(settings,new Set(['/','/contact/','/work/intelligence/']));
+ for(const {landingPages} of ga.periods){
+  assert.equal(landingPages.rowCount,9);
+  assert.equal(landingPages.omittedRows,6);
+  assert.deepEqual(landingPages.rows.map((r:any)=>[r.dimension,r.path,r.sessions,r.engagedSessions,r.engagementRate]),[
+   ['/','/',80,20,0.25],['/contact','/contact/',8,6,0.75],['/work/intelligence','/work/intelligence/',5,2,0.4]
+  ]);
+  assert.doesNotMatch(JSON.stringify(landingPages),/private|retired|admin|example\.org/);
+ }
+});
+test('distinct GA4 landing rows remain distinct when they match the same public path',async t=>{
+ const {api,override}=await fixture(t);
+ override.landing=headers=>ok({...headers as object,rowCount:2,rows:[gaRow('/work/',3,2,2/3,1),gaRow('/work',1,0,0,0)]});
+ const [ga]=await api.reviewGoogle(settings,new Set(['/work/']));
+ const {rows,omittedRows}=ga.periods[0].landingPages;
+ assert.equal(omittedRows,0);
+ assert.deepEqual(rows.map((r:any)=>[r.dimension,r.path,r.sessions,r.keyEvents]),[['/work/','/work/',3,1],['/work','/work/',1,0]]);
+});
+test('weekly proposals distinguish zero recorded leads from a missing report on the same ZINC hosts and dates',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-04-02T02:00:00Z')});
+ const {api,override,calls}=await fixture(t,'America/New_York');
+ const queries:EventQuery[]=[];
+ override.proposal=(data,query)=>{
+  if(!query?.dimensions)return ok({});
+  queries.push(query);
+  const current=query.dateRanges[0].startDate==='2027-03-04';
+  const dim=query.dimensions[0].name;
+  if(!current)return ok(data);
+  const rows=dim==='eventName'?[gaRow('page_view',83)]:[];
+  return ok({...data as object,rowCount:rows.length,rows});
+ };
+ override.funnel=value=>{
+  const report=value as {funnelTable:{rows:unknown[]}};
+  report.funnelTable.rows.length=3;
+  return ok(report);
+ };
+ const [ga,gsc]=await api.reviewGoogle(settings,new Set(['/']));
+ assert.equal(ga.rfp.current?.count,0);
+ assert.equal(ga.rfp.current?.leadRowReported,false);
+ assert.equal(ga.rfp.previous?.count,3);
+ assert.equal(ga.rfp.previous?.leadRowReported,true);
+ assert.equal(ga.rfp.funnel.steps[5].users,null);
+ assert.deepEqual(ga.rfp.channels.rows,[]);
+ assert.doesNotMatch(ga.gap,/proposal submissions/);
+ assert.match(ga.gap,/funnel stages/);
+ assert.equal(gsc.gap,undefined);
+ assert.equal(calls.filter(v=>v==='proposal').length,3);
+ const totals=queries.filter(q=>q.dimensions?.[0].name==='eventName');
+ assert.deepEqual(totals.map(q=>q.dateRanges[0]).sort((a,b)=>a.startDate.localeCompare(b.startDate)),[
+  {startDate:'2027-02-04',endDate:'2027-03-03'},{startDate:'2027-03-04',endDate:'2027-03-31'}
+ ]);
+ for(const q of queries){
+  const filters=q.dimensionFilter.andGroup.expressions.map(e=>e.filter);
+  assert.deepEqual(filters.find(f=>f.fieldName==='hostName')?.stringFilter,{matchType:'FULL_REGEXP',value:'(www\\.)?zincdigital\\.co',caseSensitive:false});
+  const events=filters.find(f=>f.fieldName==='eventName')?.inListFilter;
+  assert.equal(events?.caseSensitive,true);
+  assert.deepEqual(events?.values.slice().sort(),q.dimensions?.[0].name==='eventName'?['generate_lead','page_view']:['generate_lead']);
+ }
+});
+test('weekly proposals keep explicit zeros and count leads by name regardless of row order',async t=>{
+ const {api,override}=await fixture(t);
+ for(const count of [0,4]){
+  override.proposal=(data,query)=>query?.dimensions?.[0].name==='sessionDefaultChannelGroup'?ok(data):
+   ok({...data as object,rowCount:2,rows:[gaRow('generate_lead',count),gaRow('page_view',70)]});
+  const [ga]=await api.reviewGoogle(settings,new Set(['/']));
+  assert.equal(ga.rfp.current?.count,count);
+  assert.equal(ga.rfp.current?.leadRowReported,true);
+  assert.equal(ga.rfp.previous?.count,count);
+ }
+});
+test('incomplete or restricted GA4 event data cannot manufacture zero submissions',async t=>{
+ const {api,override}=await fixture(t);
+ const view=gaRow('page_view',20);
+ const limited=[{subjectToThresholding:true},{dataLossFromOtherRow:true},{samplingMetadatas:[{}]},{dataTruncationReasons:[{}]},
+  {schemaRestrictionResponse:{activeMetricRestrictions:[{}]}},{emptyReason:'no data'},{timeZone:'Europe/Paris'}];
+ for(const problem of [
+  {rowCount:0,rows:[]},{rowCount:undefined},{rowCount:2},{rowCount:3,rows:[view,gaRow('generate_lead',0)]},
+  {rows:[gaRow('page_view',0)]},{rows:[gaRow('(other)',1)]},{rows:[gaRow('generate_lead',0.5)]},
+  {rowCount:2,rows:[view,view]},...limited.map(extra=>({metadata:{timeZone:'America/Chicago',...extra}}))
+ ]){
+  override.proposal=(data,query)=>query?.dimensions?.[0].name==='sessionDefaultChannelGroup'?ok(data):
+   ok({...data as object,rowCount:1,rows:[view],...problem});
+  const [ga]=await api.reviewGoogle(settings,new Set(['/']));
+  assert.equal(ga.rfp.current,null,JSON.stringify(problem));
+  assert.match(ga.gap,/proposal submissions/);
+  assert.equal(ga.periods[0].summary.rows[0].sessions,12);
+ }
 });
 test('proposal failures affect traffic coverage even when both ordinary summaries load',async t=>{
  const {api,override}=await fixture(t);

@@ -34,8 +34,12 @@ export async function reviewGoogle(c:GoogleSettings,paths:Set<string>){
    let omittedRows=0;
    const rows=(data.rows||[]).flatMap((r:{dimensionValues?:{value:string}[];metricValues:{value:string}[]})=>{
     const dimensionValue=dimension?r.dimensionValues?.[0]?.value||'(not set)':'total';
-    if(dimension==='landingPage'&&!paths.has(dimensionValue)){omittedRows++;return [];}
-    return [{dimension:dimensionValue,...Object.fromEntries(metricNames.map((m,i)=>[m,Number(r.metricValues[i].value)]))}];
+    const row={dimension:dimensionValue,...Object.fromEntries(metricNames.map((m,i)=>[m,Number(r.metricValues[i].value)]))};
+    if(dimension!=='landingPage')return [row];
+    // GA4 can drop the final slash. Keep the native row and rates, but link only to an inventory path.
+    const path=paths.has(dimensionValue)?dimensionValue:dimensionValue+'/';
+    if(!paths.has(path)){omittedRows++;return [];}
+    return [{...row,path}];
    });
    return {period:{startDate,endDate},timeZone:data.metadata?.timeZone||null,metadata:data.metadata,rows,omittedRows,rowCount:data.rowCount,limit:dimension?limit:null};
   };
@@ -57,16 +61,28 @@ export async function reviewGoogle(c:GoogleSettings,paths:Set<string>){
    const day=(back:number)=>range(propertyToday,back);
    const current={startDate:day(28),endDate:day(1)},previous={startDate:day(56),endDate:day(29)};
    const funnelPeriod=rfpFunnelPeriod(current.startDate,current.endDate);
-   const proposalQuery={
-    dimensionFilter:{andGroup:{expressions:[dimensionFilter,{filter:{fieldName:'eventName',stringFilter:{matchType:'EXACT',value:'generate_lead'}}}]}},
+   const eventQuery=(...values:string[])=>({
+    dimensionFilter:{andGroup:{expressions:[dimensionFilter,{filter:{fieldName:'eventName',inListFilter:{values,caseSensitive:true}}}]}},
     metrics:[{name:'eventCount'}]
-   };
+   });
    const submissions=async(period:typeof current)=>{
-    const data=await request(url,{...proposalQuery,dateRanges:[period]});
-    return {period,count:data.rows?.length?Number(data.rows[0].metricValues[0].value):0,metadata:data.metadata};
+    // GA4 can omit zero-count events. Ask for a control alongside leads in the same host/date scope.
+    const {rows=[],rowCount,metadata}=await request(url,{...eventQuery('generate_lead','page_view'),dateRanges:[period],dimensions:[{name:'eventName'}],limit:2});
+    if(rowCount!==rows.length||metadata?.timeZone!==zone||metadata.emptyReason||metadata.subjectToThresholding||
+     metadata.dataLossFromOtherRow||metadata.samplingMetadatas?.length||metadata.dataTruncationReasons?.length||
+     metadata.schemaRestrictionResponse?.activeMetricRestrictions?.length)throw new Error('Incomplete proposal event report.');
+    const events=new Map<string,number>();
+    for(const row of rows){
+     const name=row.dimensionValues[0].value,count=Number(row.metricValues[0].value);
+     if((name!=='generate_lead'&&name!=='page_view')||events.has(name)||!Number.isSafeInteger(count))throw new Error('Invalid proposal event row.');
+     events.set(name,count);
+    }
+    const leads=events.get('generate_lead');
+    if(leads===undefined&&!events.get('page_view'))throw new Error('No proposal event coverage.');
+    return {period,count:leads??0,leadRowReported:leads!==undefined,metadata};
    };
    const channels=async()=>{
-    const data=await request(url,{...proposalQuery,dateRanges:[current],dimensions:[{name:'sessionDefaultChannelGroup'}],orderBys:[{metric:{metricName:'eventCount'},desc:true}],limit:50});
+    const data=await request(url,{...eventQuery('generate_lead'),dateRanges:[current],dimensions:[{name:'sessionDefaultChannelGroup'}],orderBys:[{metric:{metricName:'eventCount'},desc:true}],limit:50});
     const rows=(data.rows||[]).map((r:{dimensionValues:{value:string}[];metricValues:{value:string}[]})=>({channel:r.dimensionValues[0].value||'(not set)',count:Number(r.metricValues[0].value)}));
     return {rows,metadata:data.metadata,rowCount:data.rowCount};
    };
@@ -80,10 +96,10 @@ export async function reviewGoogle(c:GoogleSettings,paths:Set<string>){
    const value=<T>(result:PromiseSettledResult<T>)=>result.status==='fulfilled'?result.value:null;
    const funnel=value(results[2]);
    if(funnel?.steps.some(step=>step.users===null))gaps.push('Some proposal funnel stages were not reported.');
-   return {gaps,timeZone:zone,funnelPeriod,funnelStartsOn:RFP_FIRST_FULL_DAY,current:value(results[0]),previous:value(results[1]),funnel,channels:value(results[3]),period:current,note:'Proposal submissions count generate_lead events, independent of key-event configuration. Funnel stages count active users completing the ordered sequence in the separately stated instrumented period, with intervening events allowed. Tags begin November 4, 2026; earlier steps are unavailable. This is not a session conversion rate, qualified pipeline or revenue. Consent, blockers, source thresholds and sampling can limit coverage.'};
+   return {gaps,timeZone:zone,funnelPeriod,funnelStartsOn:RFP_FIRST_FULL_DAY,current:value(results[0]),previous:value(results[1]),funnel,channels:value(results[3]),period:current,note:'Proposal submissions count generate_lead events, independent of key-event configuration. When leadRowReported is false, GA4 returned page views but no lead row in a complete report for the same hosts and dates. This counts as zero recorded events. Funnel stages count active users completing the ordered sequence in the separately stated instrumented period, with intervening events allowed. Tags begin November 4, 2026. Earlier steps are unavailable. Assess session conversion, lead quality and revenue separately. Consent, blockers, source thresholds and sampling can limit coverage.'};
   })().catch(()=>null);
   const proposalGaps=rfp?.gaps??[zone?'Proposal reporting could not be loaded.':'Proposal reporting requires the missing GA4 reporting timezone.'];
-  return {id:'ga4',...status(proposalGaps),timeZone:zone||null,rfp,source:'Google Analytics Data API',identity,hostFilter:'zincdigital.co and www.zincdigital.co',periods,note:'Aggregate sessions/engagement/key events use the same calendar dates as Search Console; GA4 uses its property timezone and Search Console uses Pacific time, so daily boundaries differ. Proposal funnel dates are stated separately. Native landingPage grain excludes query strings; top 1,000 rows only, paths outside the public inventory omitted. Key events are not verified qualified enquiries. No individual session recordings or causal evidence.'};
+  return {id:'ga4',...status(proposalGaps),timeZone:zone||null,rfp,source:'Google Analytics Data API',identity,hostFilter:'zincdigital.co and www.zincdigital.co',periods,note:'Sessions, engagement and key events cover the same calendar dates as Search Console. GA4 uses its property timezone and Search Console uses Pacific time, so daily boundaries differ. Proposal funnel dates are stated separately. Each landing row keeps its GA4 dimension and points to its public path, allowing an omitted trailing slash. Only the top 1,000 rows are checked. Query strings and paths outside the public inventory are excluded. Key events are not verified qualified enquiries. No individual session recordings or causal evidence.'};
  })();
  const search=(async()=>{
   const {part,status}=coverage();
