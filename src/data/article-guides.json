@@ -30,7 +30,8 @@
     "primaryService": "shopping-ads",
     "title": "Google Shopping management: Did the extra $6,000 pay off?",
     "searchTitle": "Google Shopping management: did $6,000 more pay off?",
-    "description": "Audit a Google Shopping campaign from product link to order margin. Use three calculators and a fillable worksheet to decide whether to raise or reverse a bid.",
+    "description": "Audit a Google Shopping campaign from product link to order margin. Use three calculators and a fillable worksheet to decide whether to raise a bid or reverse it.",
+    "searchDescription": "Audit a Google Shopping campaign from product link to order margin. Use three calculators and a fillable worksheet to decide whether to raise or reverse a bid.",
     "keywords": [
       "Google Shopping management",
       "Merchant Center",

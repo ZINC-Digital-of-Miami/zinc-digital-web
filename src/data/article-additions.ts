@@ -5,6 +5,8 @@ export type AddedArticle = {
   title: string;
   /** Optional search-result title. The visible headline stays `title`. Keep it to 53 characters. */
   searchTitle?: string;
+  /** Optional search copy, independent of the article card excerpt. */
+  searchDescription?: string;
   description: string;
   keywords: string[];
   authorName: string;
