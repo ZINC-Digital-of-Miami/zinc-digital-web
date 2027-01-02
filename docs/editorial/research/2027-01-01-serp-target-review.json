@@ -6470,11 +6470,11 @@
    "three-years-of-algorithm-updates-what-moved-rankings": "Google algorithm update history",
    "shopify-seo-launch-checklist": "Shopify SEO checklist"
   },
-  "unchanged": "40 of 47 posts keep their primary keyword. The other 5 service pages keep title and target. No case study was re-targeted: each was searched by its own page title, which is a brand search and gives no target.",
+  "unchanged": "41 of 47 posts keep their primary keyword. Of 11 service pages, 9 keep their title and 3 keep both title and description. Case studies keep their targets because searches for their page titles primarily reflect brand queries.",
   "open": [
    "/blog/google-shopping-ad-management-2026/ and /services/shopping-ads/ still share the target \"Google Shopping management\".",
    "/blog/how-to-read-a-google-algorithm-update/ keeps \"Google algorithm updates\"; the 2023–2026 record post moved to \"Google algorithm update history\".",
-   "Case studies and the 40 unchanged posts have not been re-targeted. Search volumes were not refreshed; the November estimates in src/data/seo-review-research.ts are past their 30-day limit."
+   "Case studies and the 41 unchanged posts retain their existing targets. Search volumes were not refreshed. The November estimates in src/data/seo-review-research.ts are past their 30-day limit."
   ],
   "primaryKeywordSupport": "Three of the six are the nearest wording on the results page, not an exact phrase seen there: \"Shopify Google Merchant Center\", \"how to use Google Search Console\", \"Google algorithm update history\".",
   "servicePages": {
