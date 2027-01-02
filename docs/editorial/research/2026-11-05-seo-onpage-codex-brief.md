@@ -147,6 +147,8 @@ Twelve more posts are at 61–62 characters. They are borderline; leave them unl
 
 **F7. Meta descriptions out of range.**
 
+> **Archive correction to F7.** The November crawl recorded 121 characters for `/authors/jaymie-wilhoit/`, within the stated 120–160 range. The table below included that page in error and missed `/privacy/`, which had 94 characters. The original rows are preserved for reference.
+
 | Page | Now | Proposed (chars) |
 |---|---|---|
 | `/services/local-seo/` | 167 | Local SEO for service businesses: accurate business profiles, useful location pages and local search measurement. Panama City, Miami and nationwide. (148) |

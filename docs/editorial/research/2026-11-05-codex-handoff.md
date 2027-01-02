@@ -1,5 +1,7 @@
 # Codex handoff: ZINC site SEO, content pillars and Claude review refinement
 
+> **Historical record, 5 November 2026.** The priorities, approvals and measurements below reflect that date. The archive notes identify corrections to F7 and to the proposed job coordination design. Current owner instructions and repository rules govern any new work.
+
 **One report.** This is the only document Codex needs. It merges three sources:
 - the on-page SEO runbook (`2026-11-05-seo-onpage-codex-brief.md`)
 - the content pillar handoff (`2026-11-05-content-pillar-handoff.md`)
@@ -242,6 +244,8 @@ Twelve more posts sit at 61–62 characters. Leave them unless Search Console sh
 
 **F7. Meta descriptions outside 120–160 characters.**
 
+> **Archive correction to F7.** The November crawl recorded 121 characters for `/authors/jaymie-wilhoit/`, within the stated 120–160 range. The table below included that page in error and missed `/privacy/`, which had 94 characters. The original rows are preserved for reference.
+
 | Page | Now | Proposed (chars) |
 |---|---|---|
 | `/services/local-seo/` | 167 | Local SEO for service businesses: accurate business profiles, useful location pages and local search measurement. Panama City, Miami and nationwide. (148) |
@@ -356,6 +360,8 @@ One branch and one PR per workstream, each from fresh `origin/main`.
 5. **No overlap with backend GPT subscription work.** Add `src/lib/ai-work-lock.ts` with:
    - `codexWorkActive(sb)`: the count of `codex_jobs` where `kind` is `research` or `seo` and `status` is `queued` or `running`.
    - `claudeReviewActive(sb)`: true if any `admin_cache` row keyed `seo_review:%`, excluding `seo_review:scan:%`, has `value.status='running'` and `fetched_at` within 15 minutes.
+
+   > **Archive correction on concurrency.** The checks proposed below can both see an idle system before either job starts. They cannot guarantee mutual exclusion. The later design in [migration 0013](../../../supabase/migrations/0013_ai_work_coordination.sql) serializes both claims with the same transaction lock. The migration file alone does not establish deployment.
 
    Then wire them in:
    - **`runSeoReview()`:** check `codexWorkActive` before `storeReview()` claims the run. If it is greater than 0, throw a dedicated error. The cron route (`src/pages/api/cron/seo-review.ts`) returns 200 `{skipped:'Codex subscription work is queued or running.'}` so a later hour retries. The manual route returns the same message.
