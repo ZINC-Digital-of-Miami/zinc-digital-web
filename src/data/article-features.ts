@@ -6,7 +6,9 @@ export const articleFeatures: AddedArticle[] = [{
   slug: 'google-shopping-item-bids',
   primaryService: 'shopping-ads',
   title: 'How to cut Google Shopping costs one product at a time',
+  searchTitle: 'How to cut Google Shopping costs product by product',
   description: 'Find costly products, set individual Google Shopping bids and check the return on extra spend. Follow a daily audit with three calculators and a fillable worksheet.',
+  searchDescription: 'Find costly products, set individual Google Shopping bids and check the return on extra spend. Follow a daily audit with three calculators and a worksheet.',
   keywords: ['Google Shopping bids', 'Standard Shopping', 'product group bidding', 'Target ROAS'],
   authorName: 'Jaymie Wilhoit',
   authorId: 2,
@@ -536,6 +538,7 @@ My last question for dispatch would be the one the customer asked the next morni
   "primaryService": "ai-search-optimization",
   "title": "What AI discovery changes about your editorial plan",
   description: "Turn a customer question into an editorial assignment. Compare AI search visibility, check cited sources and decide whether to update a service page or write a guide.",
+  searchDescription: "Turn a customer question into an editorial assignment. Compare AI search visibility, check cited sources and decide: update a service page or write a guide.",
   "keywords": [
     "AI discovery",
     "editorial planning",
@@ -926,6 +929,7 @@ And if our reader can put the vacuum cleaner away and sit down with a cup of tea
   "primaryService": "business-intelligence",
   "title": "How much can you afford to spend on ads per order?",
   description: "Calculate your ad spend per order, customer acquisition cost and break-even ROAS. Check how refunds, discounts and shipping change the answer with four calculators.",
+  searchDescription: "Calculate ad spend per order, customer acquisition cost and break-even ROAS. Check how refunds, discounts and shipping change the answer with four calculators.",
   "keywords": [
     "ecommerce acquisition cost",
     "order contribution margin",
